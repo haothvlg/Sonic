@@ -4406,9 +4406,14 @@
               <button id="btn-admin-save-pin" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shrink-0">Lưu PIN</button>
             </div>
           </div>
-          <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
-            <p class="text-[11px] font-bold text-slate-800">👑 Danh sách email Admin mặc định</p>
-            <p id="admin-emails-display" class="text-[11px] text-indigo-700 font-mono break-all"></p>
+          <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-2">
+            <p class="text-[11px] font-bold text-slate-800">👑 Quản lý Admin đồng quản trị</p>
+            <p id="admin-emails-display" class="text-[10.5px] text-slate-600 font-mono break-all"></p>
+            <div class="flex gap-1.5">
+              <input id="admin-add-co-email" type="email" placeholder="Nhập email Admin mới..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="btn-admin-add-co-email" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shrink-0">+ Thêm</button>
+            </div>
+            <div id="admin-co-list" class="space-y-1"></div>
           </div>
           <div class="p-2.5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2">
             <p class="text-[11px] font-bold text-amber-900">☁️ Cấu hình Firebase &amp; Luật bảo mật (chủ app)</p>
@@ -19387,15 +19392,41 @@ ${note.content || ''}` : (note.content || '');
       // Đổi thành true khi đăng CH Play để chỉ bản Pro mới được đồng bộ đám mây
       const PRO_ENFORCE_CLOUD_GATE = false;
 
+      const OWNER_SETUP_KEY = 'tlcn_owner_unlocked_v1';
+      const EXTRA_ADMIN_EMAILS_KEY = 'tlcn_admin_extra_emails_v1';
+      function loadExtraAdminEmails() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(EXTRA_ADMIN_EMAILS_KEY) || '[]');
+          return Array.isArray(arr) ? arr.map(e => String(e || '').trim().toLowerCase()).filter(Boolean) : [];
+        } catch (_) { return []; }
+      }
+      function saveExtraAdminEmails(arr) {
+        try {
+          const clean = [...new Set((arr || []).map(e => String(e || '').trim().toLowerCase()).filter(Boolean))];
+          localStorage.setItem(EXTRA_ADMIN_EMAILS_KEY, JSON.stringify(clean));
+        } catch (_) {}
+      }
+      function getAllAdminEmails() {
+        return [...new Set([
+          ...ADMIN_EMAILS.map(e => String(e || '').trim().toLowerCase()),
+          ...loadExtraAdminEmails()
+        ])];
+      }
       function isAdminUser() {
         try {
           const auth = typeof loadFbAuth === 'function' ? loadFbAuth() : null;
-          if (auth && auth.email && ADMIN_EMAILS.includes(String(auth.email).trim().toLowerCase())) {
+          if (auth && auth.email && getAllAdminEmails().includes(String(auth.email).trim().toLowerCase())) {
             return true;
           }
-          // Khi chưa gắn Firebase (bản dùng riêng trên máy chủ app), mặc định xem là Admin
-          const cfg = typeof loadFbCfg === 'function' ? loadFbCfg() : null;
-          if (!cfg || !cfg.projectId || !cfg.apiKey) return true;
+          // Mặc định MỌI người mở link đều là Tài khoản thường (Miễn phí).
+          // Chỉ máy chủ app mở khóa 1 lần bằng ?setup=admin mới thấy quyền cài đặt Admin khi chưa gắn Firebase.
+          if (typeof location !== 'undefined' && /[?&]setup=admin\b/i.test(location.search || '')) {
+            localStorage.setItem(OWNER_SETUP_KEY, '1');
+            return true;
+          }
+          if (localStorage.getItem(OWNER_SETUP_KEY) === '1') {
+            return true;
+          }
         } catch (_) {}
         return false;
       }
@@ -20016,6 +20047,32 @@ ${note.content || ''}` : (note.content || '');
           });
         });
       }
+      function renderCoAdminsList() {
+        const box = document.getElementById('admin-co-list');
+        if (!box) return;
+        const extras = loadExtraAdminEmails().filter(e => !ADMIN_EMAILS.map(x => x.toLowerCase()).includes(e));
+        if (!extras.length) {
+          box.innerHTML = '<p class="text-[10px] text-slate-400">Chưa có Admin phụ nào.</p>';
+          return;
+        }
+        box.innerHTML = extras.map(em => `
+          <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-amber-50 border border-amber-200">
+            <span class="text-[10.5px] font-mono text-amber-900 truncate">👑 ${escapeHtml(em)}</span>
+            <button type="button" data-adm-delco="${escapeHtml(em)}" class="px-2 py-0.5 rounded bg-white border border-rose-200 text-rose-600 text-[9.5px] font-bold shrink-0">Gỡ</button>
+          </div>`).join('');
+        box.querySelectorAll('[data-adm-delco]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = String(btn.dataset.admDelco || '').trim().toLowerCase();
+            saveExtraAdminEmails(loadExtraAdminEmails().filter(e => e !== target));
+            const users = loadAdminUsers();
+            const u = users.find(x => String(x.email || '').trim().toLowerCase() === target);
+            if (u && !u.protected) { u.role = 'user'; saveAdminUsers(users); }
+            renderCoAdminsList();
+            renderAdminUsers();
+            if (typeof showToast === 'function') showToast('Đã gỡ quyền Admin của ' + target, 'info');
+          });
+        });
+      }
       function renderAdminStats() {
         const grid = document.getElementById('admin-stats-grid');
         const users = loadAdminUsers();
@@ -20038,7 +20095,8 @@ ${note.content || ''}` : (note.content || '');
             </div>`;
         }
         const emailEl = document.getElementById('admin-emails-display');
-        if (emailEl) emailEl.textContent = ADMIN_EMAILS.join(', ');
+        if (emailEl) emailEl.textContent = 'Gốc (không thể gỡ): ' + ADMIN_EMAILS.join(', ');
+        renderCoAdminsList();
       }
       function activateAdminMode() {
         if (!isAdminUser()) {
@@ -20111,6 +20169,38 @@ ${note.content || ''}` : (note.content || '');
       });
       ['users', 'keys', 'sys'].forEach(tab => {
         document.getElementById('btn-admin-tab-' + tab)?.addEventListener('click', () => switchAdminConsoleTab(tab));
+      });
+      document.getElementById('btn-admin-add-co-email')?.addEventListener('click', () => {
+        const inp = document.getElementById('admin-add-co-email');
+        const email = String(inp?.value || '').trim().toLowerCase();
+        if (!email || !email.includes('@')) {
+          showToast('Vui lòng nhập email hợp lệ.', 'warn');
+          return;
+        }
+        if (ADMIN_EMAILS.map(x => x.toLowerCase()).includes(email)) {
+          showToast('Email này đã là Admin gốc rồi ạ.', 'info');
+          return;
+        }
+        const extras = loadExtraAdminEmails();
+        if (!extras.includes(email)) {
+          extras.push(email);
+          saveExtraAdminEmails(extras);
+        }
+        const users = loadAdminUsers();
+        const existing = users.find(u => String(u.email || '').trim().toLowerCase() === email);
+        if (existing) {
+          existing.role = 'admin';
+          existing.isPro = true;
+          existing.status = 'active';
+        } else {
+          users.push({ email, role: 'admin', isPro: true, status: 'active', protected: false, createdAt: Date.now() });
+        }
+        saveAdminUsers(users);
+        if (inp) inp.value = '';
+        renderCoAdminsList();
+        renderAdminUsers();
+        renderAdminStats();
+        showToast('👑 Đã thêm Admin phụ: ' + email, 'success');
       });
       document.getElementById('btn-admin-add-user')?.addEventListener('click', () => {
         const inp = document.getElementById('admin-add-user-email');
