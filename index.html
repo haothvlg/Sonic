@@ -2961,7 +2961,7 @@
               </div>
               <div class="min-w-0">
                 <p class="text-xs font-bold text-slate-900 truncate">Chế độ xưng hô toàn ứng dụng</p>
-                <p id="app-tone-desc" class="text-[11px] text-slate-500 truncate">Gọi "Ba" — xưng "con" (ấm áp, dễ thương)</p>
+                <p id="app-tone-desc" class="text-[11px] text-slate-500 truncate">Gọi "bạn" — xưng "tôi" (gọn gàng, chuyên nghiệp)</p>
               </div>
             </div>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -4505,7 +4505,7 @@ service cloud.firestore {
         return {
           settings: {
             darkMode: false,
-            appToneMode: 'cute',
+            appToneMode: 'pro',
             autoSpeak: true,
             voiceRate: 1.05,
             voiceURI: '',
@@ -4551,7 +4551,7 @@ service cloud.firestore {
           geminiAI: {
             enabled: false,
             apiKey: '',
-            persona: 'cute',
+            persona: 'pro',
             model: 'gemini-3.5-flash-lite'
           },
           tasks: [],
@@ -4599,7 +4599,7 @@ service cloud.firestore {
           parsed.security = { lockEnabled: false, pinHash: '', pinLen: 4, bioEnabled: false, bioCredId: '', faceEnabled: false, faceTemplate: null, autoLockMin: 5 };
         }
         if (!parsed.geminiAI) {
-          parsed.geminiAI = { enabled: false, apiKey: '', persona: 'cute', model: 'gemini-3.5-flash-lite' };
+          parsed.geminiAI = { enabled: false, apiKey: '', persona: 'pro', model: 'gemini-3.5-flash-lite' };
         }
         return parsed;
       }
@@ -5191,8 +5191,8 @@ service cloud.firestore {
       function getActiveToneMode() {
         const m = (state && state.settings && state.settings.appToneMode)
           ? state.settings.appToneMode
-          : ((state && state.geminiAI && state.geminiAI.persona) || 'cute');
-        return APP_TONE_MODES[m] ? m : 'cute';
+          : ((state && state.geminiAI && state.geminiAI.persona) || 'pro');
+        return APP_TONE_MODES[m] ? m : 'pro';
       }
 
       function getXianxiaRank() {
@@ -5395,14 +5395,14 @@ service cloud.firestore {
 
       function applyAppToneMode() {
         const mode = getActiveToneMode();
-        const meta = APP_TONE_MODES[mode] || APP_TONE_MODES.cute;
+        const meta = APP_TONE_MODES[mode] || APP_TONE_MODES.pro;
         const desc = document.getElementById('app-tone-desc');
         if (typeof renderNotes === 'function') { try { renderNotes(); } catch (_) {} }
         if (desc) desc.textContent = meta.desc;
         document.querySelectorAll('.app-tone-btn').forEach(btn => {
           const id = btn.getAttribute('data-tone');
           const active = id === mode;
-          const bMeta = APP_TONE_MODES[id] || APP_TONE_MODES.cute;
+          const bMeta = APP_TONE_MODES[id] || APP_TONE_MODES.pro;
           btn.className = active
             ? `app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-bold transition bg-white ${bMeta.activeCls} shadow-xs truncate`
             : 'app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate';
@@ -5434,7 +5434,7 @@ service cloud.firestore {
       }
 
       function setAppToneMode(mode) {
-        const next = APP_TONE_MODES[mode] ? mode : 'cute';
+        const next = APP_TONE_MODES[mode] ? mode : 'pro';
         state.settings.appToneMode = next;
         if (state.geminiAI) state.geminiAI.persona = next;
         saveState();
@@ -11378,7 +11378,7 @@ service cloud.firestore {
         if (state.geminiAI && /^(gemini-2\.5-flash|gemini-2\.0-flash|gemini-1\.5-flash|gemini-2\.5-pro)/i.test(state.geminiAI.model || '')) {
           state.geminiAI.model = 'gemini-3.5-flash-lite';
         }
-        const g = state.geminiAI || { enabled: false, apiKey: '', persona: 'cute', model: 'gemini-3.5-flash-lite' };
+        const g = state.geminiAI || { enabled: false, apiKey: '', persona: 'pro', model: 'gemini-3.5-flash-lite' };
         const pillBtn = document.getElementById('btn-toggle-gemini');
         const pillLabel = document.getElementById('gemini-pill-label');
         const chk = document.getElementById('chk-gemini-enabled');
@@ -11387,7 +11387,7 @@ service cloud.firestore {
         const personaSel = document.getElementById('sel-gemini-persona');
         const modelSel = document.getElementById('sel-gemini-model');
 
-        const syncedTone = (typeof getActiveToneMode === 'function') ? getActiveToneMode() : (g.persona || 'cute');
+        const syncedTone = (typeof getActiveToneMode === 'function') ? getActiveToneMode() : (g.persona || 'pro');
         if (state.geminiAI && state.geminiAI.persona !== syncedTone) state.geminiAI.persona = syncedTone;
         if (state.settings && state.settings.appToneMode !== syncedTone) state.settings.appToneMode = syncedTone;
         const toneMeta = (typeof APP_TONE_MODES !== 'undefined' && APP_TONE_MODES[syncedTone]) ? APP_TONE_MODES[syncedTone] : { geminiLabel: 'Gemini Dễ Thương' };
@@ -11537,7 +11537,7 @@ service cloud.firestore {
 
       document.getElementById('form-gemini-config').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!state.geminiAI) state.geminiAI = { enabled: false, apiKey: '', persona: 'cute', model: 'gemini-3.5-flash-lite' };
+        if (!state.geminiAI) state.geminiAI = { enabled: false, apiKey: '', persona: 'pro', model: 'gemini-3.5-flash-lite' };
         const key = (document.getElementById('input-gemini-key').value || '').replace(/[\s"']/g, '');
         document.getElementById('input-gemini-key').value = key;
         const pickedPersona = APP_TONE_MODES[document.getElementById('sel-gemini-persona').value]
@@ -18696,8 +18696,8 @@ ${note.content || ''}` : (note.content || '');
       // ========================================================
       // Khi Ba gửi Project ID & Web API Key, con điền sẵn vào đây để đóng gói APK!
       const FB_BUILTIN_CONFIG = {
-        projectId: '',
-        apiKey: ''
+        projectId: 'tro-ly-ca-nhan-a26fd',
+        apiKey: 'AIzaSyAmoSt7HV1rM9D8QfeF8dG195Oril3RZ2Q'
       };
       const FB_SYNC_CFG_KEY = 'tlcn_firebase_sync_cfg_v1';
       const FB_AUTH_KEY = 'tlcn_firebase_auth_v1';
