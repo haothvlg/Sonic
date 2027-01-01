@@ -22250,7 +22250,7 @@ ${note.content || ''}` : (note.content || '');
       }
       async function pushRemoteProUsers(arr) {
         let cfg = null;
-        try { cfg = (typeof loadFbConfig === 'function') ? loadFbConfig() : null; } catch (_) {}
+        try { cfg = (typeof loadFbCfg === 'function') ? loadFbCfg() : null; } catch (_) {}
         if (!cfg || !cfg.projectId || !cfg.apiKey) return { ok: false, reason: 'no_cfg' };
         let auth = null;
         try { if (typeof ensureFreshIdToken === 'function') auth = await ensureFreshIdToken(cfg); } catch (_) {}
@@ -22281,7 +22281,7 @@ ${note.content || ''}` : (note.content || '');
       async function syncRemoteProUsers(forceRefresh) {
         if (_proCloudSyncBusy && !forceRefresh) return false;
         let cfg = null;
-        try { cfg = (typeof loadFbConfig === 'function') ? loadFbConfig() : null; } catch (_) {}
+        try { cfg = (typeof loadFbCfg === 'function') ? loadFbCfg() : null; } catch (_) {}
         if (!cfg || !cfg.projectId || !cfg.apiKey) return false;
         _proCloudSyncBusy = true;
         try {
@@ -22332,6 +22332,7 @@ ${note.content || ''}` : (note.content || '');
           _proCloudSyncBusy = false;
         }
       }
+      setTimeout(() => { try { syncRemoteProUsers(false); } catch (_) {} }, 600);
       function saveAdminUsers(arr, opts) {
         try { localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(arr)); } catch (_) {}
         const _skipCloud = opts && opts.sync === false;
@@ -22341,7 +22342,11 @@ ${note.content || ''}` : (note.content || '');
             if (res && res.ok) {
               if (typeof showToast === 'function') showToast('☁️ Đã đồng bộ quyền PRO lên Cloud — khách tự nhận ngay!', 'success');
             } else if (res && res.reason === 'forbidden') {
-              if (typeof showToast === 'function') showToast('💾 Đã lưu trên máy. Chưa ghi được lên Cloud (kiểm tra rule tlcn_config/pro).', 'warning');
+              if (typeof showToast === 'function') showToast('⚠️ Lỗi quyền 403: kiểm tra rule tlcn_config/pro trên Firebase.', 'warning');
+            } else if (res && res.reason === 'no_auth') {
+              if (typeof showToast === 'function') showToast('⚠️ Chưa đăng nhập Google Admin (haoth.vlg@gmail.com) để đẩy Cloud.', 'warning');
+            } else if (res && res.reason) {
+              if (typeof showToast === 'function') showToast('⚠️ Chưa đẩy Cloud được (' + res.reason + '). Đã lưu trên máy.', 'warning');
             }
           });
         }
@@ -25157,7 +25162,7 @@ ${note.content || ''}` : (note.content || '');
       let _btCloudSyncBusy = false;
       function _btGetFbCfg() {
         try {
-          if (typeof loadFbConfig === 'function') return loadFbConfig();
+          if (typeof loadFbCfg === 'function') return loadFbCfg();
         } catch (_) {}
         return null;
       }
