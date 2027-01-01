@@ -19962,20 +19962,39 @@ ${note.content || ''}` : (note.content || '');
           return;
         }
         // Web Google Sign-In via Firebase Auth JS SDK (loaded on demand)
-        if (typeof location !== 'undefined' && location.protocol === 'file:') {
+        if (typeof location !== 'undefined' && /^(file|content):$/i.test(location.protocol || '')) {
           showToast('Hãy mở qua link Web (https://haothvlg.github.io/Sonic/) hoặc dùng Email & Mật khẩu bên dưới.', 'warn');
           return;
         }
+        const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+        const startGoogleRedirect = async (fbAuthObj, provObj) => {
+          try { sessionStorage.setItem('tlcn_fb_redirect_pending', '1'); } catch (_) {}
+          showToast('Đang chuyển sang trang đăng nhập Google (cùng 1 tab)...', 'info');
+          await fbAuthObj.signInWithRedirect(provObj);
+        };
         try {
-          showToast('Đang mở cửa sổ đăng nhập Google...', 'info');
           const fbAuth = await _loadFbWebAuth(cfg);
           const provider = new window.firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account' });
+          if (isMobileUa) {
+            await startGoogleRedirect(fbAuth, provider);
+            return;
+          }
+          showToast('Đang mở cửa sổ đăng nhập Google...', 'info');
           const cred = await fbAuth.signInWithPopup(provider);
           await _finalizeFbWebUser(cred && cred.user);
         } catch (err) {
           const code = (err && err.code) || '';
           const msg = (err && err.message) || '';
+          if (code === 'auth/popup-blocked' && !isMobileUa) {
+            try {
+              const fbAuth = await _loadFbWebAuth(cfg);
+              const provider = new window.firebase.auth.GoogleAuthProvider();
+              provider.setCustomParameters({ prompt: 'select_account' });
+              await startGoogleRedirect(fbAuth, provider);
+              return;
+            } catch (_) {}
+          }
           if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
             showToast('Đã hủy đăng nhập Google.', 'info');
           } else if (code === 'auth/unauthorized-domain') {
@@ -20055,7 +20074,10 @@ ${note.content || ''}` : (note.content || '');
           if (hasFbProject(rCfg)) {
             _loadFbWebAuth(rCfg).then(a => a.getRedirectResult()).then(res => {
               if (res && res.user) _finalizeFbWebUser(res.user);
-            }).catch(() => {});
+            }).catch((err) => {
+              const msg = (err && (err.message || err.code)) || '';
+              if (msg) showToast('Đăng nhập Google chưa thành công: ' + msg, 'warn');
+            });
           }
         }
       } catch (_) {}
