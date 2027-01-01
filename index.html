@@ -8066,7 +8066,11 @@ service cloud.firestore {
         const btWakeChk = document.getElementById('chk-bt-auto-wake');
         if (btWakeChk) btWakeChk.checked = isBtAutoWakeEnabled();
         const pitchSel = document.getElementById('voice-pitch');
-        if (pitchSel) pitchSel.value = String(state.settings.voicePitch || 1.0);
+        if (pitchSel) {
+          const _pv = parseFloat(state.settings.voicePitch);
+          const _target = isFinite(_pv) ? (_pv === 1 ? '1.0' : String(_pv)) : '1.0';
+          pitchSel.value = Array.from(pitchSel.options).some(o => o.value === _target) ? _target : '1.0';
+        }
         const curPreset = (state.settings && state.settings.voicePreset) || 'natural';
         const quickPresetSel = document.getElementById('voice-preset-quick');
         if (quickPresetSel) quickPresetSel.value = curPreset;
@@ -19742,7 +19746,8 @@ ${note.content || ''}` : (note.content || '');
       // Khi Ba gửi Project ID & Web API Key, con điền sẵn vào đây để đóng gói APK!
       const FB_BUILTIN_CONFIG = {
         projectId: 'tro-ly-ca-nhan-a26fd',
-        apiKey: 'AIzaSyAmoSt7HV1rM9D8QfeF8dG195Oril3RZ2Q'
+        apiKey: 'AIzaSyAmoSt7HV1rM9D8QfeF8dG195Oril3RZ2Q',
+        googleClientId: '877225037306-2bu23q0lm0sm6o2d0q9b8cv7vl5rpao6.apps.googleusercontent.com'
       };
       const FB_SYNC_CFG_KEY = 'tlcn_firebase_sync_cfg_v1';
       const FB_AUTH_KEY = 'tlcn_firebase_auth_v1';
@@ -19969,33 +19974,95 @@ ${note.content || ''}` : (note.content || '');
           showToast('Hãy mở qua link Web (https://haothvlg.github.io/Sonic/) hoặc dùng Email & Mật khẩu bên dưới.', 'warn');
           return;
         }
-        const startGoogleRedirect = async (fbAuthObj, provObj) => {
-          try {
-            localStorage.setItem('tlcn_fb_redirect_pending', '1');
-            sessionStorage.setItem('tlcn_fb_redirect_pending', '1');
-          } catch (_) {}
-          showToast('Đang chuyển sang trang đăng nhập Google...', 'info');
-          await fbAuthObj.signInWithRedirect(provObj);
+        // Direct Google Identity Services (GIS) -> Firebase REST signInWithIdp
+        // Completely bypasses firebaseapp.com/__/auth/handler & Chrome's partitioned sessionStorage bug!
+        const gisClientId = FB_BUILTIN_CONFIG.googleClientId || '';
+        const finishIdTokenSignIn = async (googleIdToken) => {
+          const resp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${encodeURIComponent(cfg.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              postBody: `id_token=${encodeURIComponent(googleIdToken)}&providerId=google.com`,
+              requestUri: (typeof location !== 'undefined' && location.origin && location.origin !== 'null') ? location.origin : 'https://haothvlg.github.io',
+              returnIdpCredential: true,
+              returnSecureToken: true
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok || data.error || !data.idToken) {
+            throw new Error((data && data.error && data.error.message) || 'SIGN_IN_WITH_IDP_FAILED');
+          }
+          const email = data.email || 'Google User';
+          saveFbAuth({
+            uid: data.localId,
+            email,
+            idToken: data.idToken,
+            refreshToken: data.refreshToken || '',
+            expiresAt: Date.now() + (Number(data.expiresIn) || 3600) * 1000
+          });
+          const isAdmEmail = (typeof getAllAdminEmails === 'function') && getAllAdminEmails().includes(String(email).trim().toLowerCase());
+          if (isAdmEmail) {
+            try { localStorage.setItem(ACCOUNT_MODE_KEY, 'admin'); } catch (_) {}
+          }
+          renderFbCfgUI();
+          if (typeof syncAccountModeUI === 'function') syncAccountModeUI();
+          if (typeof applyAppPlanUI === 'function') applyAppPlanUI();
+          if (typeof updateAvatarRoleBadges === 'function') updateAvatarRoleBadges();
+          showToast(isAdmEmail ? `👑 Đã đăng nhập Admin (${email})!` : `✅ Đã đăng nhập Google (${email})!`, 'success');
+          if (typeof smartCloudSync === 'function') smartCloudSync(true);
         };
+
+        // Helper: render native Google Identity button modal/container fallback or One Tap
+        const tryGisSignIn = async () => {
+          if (!gisClientId) return false;
+          await _loadScriptOnce('https://accounts.google.com/gsi/client');
+          if (!(window.google && window.google.accounts && window.google.accounts.id)) return false;
+          return new Promise((resolve) => {
+            let done = false;
+            const settle = (ok) => { if (!done) { done = true; resolve(ok); } };
+            window.google.accounts.id.initialize({
+              client_id: gisClientId,
+              callback: async (res) => {
+                if (res && res.credential) {
+                  try {
+                    await finishIdTokenSignIn(res.credential);
+                    settle(true);
+                  } catch (e) {
+                    showToast('Lỗi đăng nhập Firebase: ' + (e.message || e), 'error');
+                    settle(true);
+                  }
+                } else {
+                  settle(false);
+                }
+              },
+              auto_select: false,
+              cancel_on_tap_outside: true,
+              ux_mode: 'popup'
+            });
+            // Show official GIS prompt directly (works seamlessly on mobile & desktop without firebaseapp.com/__/auth/handler)
+            window.google.accounts.id.prompt((notification) => {
+              if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                settle(false);
+              }
+            });
+            // Safety fallback to popup if One Tap prompt is suppressed by browser
+            setTimeout(() => settle(false), 6000);
+          });
+        };
+
         try {
+          showToast('Đang mở đăng nhập Google 1 chạm...', 'info');
+          const gisOk = await tryGisSignIn().catch(() => false);
+          if (gisOk) return;
+          // Fallback: Firebase Auth signInWithPopup (never signInWithRedirect on partitioned storage browsers)
           const fbAuth = await _loadFbWebAuth(cfg);
           const provider = new window.firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account' });
-          showToast('Đang mở cửa sổ đăng nhập Google...', 'info');
           const cred = await fbAuth.signInWithPopup(provider);
           await _finalizeFbWebUser(cred && cred.user);
         } catch (err) {
           const code = (err && err.code) || '';
           const msg = (err && err.message) || '';
-          if (code === 'auth/popup-blocked') {
-            try {
-              const fbAuth = await _loadFbWebAuth(cfg);
-              const provider = new window.firebase.auth.GoogleAuthProvider();
-              provider.setCustomParameters({ prompt: 'select_account' });
-              await startGoogleRedirect(fbAuth, provider);
-              return;
-            } catch (_) {}
-          }
           if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
             showToast('Đã hủy đăng nhập Google.', 'info');
           } else if (code === 'auth/unauthorized-domain') {
