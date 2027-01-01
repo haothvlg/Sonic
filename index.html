@@ -52,8 +52,10 @@
       border-color: rgba(51, 65, 85, 0.75) !important;
     }
     html.dark-mode footer {
+      background-color: transparent !important;
       color: #94a3b8 !important;
-      border-color: rgba(51, 65, 85, 0.6) !important;
+      border: none !important;
+      box-shadow: none !important;
     }
     html.dark-mode .bg-white,
     html.dark-mode .bg-white\/95,
@@ -1006,8 +1008,9 @@
       box-shadow: 0 -2px 14px rgba(15, 23, 42, 0.1) !important;
     }
     html:not(.dark-mode) footer {
-      background-color: rgba(255, 255, 255, 0.85) !important;
-      border-top-color: #c2cedd !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
     }
     html:not(.dark-mode) .bg-white.border-slate-200,
     html:not(.dark-mode) .border.border-slate-200 {
@@ -1579,7 +1582,7 @@
         <!-- Quick Prompts with Expand/Collapse button -->
         <div class="shrink-0 flex items-start gap-1.5 px-3 py-2 border-b border-slate-100">
           <div id="chat-quick-prompts" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto overflow-y-hidden notes-hide-scroll">
-          <button type="button" data-quick-ask="Báo cáo tổng quan hôm nay" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium transition">📊 Báo cáo hôm nay</button>
+          <button type="button" data-quick-ask="Hôm nay có gì mới?" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition">⚡ Báo việc nhanh</button>
           <button type="button" data-quick-ask="Việc nào sắp đến hạn hoặc quá hạn?" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium transition">⏰ Việc đến hạn</button>
           <button type="button" data-quick-ask="Gói nào sắp hết hạn?" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition">📦 Gói sắp hết hạn</button>
           <button type="button" data-quick-ask="Lịch hẹn sắp tới là gì?" class="shrink-0 px-2.5 py-1 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-medium transition">📅 Lịch hẹn</button>
@@ -1643,7 +1646,8 @@
             <button type="button" data-task-filter="todo" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Cần làm</button>
             <button type="button" data-task-filter="doing" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Đang làm</button>
             <button type="button" data-task-filter="done" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Đã xong</button>
-            <button type="button" data-task-filter="due" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Đến/Quá hạn</button>
+            <button type="button" data-task-filter="soon" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Sắp đến hạn</button>
+            <button type="button" data-task-filter="due" class="task-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition">Quá hạn</button>
           </div>
           <div class="relative sm:ml-auto sm:w-60">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -1651,6 +1655,12 @@
           </div>
         </div>
 
+        <div class="flex justify-end mb-2">
+          <button id="btn-reschedule-overdue" type="button" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 text-xs font-semibold transition flex items-center gap-1">
+            <span>↪ Dời việc trễ sang mai</span>
+            <span id="overdue-reschedule-count" class="px-1.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[10px] font-bold">0</span>
+          </button>
+        </div>
         <!-- Task List -->
         <div id="task-list" class="space-y-2"></div>
       </div>
@@ -2215,14 +2225,8 @@
           <button id="btn-notes-export-txt" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200/80 text-slate-600 flex items-center justify-center transition shadow-xs" title="Xuất sổ tay (.txt)" aria-label="Xuất sổ tay">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
           </button>
-          <button id="btn-notes-quick-draw" type="button" class="h-8 px-2.5 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold flex items-center gap-1 transition shadow-xs" title="Viết tay bằng S Pen / cảm ứng">
-            <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> S Pen
-          </button>
-          <button id="btn-notes-quick-voice" type="button" class="h-8 px-2.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold flex items-center gap-1 transition shadow-xs" title="Mở sổ tay & nhập bằng giọng nói">
-            <i data-lucide="mic" class="w-3.5 h-3.5"></i> Đọc
-          </button>
           <button id="btn-notes-new-toggle" type="button" class="h-8 px-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1 transition shadow-xs">
-            <i data-lucide="square-pen" class="w-3.5 h-3.5"></i> Viết
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm ghi chú
           </button>
         </div>
       </div>
@@ -2236,6 +2240,9 @@
           <span>🧾</span><span>Hóa đơn</span>
           <span id="bills-tab-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-rose-500 text-white">0</span>
         </button>
+        <button id="btn-nsub-finance" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>💰</span><span>Thu chi</span>
+        </button>
       </div>
 
       <!-- SUB-TAB 1: GHI CHÚ (Existing Notes UI untouched) -->
@@ -2248,11 +2255,6 @@
         </div>
         <div id="notes-filter-bar" class="notes-hide-scroll flex items-center gap-1.5 overflow-x-auto px-0.5">
           <button type="button" data-nfilter="all" class="note-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap shadow-xs">Tất cả</button>
-          <button type="button" data-nfilter="pinned" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap">📌 Ghim</button>
-          <button type="button" data-nfilter="src:manual" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Tự nhập tay">✍️</button>
-          <button type="button" data-nfilter="src:handwrite" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Viết tay S Pen">🖋️</button>
-          <button type="button" data-nfilter="src:voice" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Đọc bằng mic">🎤</button>
-          <button type="button" data-nfilter="src:chat" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="App ghi hộ">🤖</button>
           <button type="button" data-nfilter="cat:Công việc" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap">Công việc</button>
           <button type="button" data-nfilter="cat:Cá nhân" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap">Cá nhân</button>
           <button type="button" data-nfilter="cat:Ý tưởng" class="note-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 whitespace-nowrap">Ý tưởng</button>
@@ -2270,14 +2272,23 @@
               <span id="note-draft-source-badge" class="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">✍️</span>
             </span>
           </div>
-          <button id="btn-note-cancel-edit" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700">Đóng</button>
+          <div class="flex items-center gap-2">
+            <button id="btn-note-fullscreen" type="button" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 transition" title="Mở rộng toàn màn hình khi viết dài">⤢ Mở rộng</button>
+            <button id="btn-note-cancel-edit" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700">Đóng</button>
+          </div>
         </div>
         <input id="note-input-title" lang="vi" type="text" placeholder="Tiêu đề" class="w-full text-sm font-bold bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none py-0.5" />
         <div id="note-voice-live-bar" class="hidden flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-800">
           <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
           <span id="note-voice-live-text" class="truncate">Đang nghe tiếng Việt... cứ nói tự nhiên nhé</span>
         </div>
-        <textarea id="note-input-body" lang="vi" rows="5" placeholder="Bắt đầu viết ghi chú... (Bật Checklist để tách mỗi dòng thành ô tích)" class="w-full text-[13px] leading-[28px] bg-transparent text-slate-800 placeholder:text-slate-400 focus:outline-none resize-y"></textarea>
+        <div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+          <span class="text-slate-400">Bôi đen đoạn cần nhớ rồi bấm:</span>
+          <button id="btn-note-mark-idea" type="button" class="px-2 py-0.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold transition">💡 Đánh dấu Ý tưởng</button>
+          <button id="btn-note-mark-fin" type="button" class="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold transition">💰 Đánh dấu Tài chính</button>
+          <button id="btn-note-mark-link" type="button" class="px-2 py-0.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold transition">🔗 Đánh dấu Link</button>
+        </div>
+        <textarea id="note-input-body" lang="vi" rows="10" placeholder="Bắt đầu viết ghi chú... (Bật Checklist để tách mỗi dòng thành ô tích)" class="w-full text-[13px] leading-[26px] bg-transparent text-slate-800 placeholder:text-slate-400 focus:outline-none resize-none overflow-y-auto" style="min-height: 240px; max-height: 68vh;"></textarea>
 
         <!-- S Pen Handwriting Pad -->
         <div id="note-draw-panel" class="hidden space-y-2 pt-1">
@@ -2355,8 +2366,10 @@
         </div>
       </form>
 
+      <!-- Auto-tag & topic summary filter bar -->
+      <div id="notes-autotag-bar" class="hidden flex flex-wrap items-center gap-1.5 mb-2.5"></div>
       <!-- Samsung Notes-style Card Grid (2 cols on mobile, 3 on desktop) -->
-      <div id="notes-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      <div id="notes-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 items-start"></div>
       </div>
 
       <!-- SUB-TAB 2: HÓA ĐƠN (Điện, Nước, WiFi, Rác, Thuê nhà) -->
@@ -2512,18 +2525,67 @@
         <!-- Bill Cards List -->
         <div id="bills-list" class="space-y-3"></div>
       </div>
+
+      <!-- SUB-TAB 3: THU CHI NHANH & NGÂN SÁCH THÁNG -->
+      <div id="notes-sub-finance" class="hidden flex-col gap-3">
+        <!-- Monthly KPI Summary -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] font-semibold text-emerald-700">Tổng Thu</p>
+            <p id="fin-sum-in" class="text-sm font-bold text-emerald-800 mt-0.5">0 đ</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] font-semibold text-rose-700">Tổng Chi</p>
+            <p id="fin-sum-out" class="text-sm font-bold text-rose-800 mt-0.5">0 đ</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] font-semibold text-sky-700">Còn lại</p>
+            <p id="fin-sum-bal" class="text-sm font-bold text-sky-900 mt-0.5">0 đ</p>
+          </div>
+        </div>
+
+        <!-- Monthly Budget Progress -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-1.5 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">🎯 Ngân sách chi tháng này</span>
+            <div class="flex items-center gap-1">
+              <input id="fin-budget-input" type="number" min="0" step="100000" placeholder="VD: 5000000" class="w-28 px-2 py-1 rounded-lg border border-slate-200 text-xs text-right font-semibold text-slate-800 focus:border-indigo-500 outline-none" />
+              <button id="btn-fin-save-budget" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[10.5px] font-bold">Lưu</button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="fin-budget-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <p id="fin-budget-note" class="text-[10.5px] text-slate-500">Chưa đặt hạn mức ngân sách tháng.</p>
+        </div>
+
+        <!-- Quick Natural Entry Form -->
+        <form id="fin-quick-form" class="bg-white border border-slate-200 rounded-2xl p-3 shadow-xs space-y-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btn-fin-type-auto" type="button" data-fin-type="auto" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white">Tự động</button>
+            <button id="btn-fin-type-out" type="button" data-fin-type="out" class="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-slate-100 text-slate-600">Chi</button>
+            <button id="btn-fin-type-in" type="button" data-fin-type="in" class="px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-slate-100 text-slate-600">Thu</button>
+            <span id="fin-month-label" class="ml-auto text-[10.5px] font-semibold text-slate-400"></span>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="fin-quick-input" type="text" placeholder="VD: ăn sáng 35k, đổ xăng 80k, nhận lương 12tr..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-indigo-500 outline-none" />
+            <button type="submit" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">Ghi</button>
+          </div>
+        </form>
+
+        <!-- Finance Entries List -->
+        <div id="fin-entries-list" class="space-y-1.5"></div>
+      </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-20 mt-2 border-t border-slate-200/80 bg-white/80 py-4 pb-24 md:pb-4 px-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-center gap-3">
-      <span class="h-px w-8 bg-slate-200"></span>
-      <p class="text-[11px] font-medium tracking-[0.16em] text-slate-400 select-none">
-        © by <span class="font-semibold text-slate-700">HAOTH_VLG</span>
+  <footer id="app-footer" class="relative z-20 mt-1 pt-1.5 px-4 bg-transparent border-0 transition-[padding-bottom] duration-150" style="background: transparent !important; border: none !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--footer-pad-b, 8px));">
+    <div class="max-w-6xl mx-auto flex items-center justify-center">
+      <p class="text-[10.5px] font-medium tracking-[0.16em] text-slate-400/80 select-none">
+        © by <span class="font-semibold text-slate-500/90">HAOTH_VLG</span>
       </p>
-      <span class="h-px w-8 bg-slate-200"></span>
     </div>
   </footer>
 
@@ -2592,6 +2654,15 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Hạn chót (Ngày & giờ)</label>
             <input id="task-due" type="datetime-local" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Lặp lại</label>
+            <select id="task-repeat" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white">
+              <option value="none">Không lặp</option>
+              <option value="daily">🔁 Hằng ngày</option>
+              <option value="weekly">🔁 Hằng tuần</option>
+              <option value="monthly">🔁 Hằng tháng</option>
+            </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Danh mục</label>
@@ -2968,8 +3039,8 @@
           </summary>
           <div class="px-3 pb-3 pt-1 border-t border-slate-200/70 space-y-2">
             <div id="app-tone-grid" class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1.5 rounded-xl">
-              <button type="button" data-tone="cute" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-bold transition bg-white text-rose-600 shadow-xs truncate">🥰 Dễ thương</button>
-              <button type="button" data-tone="pro" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate">💼 Chuyên nghiệp</button>
+              <button type="button" data-tone="cute" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate">🥰 Dễ thương</button>
+              <button type="button" data-tone="pro" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-bold transition bg-white text-indigo-600 shadow-xs truncate">💼 Chuyên nghiệp</button>
               <button type="button" data-tone="friend" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate">😊 Anh / em</button>
               <button type="button" data-tone="funny" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate">🤣 Hài hước</button>
               <button type="button" data-tone="boss" class="app-tone-btn px-1.5 py-1.5 rounded-lg text-[10.5px] leading-tight font-semibold transition text-slate-600 hover:text-slate-900 truncate">👔 Sếp / em</button>
@@ -3013,8 +3084,8 @@
               <input id="input-gemini-key" type="password" placeholder="Dán Gemini API Key (lấy miễn phí tại Google AI Studio)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-fuchsia-500 outline-none" />
               <div class="grid grid-cols-2 gap-2">
                 <select id="sel-gemini-persona" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-semibold text-slate-700">
-                  <option value="cute" selected>🥰 Dễ thương (Ba / con)</option>
-                  <option value="pro">💼 Chuyên nghiệp (bạn / tôi)</option>
+                  <option value="cute">🥰 Dễ thương (Ba / con)</option>
+                  <option value="pro" selected>💼 Chuyên nghiệp (bạn / tôi)</option>
                   <option value="friend">😊 Anh / em thân thiện</option>
                   <option value="funny">🤣 Bạn bè hài hước</option>
                   <option value="boss">👔 Sếp – Thư ký</option>
@@ -3342,6 +3413,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               <select id="cloud-voice-provider" class="text-[11px] bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 font-medium">
                 <option value="device">Mặc định máy (Offline)</option>
+                <option value="gemini">✨ Gemini TTS (Dùng chung API Key Gemini)</option>
                 <option value="worker">Microsoft Neural (Link Worker miễn phí)</option>
                 <option value="fpt">FPT.AI Tiếng Việt (Miễn phí)</option>
                 <option value="elevenlabs">ElevenLabs (Giọng Adam thật)</option>
@@ -3659,7 +3731,7 @@
             <li>Báo thức &amp; nhắc nhở liên tục đến khi bấm tắt, tối ưu tai nghe Bluetooth và tùy chọn chuông/giọng đọc.</li>
             <li>Quản lý giao việc, lịch hẹn, gói dịch vụ, <b>lưu link Google Drive</b> vào Kho dữ liệu và đọc Google Sheet.</li>
             <li>Tin tức theo sở thích &amp; săn tin tuyển dụng Vĩnh Long kèm nút lưu việc, liên hệ và kiểm chứng bài gốc.</li>
-            <li>Bong bóng chat nổi &amp; thú cưng đi dạo (gõ 3 cái liên tiếp để tạm ẩn 1 phút), bảo mật PIN / vân tay.</li>
+            <li>Bong bóng chat nổi &amp; thú cưng đi dạo (gõ 3 cái tạm ẩn thú cưng 2 phút, bong bóng bot 1 phút), bảo mật PIN / vân tay.</li>
           </ul>
           <p class="text-[10.5px] text-slate-500 leading-relaxed pt-1 border-t border-slate-200/80">
             🔒 <b>Quyền riêng tư:</b> Toàn bộ dữ liệu công việc, ghi chú, file chuông/GIF và Gemini API Key chỉ lưu cục bộ trên thiết bị của bạn, không gửi tới máy chủ trung gian nào khác ngoài API mà bạn tự cấu hình.
@@ -3686,7 +3758,7 @@
           </div>
           <div class="bg-white border border-indigo-100/90 rounded-lg p-2.5 space-y-1 text-[11px] text-slate-700">
             <p class="font-semibold text-slate-900">Phiên bản 2.6 · Giao diện H5 di động</p>
-            <p class="text-[10.5px] text-slate-600 leading-relaxed">Mới cập nhật: Nút trả lời/trích dẫn tin nhắn trong khung chat, gõ 3 cái tạm ẩn thú cưng &amp; bong bóng bot trong 1 phút, nhập link kiến thức từ Google Drive và mục Giới thiệu/Phiên bản ngay khi chạm avatar.</p>
+            <p class="text-[10.5px] text-slate-600 leading-relaxed">Mới cập nhật: Nút trả lời/trích dẫn tin nhắn trong khung chat, gõ 3 cái tạm ẩn thú cưng 2 phút &amp; bong bóng bot 1 phút, nhập link kiến thức từ Google Drive và mục Giới thiệu/Phiên bản ngay khi chạm avatar.</p>
             <p class="text-[10px] font-semibold text-indigo-600 pt-1">© by HAOTH_VLG · <a href="mailto:Haoth.vlg@gmail.com" class="hover:underline">Haoth.vlg@gmail.com</a></p>
           </div>
         </section>
@@ -3768,7 +3840,7 @@
 
   <!-- Sonic Hedgehog Mascot Stage (switches z-index 45 <-> 10 to hide behind cards!) -->
   <div id="sonic-stage" aria-hidden="true">
-    <div id="sonic-actor" title="Chạm 1 cái để nói chuyện • Gõ 2 cái tăng tốc • Gõ 3 cái tạm ẩn 1 phút">
+    <div id="sonic-actor" title="Chạm 1 cái để nói chuyện • Gõ 2 cái tăng tốc • Gõ 3 cái tạm ẩn 2 phút">
       <div class="sonic-shadow"></div>
       <div id="sonic-sprite-wrap" class="sonic-rig">
         <!-- 3D-Shaded 2-Joint Articulated Legs (Hip + Knee + Glossy 3D Sneakers) -->
@@ -4258,7 +4330,7 @@
               <!-- Signed-out View -->
               <div id="fb-auth-signedout" class="space-y-1.5">
                 <button id="btn-fb-google-signin" type="button" class="w-full px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-                  <span>🔐</span><span>Đăng nhập bằng Google (1 chạm trên Web &amp; APK)</span>
+                  <span>🔐</span><span>Đăng nhập bằng Google</span>
                 </button>
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="fb-auth-email" type="email" autocomplete="email" placeholder="Email của bạn" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -6061,6 +6133,17 @@ service cloud.firestore {
       let cloudAudioObjectUrl = '';
 
       const CLOUD_VOICE_CATALOG = {
+        gemini: [
+          { id: 'Charon', label: '🎙️ Charon (Nam trầm, điềm đạm)' },
+          { id: 'Orus', label: '🎙️ Orus (Nam chắc, rõ ràng)' },
+          { id: 'Algieba', label: '🎙️ Algieba (Nam mượt, êm tai)' },
+          { id: 'Algenib', label: '🎙️ Algenib (Nam khàn trầm)' },
+          { id: 'Puck', label: '🎙️ Puck (Nam trẻ trung)' },
+          { id: 'Fenrir', label: '🎙️ Fenrir (Nam sôi nổi)' },
+          { id: 'Sulafat', label: '🌸 Sulafat (Nữ ấm áp)' },
+          { id: 'Kore', label: '🌸 Kore (Nữ rõ, dứt khoát)' },
+          { id: 'Zephyr', label: '🌸 Zephyr (Nữ tươi sáng)' }
+        ],
         worker: [
           { id: 'vi-VN-NamMinhNeural', label: '🎙️ Nam Minh (Nam chuẩn)' },
           { id: 'vi-VN-HoaiMyNeural', label: '🌸 Hoài My (Nữ chuẩn)' }
@@ -6094,16 +6177,118 @@ service cloud.firestore {
         }
       }
 
+      function pcmBase64ToWavBlob(b64, sampleRate = 24000, numChannels = 1, bitsPerSample = 16) {
+        const bin = atob(b64);
+        const pcmLen = bin.length;
+        const buf = new ArrayBuffer(44 + pcmLen);
+        const view = new DataView(buf);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + pcmLen, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numChannels * (bitsPerSample / 8), true);
+        view.setUint16(32, numChannels * (bitsPerSample / 8), true);
+        view.setUint16(34, bitsPerSample, true);
+        writeStr(36, 'data');
+        view.setUint32(40, pcmLen, true);
+        const bytes = new Uint8Array(buf, 44);
+        for (let i = 0; i < pcmLen; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
       async function playCloudTtsAudio(cleanText, myToken) {
         const provider = (state.settings && state.settings.cloudVoiceProvider) || 'device';
-        const cred = ((state.settings && state.settings.cloudVoiceEndpoint) || '').trim();
-        const voiceId = (state.settings && state.settings.cloudVoiceId) || 'vi-VN-NamMinhNeural';
+        const rawCred = ((state.settings && state.settings.cloudVoiceEndpoint) || '').trim();
+        const sharedGeminiKey = ((state.geminiAI && state.geminiAI.apiKey) || '').trim();
+        const cred = provider === 'gemini' ? (rawCred && !/export\s+default|async\s+fetch|\s/.test(rawCred) && !/^https?:\/\//i.test(rawCred) ? rawCred : sharedGeminiKey) : rawCred;
+        const voiceId = (state.settings && state.settings.cloudVoiceId) || (provider === 'gemini' ? 'Charon' : 'vi-VN-NamMinhNeural');
         const rate = parseFloat(state.settings.voiceRate) || 1.05;
         if (provider === 'device' || !cred) return false;
+        const ttsText = String(cleanText || '').trim().slice(0, 380);
+        const setPreviewLoading = (loading) => {
+          const btn = document.getElementById('btn-preview-voice');
+          if (!btn) return;
+          if (loading) {
+            if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+            btn.innerHTML = '⏳ Đang gọi AI...';
+            btn.classList.add('opacity-80');
+          } else if (btn.dataset.origHtml) {
+            btn.innerHTML = btn.dataset.origHtml;
+            btn.classList.remove('opacity-80');
+          }
+        };
+        const fetchWithTimeout = (url, opts = {}, ms = 7500) => {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), ms);
+          return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(tid));
+        };
 
+        setPreviewLoading(true);
         try {
           let audioUrl = '';
-          if (provider === 'worker') {
+          if (provider === 'gemini') {
+            const ttsModels = ['gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview'];
+            let inlineData = null;
+            let lastErr = null;
+            for (const mdl of ttsModels) {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent?key=${encodeURIComponent(cred)}`;
+              let resp;
+              try {
+                resp = await fetchWithTimeout(url, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: ttsText }] }],
+                    generationConfig: {
+                      responseModalities: ['AUDIO'],
+                      speechConfig: {
+                        voiceConfig: {
+                          prebuiltVoiceConfig: { voiceName: voiceId }
+                        }
+                      }
+                    }
+                  })
+                }, 7500);
+              } catch (fe) {
+                lastErr = new Error(fe && fe.name === 'AbortError' ? 'GEMINI_TTS_TIMEOUT' : 'GEMINI_TTS_NET');
+                continue;
+              }
+              if (!resp.ok) {
+                lastErr = new Error('GEMINI_TTS_HTTP_' + resp.status);
+                if (resp.status === 401 || resp.status === 403 || resp.status === 429) break;
+                continue;
+              }
+              const data = await resp.json();
+              const part = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+                ? data.candidates[0].content.parts.find(pt => pt && pt.inlineData && pt.inlineData.data)
+                : null;
+              if (part && part.inlineData && part.inlineData.data) {
+                inlineData = part.inlineData;
+                break;
+              }
+              lastErr = new Error('GEMINI_TTS_NO_AUDIO');
+            }
+            if (!inlineData) throw lastErr || new Error('GEMINI_TTS_FAILED');
+            if (myToken !== ttsRunToken) return true;
+            const mt = String(inlineData.mimeType || '');
+            const rateM = mt.match(/rate=(\d+)/i);
+            const sampleRate = rateM ? parseInt(rateM[1], 10) : 24000;
+            const blob = /wav/i.test(mt)
+              ? (() => {
+                  const bin = atob(inlineData.data);
+                  const arr = new Uint8Array(bin.length);
+                  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                  return new Blob([arr], { type: 'audio/wav' });
+                })()
+              : pcmBase64ToWavBlob(inlineData.data, sampleRate, 1, 16);
+            cloudAudioObjectUrl = URL.createObjectURL(blob);
+            audioUrl = cloudAudioObjectUrl;
+          } else if (provider === 'worker') {
             const base = cred.replace(/\/+$/, '');
             const url = `${base}?text=${encodeURIComponent(cleanText)}&voice=${encodeURIComponent(voiceId)}&rate=${encodeURIComponent(rate)}`;
             const resp = await fetch(url);
@@ -6143,6 +6328,7 @@ service cloud.firestore {
             return false;
           }
 
+          setPreviewLoading(false);
           if (!audioUrl || myToken !== ttsRunToken) return true;
           if (!cloudAudioEl) cloudAudioEl = new Audio();
           cloudAudioEl.src = audioUrl;
@@ -6165,6 +6351,19 @@ service cloud.firestore {
             cloudAudioEl.play().catch(() => finish(false));
           });
         } catch (e) {
+          setPreviewLoading(false);
+          if (typeof showToast === 'function' && (!window._lastCloudTtsErrAt || Date.now() - window._lastCloudTtsErrAt > 4000)) {
+            window._lastCloudTtsErrAt = Date.now();
+            const em = String((e && e.message) || e || '');
+            const msg = em.includes('429')
+              ? '⚠️ Gemini TTS đang quá tải / hết lượt tạm thời — chuyển sang giọng máy.'
+              : em.includes('TIMEOUT')
+                ? '⚠️ Giọng AI phản hồi quá chậm (>7.5s) — chuyển sang giọng máy cho lẹ.'
+                : (em.includes('401') || em.includes('403') || em.includes('FPT_NO_URL'))
+                  ? '⚠️ Key/Link giọng AI không hợp lệ — đang tạm đọc bằng giọng máy.'
+                  : '⚠️ Chưa gọi được giọng AI (kiểm tra mạng/key) — tạm đọc giọng máy.';
+            showToast(msg, 'warn');
+          }
           return false;
         }
       }
@@ -6266,19 +6465,21 @@ service cloud.firestore {
           stopCloudAudio();
           ttsStartDelayTimer = setTimeout(async () => {
             if (myToken !== ttsRunToken) return;
-            // 1. Try Android APK Native TTS Bridge when packaged as APK
+            // 1. Try Cloud AI Male/Female Voice FIRST when explicitly enabled (including Gemini TTS shared key!)
+            const provider = (state.settings && state.settings.cloudVoiceProvider) || 'device';
+            const rawCred = ((state.settings && state.settings.cloudVoiceEndpoint) || '').trim();
+            const sharedGeminiKey = ((state.geminiAI && state.geminiAI.apiKey) || '').trim();
+            const effectiveCred = provider === 'gemini' ? (rawCred && !/export\s+default|async\s+fetch|\s/.test(rawCred) && !/^https?:\/\//i.test(rawCred) ? rawCred : sharedGeminiKey) : rawCred;
+            if (provider !== 'device' && effectiveCred) {
+              const played = await playCloudTtsAudio(chunks.join('. '), myToken);
+              if (played || myToken !== ttsRunToken) return;
+            }
+            // 2. Try Android APK Native TTS Bridge when packaged as APK
             if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
               try {
                 window.AndroidTTS.speak(chunks.join('. '), state.settings.voiceURI || '', parseFloat(state.settings.voiceRate) || 1.05, parseFloat(state.settings.voicePitch) || 1.0);
                 return;
               } catch (e) {}
-            }
-            // 2. Try Cloud AI Male/Female Voice if configured
-            const provider = (state.settings && state.settings.cloudVoiceProvider) || 'device';
-            const cred = ((state.settings && state.settings.cloudVoiceEndpoint) || '').trim();
-            if (provider !== 'device' && cred) {
-              const played = await playCloudTtsAudio(chunks.join('. '), myToken);
-              if (played || myToken !== ttsRunToken) return;
             }
             // 3. Fallback to built-in browser speechSynthesis
             speakChunkAt(0);
@@ -6672,6 +6873,221 @@ service cloud.firestore {
         };
       }
 
+      // Quick Voice & Text Briefing (Báo việc nhanh theo ngày & sắp tới)
+      function detectQuickBriefingIntent(rawInput) {
+        const s = String(rawInput || '').trim();
+        if (!s) return null;
+        // Skip explicit mutations / @internal lookups / store audit queries
+        if (/^\s*@/.test(s)) return null;
+        if (/^(giao việc|giao viec|thêm việc|them viec|nhắc việc|nhac viec|thêm gói|them goi|đặt lịch|dat lich|hẹn lịch|hen lich|nạp kiến thức|nap kien thuc|ghi nhớ|ghi nho|lưu dữ liệu|luu du lieu|cập nhật|cap nhat)\s*[:\-]/i.test(s)) return null;
+        const n = normalizeVi(s).toLowerCase().trim();
+        if (/(nha nao|diem nao|tiem nao|cua hang|chuong trinh|trung bay|\btb\b|sdt|so dien thoai|dia chi|zalo|cham chua|dat chua|rot chua)/.test(n)) return null;
+
+        // Avoid catching package/appointment/reminder creation statements like "5g viettel hết hạng vào ngày mốt"
+        const looksLikeQuestionOrBrief = (
+          /\?$/.test(s) ||
+          /(co gi moi|hom nay co gi|bao viec nhanh|bao nhanh|viec nhanh|bao cao|tong quan|tom tat|co lich gi|co hen gi|co goi nao|co goi het|goi nao|lich nao|sap toi|may gio|khi nao|nao sap|con goi|con lich|xem lich|xem goi|xem viec|kiem tra lich|kiem tra goi|kiem tra viec)/.test(n) ||
+          /^(goi|cac goi|lich|lich hen|viec|hom nay|nay)\s+(het han|het hang|sap het|sap toi|hom nay|co gi)/.test(n)
+        );
+        if (!looksLikeQuestionOrBrief) return null;
+
+        const asksToday = /(hom nay|co gi moi|bao viec nhanh|bao nhanh|viec nhanh|bao cao|tong quan|tom tat|\bnay co\b)/.test(n);
+        const asksPkg = /(goi|het han|het hang|dao han|gia han|het goi)/.test(n);
+        const asksAppt = /(lich|hen|cuoc hop|su kien|tiec|kham)/.test(n);
+        const asksTask = /(viec|deadline|cong viec|can lam|nhac)/.test(n);
+        const asksBill = /(hoa don|tien dien|tien nuoc|dien nuoc|wifi|tien nha|chua dong)/.test(n);
+        const asksUpcoming = /(sap toi|sap het|sap den|sap co|toi day|tuan nay|tuan sau|ngay nao|khi nao)/.test(n);
+
+        // Pure "Hôm nay có gì mới?" / "Báo việc nhanh" / "Báo cáo tổng quan" -> today briefing (with heads-up)
+        if (asksToday && !asksUpcoming && !(asksPkg && asksAppt && !/(hom nay|co gi moi|bao viec nhanh|bao nhanh)/.test(n))) {
+          return {
+            scope: 'today',
+            wantTask: true,
+            wantAppt: true,
+            wantPkg: true,
+            wantBill: true
+          };
+        }
+
+        // Combined or specific upcoming ask (e.g. "có gói hết hạng hay lịch gì sắp tới")
+        if (asksPkg || asksAppt || asksUpcoming || asksBill) {
+          const noneSpecific = !asksPkg && !asksAppt && !asksTask && !asksBill;
+          return {
+            scope: (asksToday && !asksUpcoming) ? 'today' : 'upcoming',
+            wantPkg: asksPkg || noneSpecific,
+            wantAppt: asksAppt || noneSpecific,
+            wantTask: asksTask || noneSpecific,
+            wantBill: asksBill || noneSpecific
+          };
+        }
+
+        if (asksToday) {
+          return { scope: 'today', wantTask: true, wantAppt: true, wantPkg: true, wantBill: true };
+        }
+        return null;
+      }
+
+      function buildQuickBriefingReply(intent) {
+        const now = new Date();
+        const pad2 = x => String(x).padStart(2, '0');
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const sameLocalDay = (d) => d && !isNaN(d.getTime()) &&
+          d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth() &&
+          d.getDate() === now.getDate();
+        const fmtHM = (d) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        const fmtDM = (d) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
+        const fmtDMY = (d) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+        const relDayVi = (diffDays) => {
+          if (diffDays < 0) return `quá hạn ${Math.abs(diffDays)} ngày`;
+          if (diffDays === 0) return 'hôm nay';
+          if (diffDays === 1) return 'ngày mai';
+          if (diffDays === 2) return 'ngày mốt';
+          return `còn ${diffDays} ngày`;
+        };
+        const dayDiffFromToday = (d) => {
+          const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+          return Math.round((d0 - todayStart) / 86400000);
+        };
+
+        const openTasks = (state.tasks || []).filter(t => t.status !== 'done' && t.due)
+          .map(t => ({ ...t, _d: new Date(t.due) }))
+          .filter(t => !isNaN(t._d.getTime()))
+          .sort((a, b) => a._d - b._d);
+
+        const allUpcomingAppts = (state.appointments || [])
+          .filter(a => a && a.time)
+          .map(a => ({ ...a, _d: new Date(a.time) }))
+          .filter(a => !isNaN(a._d.getTime()) && a._d >= new Date(todayStart.getTime()))
+          .sort((a, b) => a._d - b._d);
+
+        const allPkgs = (state.packages || [])
+          .filter(p => p && p.expiry)
+          .map(p => ({ ...p, _days: daysUntilDate(p.expiry) }))
+          .filter(p => typeof p._days === 'number' && !isNaN(p._days))
+          .sort((a, b) => a._days - b._days);
+
+        const unpaidBills = [];
+        if (Array.isArray(state.utilityBills) && state.utilityBills.length > 0 && typeof calcBillTotals === 'function') {
+          state.utilityBills.forEach(b => {
+            if (!b || b.status === 'paid' || !b.dueDate) return;
+            const dObj = new Date(b.dueDate + 'T00:00:00');
+            if (isNaN(dObj.getTime())) return;
+            const t = calcBillTotals(b);
+            if (t.unpaidItems && t.unpaidItems.length > 0) {
+              unpaidBills.push({ bill: b, totals: t, _days: dayDiffFromToday(dObj), _d: dObj });
+            }
+          });
+          unpaidBills.sort((a, b) => a._days - b._days);
+        }
+
+        // === MODE 1: BÁO NHANH HÔM NAY ===
+        if (!intent || intent.scope === 'today') {
+          const todayAppts = allUpcomingAppts.filter(a => sameLocalDay(a._d));
+          const todayTasks = openTasks.filter(t => sameLocalDay(t._d));
+          const overdueTasks = openTasks.filter(t => t._d < todayStart);
+          const todayPkgs = allPkgs.filter(p => p._days === 0);
+          const overduePkgs = allPkgs.filter(p => p._days < 0);
+          const soonPkgs = allPkgs.filter(p => p._days > 0 && p._days <= 3);
+          const urgentBills = unpaidBills.filter(x => x._days <= 0);
+
+          const lines = [`Báo việc nhanh lúc ${fmtHM(now)} hôm nay (${fmtDM(now)}):`];
+          let hasTodayItem = false;
+
+          if (todayAppts.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Lịch hẹn hôm nay (${todayAppts.length}): ` +
+              todayAppts.map(a => `${fmtHM(a._d)} — ${a.title}${a.location ? ` tại ${a.location}` : ''}`).join('; ') + '.');
+          }
+          if (todayPkgs.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Gói hết hạn hôm nay (${todayPkgs.length}): ` +
+              todayPkgs.map(p => `${p.name} (ngày ${formatDateOnly(p.expiry)})`).join('; ') + '.');
+          }
+          if (overduePkgs.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Gói đã quá hạn (${overduePkgs.length}): ` +
+              overduePkgs.slice(0, 3).map(p => `${p.name} (${relDayVi(p._days)}, hạn ${formatDateOnly(p.expiry)})`).join('; ') + '.');
+          }
+          if (todayTasks.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Việc đến hạn hôm nay (${todayTasks.length}): ` +
+              todayTasks.slice(0, 4).map(t => `${fmtHM(t._d)} — ${t.title}`).join('; ') +
+              (todayTasks.length > 4 ? ` và ${todayTasks.length - 4} việc khác` : '') + '.');
+          }
+          if (overdueTasks.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Việc trễ hạn (${overdueTasks.length}): ` +
+              overdueTasks.slice(0, 3).map(t => `${t.title} (${fmtDM(t._d)})`).join('; ') +
+              (overdueTasks.length > 3 ? ` và ${overdueTasks.length - 3} việc khác` : '') + '.');
+          }
+          if (urgentBills.length > 0) {
+            hasTodayItem = true;
+            lines.push(`• Hóa đơn cần đóng gấp (${urgentBills.length}): ` +
+              urgentBills.slice(0, 2).map(x => `${fmtMonthLabelVi(x.bill.month)} còn ${fmtVnd(x.totals.unpaidTotal)} (${relDayVi(x._days)})`).join('; ') + '.');
+          }
+
+          if (!hasTodayItem) {
+            lines.push('Hôm nay Ba chưa có lịch hẹn, việc đến hạn hay gói nào hết hạn ạ.');
+          }
+
+          // Helpful next-up heads-up when today is light or packages expire soon
+          if (soonPkgs.length > 0) {
+            lines.push(`• Gói sắp hết hạn (1–3 ngày tới): ` +
+              soonPkgs.slice(0, 3).map(p => `${p.name} (${relDayVi(p._days)}, ngày ${formatDateOnly(p.expiry)})`).join('; ') + '.');
+          }
+          if (todayAppts.length === 0) {
+            const nextAppt = allUpcomingAppts.find(a => !sameLocalDay(a._d));
+            if (nextAppt) {
+              const dd = dayDiffFromToday(nextAppt._d);
+              lines.push(`• Lịch hẹn gần nhất sắp tới: ${nextAppt.title} lúc ${fmtHM(nextAppt._d)} ${relDayVi(dd)} (${fmtDMY(nextAppt._d)}).`);
+            }
+          }
+          return lines.join('\n');
+        }
+
+        // === MODE 2: HỎI SẮP TỚI (GÓI / LỊCH / VIỆC / HÓA ĐƠN — TRẢ LỜI GỘP ĐỦ MỤC) ===
+        const lines = [];
+        if (intent.wantPkg) {
+          if (allPkgs.length === 0) {
+            lines.push('• Gói dịch vụ: Chưa có gói nào đang theo dõi.');
+          } else {
+            const items = allPkgs.slice(0, 6).map(p => `${p.name} (${relDayVi(p._days)}, ngày ${formatDateOnly(p.expiry)})`);
+            lines.push(`• Gói sắp hết hạn / quá hạn (${allPkgs.length}): ${items.join('; ')}.`);
+          }
+        }
+        if (intent.wantAppt) {
+          const upcomingNow = allUpcomingAppts.filter(a => a._d >= new Date(now.getTime() - 3600000));
+          if (upcomingNow.length === 0) {
+            lines.push('• Lịch hẹn sắp tới: Chưa có lịch hẹn nào.');
+          } else {
+            const items = upcomingNow.slice(0, 6).map(a => {
+              const dd = dayDiffFromToday(a._d);
+              return `${a.title} — ${fmtHM(a._d)} ${relDayVi(dd)} (${fmtDMY(a._d)}${a.location ? `, tại ${a.location}` : ''})`;
+            });
+            lines.push(`• Lịch hẹn sắp tới (${upcomingNow.length}): ${items.join('; ')}.`);
+          }
+        }
+        if (intent.wantTask) {
+          const nearTasks = openTasks.filter(t => dayDiffFromToday(t._d) <= 7);
+          if (nearTasks.length === 0) {
+            lines.push('• Việc cần làm (7 ngày tới): Không có việc sắp đến hạn.');
+          } else {
+            const items = nearTasks.slice(0, 5).map(t => `${t.title} (${relDayVi(dayDiffFromToday(t._d))}, ${fmtHM(t._d)} ngày ${fmtDM(t._d)})`);
+            lines.push(`• Việc cần làm sắp đến hạn (${nearTasks.length}): ${items.join('; ')}.`);
+          }
+        }
+        if (intent.wantBill && unpaidBills.length > 0) {
+          const items = unpaidBills.slice(0, 3).map(x => `${fmtMonthLabelVi(x.bill.month)} còn ${fmtVnd(x.totals.unpaidTotal)} (${relDayVi(x._days)}, hạn ${fmtDMY(x._d)})`);
+          lines.push(`• Hóa đơn chưa đóng (${unpaidBills.length}): ${items.join('; ')}.`);
+        }
+
+        if (!lines.length) {
+          return 'Hiện chưa có gói hết hạn hay lịch hẹn nào sắp tới ạ.';
+        }
+        return 'Cập nhật nhanh cho Ba:\n' + lines.join('\n');
+      }
+
       function generateAssistantReply(rawInput) {
         const input = rawInput.trim();
         const norm = normalizeVi(input);
@@ -6882,6 +7298,96 @@ service cloud.firestore {
         // Handle natural countdown/alarm/task even WITHOUT prefix (e.g. "5p nữa gọi tôi dậy", "15 phút nữa nhắc uống thuốc", "8h sáng mai đi họp")
         const timeCheck = parseNaturalVietnameseTime(input);
         const isQuestionForm = /^(co |con |nha nao|diem nao|ai |bao nhieu|may |khi nao|o dau|tai sao|la gi|xem |kiem tra |bao cao |tong quan )/.test(normClean) || /\?$/.test(input);
+        // Tự động nhận diện thêm gói dịch vụ theo dõi hạn từ chat (VD: "5g viettel hết hạng vào ngày mốt", "wifi FPT hết hạn 15/01")
+        const looksLikeNaturalPkg = !isQuestionForm && !explicitTaskPrefix && !explicitApptPrefix && (
+          /(het han|het hang|dao han|toi han|gia han|het goi)/.test(normClean) &&
+          !/(goi nao|co goi|danh sach|xem |kiem tra |sap het|het han do|het hang do)/.test(normClean) &&
+          !/^(?:goi|các gói|cac goi)\s+(?:het han|het hang|sap het)/i.test(normClean)
+        );
+        if (looksLikeNaturalPkg) {
+          const pad2 = n => String(n).padStart(2, '0');
+          const toDateStr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+          const nowD = new Date();
+          let expDate = null;
+          let cleanedName = input;
+          const dmMatch = cleanedName.match(/(?:vào\s+|ngày\s+|ngay\s+)?(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{4}))?/i);
+          const relDayMatch = cleanedName.match(/(?:sau\s+|còn\s+|con\s+)?(\d+)\s*(?:ngày|ngay)(?:\s*nữa|\s*nua)?/i);
+          if (/(?:ngày\s+|ngay\s+)?(?:mốt|mot)(?=$|\s|[,.])/i.test(cleanedName)) {
+            expDate = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + 2);
+            cleanedName = cleanedName.replace(/(?:vào\s+|vao\s+)?(?:ngày\s+|ngay\s+)?(?:mốt|mot)/gi, ' ');
+          } else if (/(?:ngày\s+|ngay\s+)?mai(?=$|\s|[,.])/i.test(cleanedName)) {
+            expDate = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + 1);
+            cleanedName = cleanedName.replace(/(?:vào\s+|vao\s+)?(?:ngày\s+|ngay\s+)?mai/gi, ' ');
+          } else if (/(?:hôm\s+nay|hom\s+nay|nay)(?=$|\s|[,.])/i.test(cleanedName)) {
+            expDate = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+            cleanedName = cleanedName.replace(/(?:vào\s+|vao\s+)?(?:hôm\s+nay|hom\s+nay|nay)/gi, ' ');
+          } else if (/(?:tuần\s+sau|tuan\s+sau)/i.test(cleanedName)) {
+            expDate = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + 7);
+            cleanedName = cleanedName.replace(/(?:vào\s+|vao\s+)?(?:tuần\s+sau|tuan\s+sau)/gi, ' ');
+          } else if (relDayMatch) {
+            const days = parseInt(relDayMatch[1], 10);
+            if (isFinite(days) && days >= 0 && days <= 3650) {
+              expDate = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + days);
+              cleanedName = cleanedName.replace(relDayMatch[0], ' ');
+            }
+          } else if (dmMatch) {
+            const dd = parseInt(dmMatch[1], 10);
+            const mm = parseInt(dmMatch[2], 10);
+            let yy = dmMatch[3] ? parseInt(dmMatch[3], 10) : nowD.getFullYear();
+            const cand = new Date(yy, mm - 1, dd);
+            if (!dmMatch[3] && cand < new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate())) cand.setFullYear(yy + 1);
+            expDate = cand;
+            cleanedName = cleanedName.replace(dmMatch[0], ' ');
+          } else if (timeCheck && timeCheck.hasTime && timeCheck.dueDate) {
+            expDate = new Date(timeCheck.dueDate.getFullYear(), timeCheck.dueDate.getMonth(), timeCheck.dueDate.getDate());
+          }
+          if (expDate) {
+            cleanedName = cleanedName
+              .replace(/(?:hết\s+hạng|het\s+hang|hết\s+hạn|het\s+han|đáo\s+hạn|dao\s+han|tới\s+hạn|toi\s+han|gia\s+hạn|gia\s+han|hết\s+gói|het\s+goi|vào|vao|ngày|ngay|thêm\s+gói|them\s+goi|gói|goi)(?=$|[\s,.])/gi, ' ')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+            const pkgName = cleanedName.length >= 2 ? cleanedName : input.trim();
+            const expStr = toDateStr(expDate);
+            const today0 = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+            const daysLeft = Math.round((expDate - today0) / 86400000);
+            const smartWarnDays = daysLeft <= 0 ? 0 : (daysLeft === 1 ? 1 : (daysLeft < 7 ? daysLeft - 1 : 7));
+            const warnLabel = daysLeft <= 0
+              ? 'hết hạn hôm nay'
+              : (daysLeft === 1 ? 'hết hạn ngày mai — nhắc ngay hôm nay' : `nhắc trước ${smartWarnDays} ngày`);
+            if (!Array.isArray(state.packages)) state.packages = [];
+            state.packages.unshift({
+              id: 'p_' + Date.now(),
+              name: pkgName,
+              provider: '',
+              expiry: expStr,
+              warnDays: smartWarnDays,
+              notes: 'Tự tạo từ chat: ' + input
+            });
+            saveState();
+            renderAll();
+            return `📦 Đã thêm gói theo dõi hạn: "${pkgName}" — hết hạn ngày ${formatDateOnly(expStr)} (${warnLabel}).`;
+          }
+        }
+
+        // Tự động nhận diện câu kể lịch hẹn/sự kiện tự nhiên (VD: "Mai tôi có tiệc sinh nhật bạn lúc 5h chiều")
+        const looksLikeNaturalAppt = !isQuestionForm && !explicitTaskPrefix && timeCheck.hasTime && timeCheck.cleanedTitle.length >= 2 && (
+          /(tiec|sinh nhat|dam cuoi|dam gio|dam hoi|lien hoan|nhau|an toi|an trua|cafe|ca phe|hen |su kien|le hoi|kham benh|tai kham|di choi|du lich|xem phim|hop mat|gap mat|chuyen bay|co lich|co buoi)/.test(normClean)
+        );
+        if (looksLikeNaturalAppt) {
+          const title = (timeCheck.cleanedTitle || input).replace(/^(?:tôi có|toi co|mình có|minh co|ba có|ba co|có|co)\s+/i, '').trim() || input;
+          const newAppt = {
+            id: 'a_' + Date.now(),
+            title,
+            time: timeCheck.dueISO,
+            location: '',
+            notes: 'Tự tạo từ chat: ' + input
+          };
+          state.appointments.unshift(newAppt);
+          saveState();
+          renderAll();
+          if (typeof scheduleLiveAlarm === 'function') scheduleLiveAlarm('Lịch hẹn: ' + title, timeCheck.dueDate, newAppt.id);
+          return `📅 Đã đặt lịch hẹn: "${title}" lúc ${formatDateTime(timeCheck.dueISO)}! Đến giờ tôi sẽ nhắc bạn.`;
+        }
         const looksLikeNaturalReminder = !isQuestionForm && (
           !!explicitTaskPrefix ||
           (timeCheck.hasTime && timeCheck.cleanedTitle.length >= 2 && (
@@ -6917,6 +7423,12 @@ service cloud.firestore {
           }
           pendingChatContext = { kind: 'need_task_time', taskId: newTask.id, createdAt: Date.now() };
           return `✅ Đã tạo việc: "${title}". Ba có muốn con hẹn giờ nhắc cụ thể (vd: "15p nữa" hoặc "8h sáng mai") không ạ?`;
+        }
+
+        // 0. Báo việc nhanh (hôm nay có gì mới / gói hết hạn / lịch sắp tới gộp chung)
+        const quickBriefIntent = detectQuickBriefingIntent(input);
+        if (quickBriefIntent) {
+          return buildQuickBriefingReply(quickBriefIntent);
         }
 
         // 1. Báo cáo tổng quan
@@ -7878,14 +8390,22 @@ service cloud.firestore {
           }`;
         });
 
+        const overdueTasks = state.tasks.filter(t => t.status !== 'done' && getTaskDueState(t).type === 'overdue');
+        const btnResched = document.getElementById('btn-reschedule-overdue');
+        const cntResched = document.getElementById('overdue-reschedule-count');
+        if (cntResched) cntResched.textContent = String(overdueTasks.length);
+        if (btnResched) btnResched.classList.toggle('hidden', overdueTasks.length === 0);
+
         const q = normalizeVi(document.getElementById('task-search').value);
         const filtered = state.tasks.filter(t => {
           if (currentTaskFilter === 'todo' && t.status !== 'todo') return false;
           if (currentTaskFilter === 'doing' && t.status !== 'doing') return false;
           if (currentTaskFilter === 'done' && t.status !== 'done') return false;
+          if (currentTaskFilter === 'soon') {
+            if (getTaskDueState(t).type !== 'soon') return false;
+          }
           if (currentTaskFilter === 'due') {
-            const st = getTaskDueState(t).type;
-            if (st !== 'overdue' && st !== 'soon') return false;
+            if (getTaskDueState(t).type !== 'overdue') return false;
           }
           if (q) {
             const hay = normalizeVi(`${t.title} ${t.category} ${t.notes}`);
@@ -8872,7 +9392,7 @@ service cloud.firestore {
         return `⚡ Không thấy "${q}" trong dữ liệu nội bộ.`;
       }
 
-      async function handleUserAsk(text) {
+      async function handleUserAsk(text, opts = {}) {
         const cleaned = text.trim();
         if (!cleaned) return;
         const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -8900,14 +9420,15 @@ service cloud.firestore {
           saveState();
           renderChat();
           if (window.lucide) lucide.createIcons();
-          if (state.settings.autoSpeak) {
+          if (state.settings.autoSpeak || (opts && (opts.forceSpeak || opts.fromWake))) {
             speakText(internalReply);
           }
           return;
         }
 
         // Quick local mutation commands always execute immediately
-        const isQuickCmd = /^(giao việc|giao viec|thêm việc|them viec|nhắc việc|nhac viec|nạp kiến thức|nap kien thuc|ghi nhớ|ghi nho|lưu dữ liệu|luu du lieu|cập nhật|cap nhat)\s*[:\-]/i.test(cleaned);
+        const quickBriefLocal = detectQuickBriefingIntent(cleaned);
+        const isQuickCmd = !!quickBriefLocal || /^(giao việc|giao viec|thêm việc|them viec|nhắc việc|nhac viec|nạp kiến thức|nap kien thuc|ghi nhớ|ghi nho|lưu dữ liệu|luu du lieu|cập nhật|cap nhat)\s*[:\-]/i.test(cleaned);
         const useGemini = !isQuickCmd && state.geminiAI && state.geminiAI.enabled && state.geminiAI.apiKey;
 
         // Live-sync granted Google Sheets right before answering so edits made 1 second ago are always reflected
@@ -8945,7 +9466,7 @@ service cloud.firestore {
           }
           state.chat = state.chat.filter(m => m.id !== typingId);
         } else {
-          reply = generateAssistantReply(effectiveQuery);
+          reply = quickBriefLocal ? buildQuickBriefingReply(quickBriefLocal) : generateAssistantReply(effectiveQuery);
           replySource = 'local';
         }
 
@@ -8954,7 +9475,7 @@ service cloud.firestore {
         saveState();
         renderChat();
         if (window.lucide) lucide.createIcons();
-        if (state.settings.autoSpeak) {
+        if (state.settings.autoSpeak || (opts && (opts.forceSpeak || opts.fromWake))) {
           speakText(reply);
         }
       }
@@ -9113,10 +9634,28 @@ service cloud.firestore {
         if (cycleBtn) {
           const t = state.tasks.find(x => x.id === cycleBtn.dataset.cycleTask);
           if (t) {
-            t.status = t.status === 'todo' ? 'doing' : (t.status === 'doing' ? 'done' : 'todo');
+            const nextStatus = t.status === 'todo' ? 'doing' : (t.status === 'doing' ? 'done' : 'todo');
+            t.status = nextStatus;
+            let spawnedMsg = '';
+            if (nextStatus === 'done' && t.repeat && t.repeat !== 'none') {
+              const base = t.due ? new Date(t.due) : new Date();
+              const nxt = new Date(isNaN(base.getTime()) ? Date.now() : base.getTime());
+              if (t.repeat === 'daily') nxt.setDate(nxt.getDate() + 1);
+              else if (t.repeat === 'weekly') nxt.setDate(nxt.getDate() + 7);
+              else if (t.repeat === 'monthly') nxt.setMonth(nxt.getMonth() + 1);
+              const pad = n => String(n).padStart(2, '0');
+              const nxtDue = `${nxt.getFullYear()}-${pad(nxt.getMonth() + 1)}-${pad(nxt.getDate())}T${pad(nxt.getHours())}:${pad(nxt.getMinutes())}`;
+              state.tasks.unshift({
+                id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                title: t.title, status: 'todo', priority: t.priority || 'medium',
+                due: nxtDue, category: t.category || '', notes: t.notes || '',
+                repeat: t.repeat, notified: false, createdAt: new Date().toISOString()
+              });
+              spawnedMsg = ' (đã tạo lịch lặp kế tiếp)';
+            }
             saveState();
             renderAll();
-            showToast(`Đã chuyển "${t.title}" sang ${t.status === 'done' ? 'Đã xong' : t.status === 'doing' ? 'Đang làm' : 'Cần làm'}.`, 'success');
+            showToast(`Đã chuyển "${t.title}" sang ${t.status === 'done' ? 'Đã xong' : t.status === 'doing' ? 'Đang làm' : 'Cần làm'}${spawnedMsg}.`, 'success');
           }
           return;
         }
@@ -9132,6 +9671,7 @@ service cloud.firestore {
             document.getElementById('task-status').value = t.status;
             document.getElementById('task-priority').value = t.priority;
             document.getElementById('task-due').value = t.due || '';
+            if (document.getElementById('task-repeat')) document.getElementById('task-repeat').value = t.repeat || 'none';
             document.getElementById('task-category').value = t.category || '';
             document.getElementById('task-notes').value = t.notes || '';
             openModal('modal-task');
@@ -9443,16 +9983,38 @@ service cloud.firestore {
           credInp.value = cred;
           if (prov === 'worker') credInp.placeholder = 'Dán link Worker (vd: https://tts.ten-cua-ba.workers.dev)';
           else if (prov === 'fpt') credInp.placeholder = 'Dán FPT.AI API Key miễn phí...';
+          else if (prov === 'gemini') credInp.placeholder = 'Để trống sẽ tự dùng Gemini API Key sẵn có của Ba...';
           else if (prov === 'elevenlabs') credInp.placeholder = 'Dán ElevenLabs API Key (giọng Adam)...';
         }
         if (copyBtn) copyBtn.classList.toggle('hidden', prov !== 'worker');
         if (hint) {
           if (prov === 'worker') hint.textContent = 'Miễn phí 100.000 lượt/ngày tại dash.cloudflare.com';
           else if (prov === 'fpt') hint.textContent = 'Đăng ký miễn phí tại console.fpt.ai';
+          else if (prov === 'gemini') hint.textContent = ((state.geminiAI && state.geminiAI.apiKey) || '').trim() ? '✅ Đã tự nhận Gemini API Key sẵn có — bấm Nghe thử ngay!' : 'Chưa có Gemini API Key — dán vào đây hoặc cài ở mục Gemini AI.';
           else if (prov === 'elevenlabs') hint.textContent = 'Đăng ký gói miễn phí tại elevenlabs.io';
         }
+        const isWorkerCode = (s) => /export\s+default|async\s+fetch\s*\(|Access-Control-Allow-Origin/i.test(String(s || ''));
+        const isCredFormatValid = (pv, s) => {
+          const t = String(s || '').trim();
+          if (!t || isWorkerCode(t)) return false;
+          if (pv === 'worker') return /^https?:\/\/[^\s]+$/i.test(t);
+          if (pv === 'gemini' || pv === 'fpt' || pv === 'elevenlabs') return !/\s/.test(t) && !/^https?:\/\//i.test(t) && t.length >= 12;
+          return true;
+        };
+        const sharedGeminiKey = ((state.geminiAI && state.geminiAI.apiKey) || '').trim();
+        const effectiveCred = (prov === 'gemini' && (!cred || !isCredFormatValid('gemini', cred))) ? sharedGeminiKey : cred;
         if (badge) {
-          if (prov !== 'device' && cred) {
+          if (prov === 'gemini' && effectiveCred) {
+            const curObj = list.find(x => x.id === idSel.value) || list[0];
+            badge.textContent = 'Đã bật: ' + curObj.label.replace(/^[^\s]+\s/, '');
+            badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800';
+          } else if (prov === 'gemini' && !effectiveCred) {
+            badge.textContent = 'Chưa có Gemini Key';
+            badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800';
+          } else if (prov !== 'device' && cred && !isCredFormatValid(prov, cred)) {
+            badge.textContent = isWorkerCode(cred) ? 'Dán nhầm mã code JS' : 'Sai định dạng link/key';
+            badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-100 text-rose-700';
+          } else if (prov !== 'device' && cred) {
             const curObj = list.find(x => x.id === idSel.value) || list[0];
             badge.textContent = 'Đã bật: ' + curObj.label.replace(/^[^\s]+\s/, '');
             badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800';
@@ -9493,7 +10055,20 @@ service cloud.firestore {
       const btnSaveCloud = document.getElementById('btn-save-cloud-voice');
       if (btnSaveCloud) {
         btnSaveCloud.addEventListener('click', () => {
+          const prov = state.settings.cloudVoiceProvider || 'device';
           const val = (document.getElementById('cloud-voice-endpoint')?.value || '').trim();
+          if (val && /export\s+default|async\s+fetch\s*\(|Access-Control-Allow-Origin/i.test(val)) {
+            showToast('Ba đang dán nhầm mã code Worker! Hãy dán link https://...workers.dev (sau khi deploy) hoặc API Key nhé.', 'warn');
+            return;
+          }
+          if (val && prov === 'worker' && !/^https?:\/\/[^\s]+$/i.test(val)) {
+            showToast('Link Worker phải bắt đầu bằng https:// (vd: https://ten-worker.workers.dev).', 'warn');
+            return;
+          }
+          if (val && (prov === 'gemini' || prov === 'fpt' || prov === 'elevenlabs') && (/\s/.test(val) || /^https?:\/\//i.test(val) || val.length < 12)) {
+            showToast(prov === 'fpt' ? 'API Key FPT.AI không chứa khoảng trắng hay link — lấy tại console.fpt.ai.' : 'API Key ElevenLabs không hợp lệ — lấy tại elevenlabs.io.', 'warn');
+            return;
+          }
           state.settings.cloudVoiceEndpoint = val;
           saveState();
           renderCloudVoiceUI();
@@ -9992,6 +10567,7 @@ service cloud.firestore {
         document.getElementById('form-task').reset();
         document.getElementById('task-id').value = '';
         document.getElementById('task-due').value = addDaysISO(1, 9, 0);
+        if (document.getElementById('task-repeat')) document.getElementById('task-repeat').value = 'none';
         openModal('modal-task');
       });
 
@@ -10118,6 +10694,7 @@ service cloud.firestore {
           status: document.getElementById('task-status').value,
           priority: document.getElementById('task-priority').value,
           due: document.getElementById('task-due').value,
+          repeat: (document.getElementById('task-repeat')?.value || 'none'),
           category: document.getElementById('task-category').value.trim(),
           notes: document.getElementById('task-notes').value.trim(),
           notified: false
@@ -10623,7 +11200,7 @@ service cloud.firestore {
             const afterWake = spoken.slice(idx + (state.voiceAuth.wakePhrase || '').length).replace(/^[\s,.:;-]+/, '').trim();
             switchTab('assistant');
             if (afterWake.length >= 2) {
-              handleUserAsk(afterWake);
+              handleUserAsk(afterWake, { forceSpeak: true, fromWake: true });
             } else {
               const greet = 'Dạ con nghe đây Ba! Ba cần hỏi gì ạ?';
               showToast(greet, 'info');
@@ -11058,7 +11635,7 @@ service cloud.firestore {
       document.getElementById('btn-xianxia-peer')?.addEventListener('click', () => setXianxiaRank('peer'));
       document.getElementById('btn-xianxia-elder')?.addEventListener('click', () => setXianxiaRank('elder'));
       document.getElementById('sel-gemini-persona')?.addEventListener('change', (e) => {
-        const val = APP_TONE_MODES[e.target.value] ? e.target.value : 'cute';
+        const val = APP_TONE_MODES[e.target.value] ? e.target.value : 'pro';
         setAppToneMode(val);
       });
 
@@ -11542,7 +12119,7 @@ service cloud.firestore {
         document.getElementById('input-gemini-key').value = key;
         const pickedPersona = APP_TONE_MODES[document.getElementById('sel-gemini-persona').value]
           ? document.getElementById('sel-gemini-persona').value
-          : 'cute';
+          : 'pro';
         state.geminiAI.apiKey = key;
         state.geminiAI.persona = pickedPersona;
         if (!state.settings) state.settings = {};
@@ -12450,7 +13027,7 @@ service cloud.firestore {
         sonicSnoozedUntil = 0;
       }
 
-      function snoozeSonicPet(durationMs = 60000) {
+      function snoozeSonicPet(durationMs = 120000) {
         clearSonicSnooze();
         sonicSnoozedUntil = Date.now() + durationMs;
         const bub = document.getElementById('sonic-bubble');
@@ -12458,14 +13035,14 @@ service cloud.firestore {
         sonicBubbleVisible = false;
         updateSonicVisibility();
         const m = getActiveMascot();
-        showToast(`🤫 Đã tạm ẩn ${m.full} trong 1 phút — sẽ tự bật lại!`, 'info');
+        showToast(`🤫 Đã tạm ẩn ${m.full} trong 2 phút — sẽ tự bật lại!`, 'info');
         sonicSnoozeTimer = setTimeout(() => {
           sonicSnoozeTimer = null;
           sonicSnoozedUntil = 0;
           if (state.settings.sonicEnabled !== false) {
             updateSonicVisibility();
             const am = getActiveMascot();
-            showToast(`${am.emoji} ${am.full} đã quay lại sau 1 phút nghỉ!`, 'info');
+            showToast(`${am.emoji} ${am.full} đã quay lại sau 2 phút nghỉ!`, 'info');
           }
         }, durationMs);
       }
@@ -12677,7 +13254,7 @@ service cloud.firestore {
         if (sonicTapCount >= 3) {
           sonicTapCount = 0;
           sonicLastTapTs = 0;
-          snoozeSonicPet(60000);
+          snoozeSonicPet(120000);
           return;
         }
 
@@ -12825,7 +13402,7 @@ service cloud.firestore {
         const tag = e.target && e.target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') {
           clearTimeout(navRestoreTimer);
-          if (mobileNavEl) mobileNavEl.classList.add('translate-y-full', 'pointer-events-none');
+          if (mobileNavEl) { mobileNavEl.classList.add('translate-y-full', 'pointer-events-none'); if (typeof syncFooterBottomSpace === 'function') syncFooterBottomSpace(); }
           ensureInputVisible(e.target);
         }
       });
@@ -12834,7 +13411,7 @@ service cloud.firestore {
         navRestoreTimer = setTimeout(() => {
           const activeTag = document.activeElement && document.activeElement.tagName;
           if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
-            if (mobileNavEl) mobileNavEl.classList.remove('translate-y-full', 'pointer-events-none');
+            if (mobileNavEl) { mobileNavEl.classList.remove('translate-y-full', 'pointer-events-none'); if (typeof syncFooterBottomSpace === 'function') syncFooterBottomSpace(); }
           }
         }, 180);
       });
@@ -16730,6 +17307,208 @@ service cloud.firestore {
         handwrite: { emoji: '🖋️', label: 'Viết tay S Pen', cls: 'bg-violet-100/80 text-violet-700' }
       };
 
+      const NOTE_URL_RE = /(?:https?:\/\/\S+|www\.\S+|\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9-]+)*\.(?:com|vn|net|org|io|gov|edu|info|co|app|me|tv|xyz|page|link|be|gl|gg|ly|shop|site|online)(?:\/\S*)?\b)/gi;
+      function isNoteItemMuted(note, kind, val) {
+        const list = Array.isArray(note && note.mutedItems) ? note.mutedItems : [];
+        const low = String(val || '').trim().toLowerCase();
+        return list.some(x => x && x.kind === kind && String(x.text || '').trim().toLowerCase() === low);
+      }
+      function getNoteLinkMatches(note) {
+        const mutedAll = Array.isArray(note && note.mutedTags) && note.mutedTags.includes('link');
+        const custom = Array.isArray(note && note.customHighlights)
+          ? note.customHighlights.filter(h => h && h.kind === 'link' && h.text).map(h => String(h.text).trim())
+          : [];
+        if (mutedAll && custom.length === 0) return [];
+        const raw = `${(note && note.title) || ''} ${(note && note.content) || ''}`;
+        const found = [];
+        if (!mutedAll) {
+          NOTE_URL_RE.lastIndex = 0;
+          let m;
+          while ((m = NOTE_URL_RE.exec(raw)) !== null) {
+            const u = m[0].trim();
+            if (u && !isNoteItemMuted(note, 'link', u) && !found.some(x => x.toLowerCase() === u.toLowerCase())) {
+              found.push(u);
+            }
+          }
+        }
+        custom.forEach(c => { if (c && !found.some(x => x.toLowerCase() === c.toLowerCase())) found.unshift(c); });
+        return found;
+      }
+      function getNoteIdeaMatches(note) {
+        const muted = Array.isArray(note && note.mutedTags) ? note.mutedTags : [];
+        const custom = Array.isArray(note && note.customHighlights)
+          ? note.customHighlights.filter(h => h && h.kind === 'idea' && h.text).map(h => String(h.text).trim())
+          : [];
+        if (muted.includes('idea') && custom.length === 0) return [];
+        const raw = `${(note && note.title) || ''} ${(note && note.content) || ''}`;
+        const cat = String((note && note.category) || '').trim();
+        const wordCount = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+        const found = [];
+        const addM = (val) => {
+          const v = String(val || '').trim();
+          if (v && !isNoteItemMuted(note, 'idea', v) && !found.some(x => x.toLowerCase() === v.toLowerCase()) && found.length < 4) found.push(v);
+        };
+        const WB_START = '(?:^|[\\s,.;:!?()\\[\\]/+\"-])';
+        const WB_END = '(?=$|[\\s,.;:!?()\\[\\]/+\"-])';
+        const strongIdeaRe = new RegExp(WB_START + '(ý tưởng|idea|làm app|nâng cấp app|tính năng mới|đề xuất|kế hoạch làm|kế hoạch tháng|kế hoạch tuần)' + WB_END, 'gi');
+        let m;
+        while ((m = strongIdeaRe.exec(raw)) !== null) addM(m[1]);
+        if (found.length === 0 && cat === 'Ý tưởng') {
+          addM('Ý tưởng');
+        } else if (found.length === 0 && wordCount > 0 && wordCount <= 25) {
+          const shortIdeaRe = new RegExp(WB_START + '(kế hoạch|dự án|nâng cấp)' + WB_END, 'gi');
+          while ((m = shortIdeaRe.exec(raw)) !== null) addM(m[1]);
+        }
+        custom.forEach(c => { if (c && !found.some(x => x.toLowerCase() === c.toLowerCase())) found.unshift(c); });
+        return found.slice(0, 4);
+      }
+      function escapeRegExpSafe(s) {
+        return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function highlightPlainNoteSegment(seg, finTerms, ideaTerms, noteId, customLinks) {
+        let html = escapeHtml(seg);
+        const rules = [];
+        (finTerms || []).forEach(t => { if (t) rules.push({ term: t, kind: 'fin', cls: 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-1 rounded font-semibold cursor-pointer transition-all' }); });
+        (ideaTerms || []).forEach(t => { if (t) rules.push({ term: t, kind: 'idea', cls: 'bg-amber-100 hover:bg-amber-200 text-amber-800 px-1 rounded font-semibold cursor-pointer transition-all' }); });
+        (customLinks || []).forEach(t => { if (t) rules.push({ term: t, kind: 'link', cls: 'underline decoration-sky-400 bg-sky-50 hover:bg-sky-100 text-sky-700 px-1 rounded font-semibold cursor-pointer transition-all' }); });
+        if (!rules.length) return html;
+        rules.sort((a, b) => b.term.length - a.term.length);
+        const combined = new RegExp('(' + rules.map(r => escapeRegExpSafe(r.term)).join('|') + ')', 'gi');
+        const nidAttr = noteId ? ` data-note-id="${escapeHtml(noteId)}"` : '';
+        return html.replace(combined, (match) => {
+          const low = match.toLowerCase();
+          const hit = rules.find(r => r.term.toLowerCase() === low);
+          const kind = hit ? hit.kind : 'hl';
+          if (kind === 'link') {
+            const href = /^https?:\/\//i.test(match) ? match : ('https://' + match);
+            return `<a data-note-hl="link" data-hl-text="${escapeHtml(match)}"${nidAttr} data-href="${escapeHtml(href)}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${hit ? hit.cls : 'underline text-sky-700'}" title="Bấm để mở link, sửa hoặc bỏ đánh dấu">${match}</a>`;
+          }
+          return `<mark data-note-hl="${kind}" data-hl-text="${escapeHtml(match)}"${nidAttr} class="${hit ? hit.cls : 'bg-yellow-100 px-0.5 rounded'}" title="Bấm để sửa hoặc bỏ đánh dấu từ này">${match}</mark>`;
+        });
+      }
+      function linkifyNoteHtml(text, finTerms, ideaTerms, noteOrMute) {
+        const src = String(text || '');
+        const isObj = noteOrMute && typeof noteOrMute === 'object';
+        const note = isObj ? noteOrMute : null;
+        const muteAll = isObj
+          ? (Array.isArray(note.mutedTags) && note.mutedTags.includes('link'))
+          : !!noteOrMute;
+        const noteId = note ? note.id : '';
+        const customLinks = note && Array.isArray(note.customHighlights)
+          ? note.customHighlights.filter(h => h && h.kind === 'link' && h.text).map(h => String(h.text).trim())
+          : [];
+        if (muteAll && customLinks.length === 0) return highlightPlainNoteSegment(src, finTerms, ideaTerms, noteId, []);
+        let out = '';
+        let lastIdx = 0;
+        NOTE_URL_RE.lastIndex = 0;
+        let m;
+        while ((m = NOTE_URL_RE.exec(src)) !== null) {
+          out += highlightPlainNoteSegment(src.slice(lastIdx, m.index), finTerms, ideaTerms, noteId, customLinks);
+          const rawUrl = m[0];
+          if (note && isNoteItemMuted(note, 'link', rawUrl)) {
+            out += escapeHtml(rawUrl);
+          } else {
+            const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : ('https://' + rawUrl);
+            out += `<a data-note-hl="link" data-hl-text="${escapeHtml(rawUrl)}" data-note-id="${escapeHtml(noteId)}" data-href="${escapeHtml(href)}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="underline decoration-sky-400 text-sky-700 hover:text-sky-900 break-all cursor-pointer" title="Bấm để mở link, sửa hoặc bỏ đánh dấu">${escapeHtml(rawUrl)}</a>`;
+          }
+          lastIdx = m.index + rawUrl.length;
+        }
+        out += highlightPlainNoteSegment(src.slice(lastIdx), finTerms, ideaTerms, noteId, customLinks);
+        return out;
+      }
+      function getNoteTagSnippet(note, terms, badgeEmoji, badgeCls) {
+        if (!terms || !terms.length) return '';
+        const src = String((note && note.content) || (note && note.title) || '').replace(/\s+/g, ' ').trim();
+        const low = src.toLowerCase();
+        const hitTerm = terms.find(t => low.includes(t.toLowerCase())) || terms[0];
+        const idx = low.indexOf(hitTerm.toLowerCase());
+        if (idx === -1) return '';
+        const start = Math.max(0, idx - 22);
+        const end = Math.min(src.length, idx + hitTerm.length + 34);
+        const pre = start > 0 ? '…' : '';
+        const post = end < src.length ? '…' : '';
+        const slice = src.slice(start, end);
+        const hi = escapeHtml(slice).replace(new RegExp('(' + escapeRegExpSafe(hitTerm) + ')', 'gi'), '<strong class="underline decoration-2">$1</strong>');
+        const kind = badgeEmoji === '💰' ? 'fin' : 'idea';
+        return `<button type="button" data-hl-jump="${kind}" title="Bấm để cuộn tới đúng đoạn trong ghi chú" class="w-full text-left mt-1.5 px-2 py-1 rounded-lg border text-[10.5px] leading-snug hover:brightness-95 active:scale-[0.99] transition ${badgeCls}"><span class="mr-1">${badgeEmoji}</span>${pre}${hi}${post}</button>`;
+      }
+      function getNoteFinanceMatches(note) {
+        const muted = Array.isArray(note && note.mutedTags) ? note.mutedTags : [];
+        const custom = Array.isArray(note && note.customHighlights)
+          ? note.customHighlights.filter(h => h && h.kind === 'fin' && h.text).map(h => String(h.text).trim())
+          : [];
+        if (muted.includes('fin') && custom.length === 0) return [];
+        const raw = `${(note && note.title) || ''} ${(note && note.content) || ''}`;
+        const low = raw.toLowerCase();
+        const cleaned = low
+          .replace(/\b(?:quý giá|đánh giá|giá trị|tác giả|tiền bối|tiền kiếp|tiền lệ|tiền đề|tiền phương|mặt tiền|tiền tệ)\b/gi, ' ');
+        const wordCount = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+        const found = [];
+        const addMatch = (val) => {
+          const v = String(val || '').trim();
+          if (v && !isNoteItemMuted(note, 'fin', v) && !found.some(x => x.toLowerCase() === v.toLowerCase()) && found.length < 4) found.push(v);
+        };
+        const amtRe = /\d+(?:[.,]\d+)?\s*(?:vnđ|vnd|đồng|triệu|nghìn|ngàn|tr|k|đ)(?=$|[\s,.;:!?()\[\]])/gi;
+        let m;
+        while ((m = amtRe.exec(cleaned)) !== null) addMatch(m[0]);
+        const WB_START = '(?:^|[\\s,.;:!?()\\[\\]/+\"-])';
+        const WB_END = '(?=$|[\\s,.;:!?()\\[\\]/+\"-])';
+        const strongRe = new RegExp(WB_START + '(hóa đơn|thanh toán|ngân hàng|chuyển khoản|tiền điện|tiền nước|tiền nhà|tiền mạng|tiền xăng|tiền học|tiền lương|lương tháng|trả nợ|trả góp|thu chi|thu nhập|chi tiêu|ngân sách|đóng tiền|nộp tiền|mua sắm|bảng giá|báo giá|giá tiền|số tiền)' + WB_END, 'gi');
+        while ((m = strongRe.exec(cleaned)) !== null) addMatch(m[1]);
+        if (found.length === 0 && wordCount > 0 && wordCount <= 15) {
+          const shortFinRe = new RegExp(WB_START + '(mua|bán|lương|thưởng|nợ|tiền|giá)' + WB_END, 'gi');
+          while ((m = shortFinRe.exec(cleaned)) !== null) addMatch(m[1]);
+        }
+        custom.forEach(c => { if (c && !found.some(x => x.toLowerCase() === c.toLowerCase())) found.unshift(c); });
+        return found.slice(0, 4);
+      }
+      function detectNoteTags(note) {
+        const raw = `${(note && note.title) || ''} ${(note && note.content) || ''} ${(note && note.category) || ''}`;
+        const low = raw.toLowerCase();
+        const tags = [];
+        if (getNoteLinkMatches(note).length > 0) tags.push('🔗 Link');
+        const WB_START = '(?:^|[\\s,.;:!?()\\[\\]/+\"-])';
+        const WB_END = '(?=$|[\\s,.;:!?()\\[\\]/+\"-])';
+        const hasPhrase = (list) => new RegExp(WB_START + '(?:' + list + ')' + WB_END, 'i').test(low);
+        if (getNoteIdeaMatches(note).length > 0) tags.push('💡 Ý tưởng');
+        if (hasPhrase('công việc|báo cáo|khách hàng|họp|cửa hàng|chỉ tiêu|kpi|deadline')) tags.push('💼 Công việc');
+        if (getNoteFinanceMatches(note).length > 0) tags.push('💰 Tài chính');
+        if (hasPhrase('lịch|lịch hẹn|cuộc hẹn|hẹn|mai|tuần sau|nhắc nhở') || /(?:^|\s)\d{1,2}(?:h\d{0,2}|:\d{2})(?=$|[\s,.;:!?])/i.test(low)) tags.push('📅 Lịch hẹn');
+        if (hasPhrase('tài liệu|quy định|hướng dẫn|sop|bảng giá|mẫu|học|sách')) tags.push('📚 Tài liệu');
+        if (tags.length === 0) tags.push('📝 Ghi chú');
+        return tags;
+      }
+
+      document.getElementById('notes-autotag-bar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-note-autotag]');
+        if (!btn) return;
+        const tg = btn.getAttribute('data-note-autotag');
+        noteActiveFilter = (tg === 'all') ? 'all' : ('tag:' + tg);
+        renderNotes();
+      });
+
+      document.getElementById('btn-reschedule-overdue')?.addEventListener('click', () => {
+        const overdue = state.tasks.filter(t => t.status !== 'done' && getTaskDueState(t).type === 'overdue');
+        if (!overdue.length) { showToast('Không có việc quá hạn cần dời.', 'info'); return; }
+        const now = new Date();
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        overdue.forEach(t => {
+          const orig = t.due ? new Date(t.due) : null;
+          const next = new Date(tomorrow);
+          if (orig && !isNaN(orig.getTime())) {
+            next.setHours(orig.getHours(), orig.getMinutes(), 0, 0);
+          } else {
+            next.setHours(9, 0, 0, 0);
+          }
+          const pad = n => String(n).padStart(2, '0');
+          t.due = `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}T${pad(next.getHours())}:${pad(next.getMinutes())}`;
+        });
+        saveState();
+        renderTasks();
+        if (typeof renderDashboard === 'function') renderDashboard();
+        showToast(`↪ Đã dời ${overdue.length} việc quá hạn sang ngày mai!`, 'success');
+      });
+
       let noteActiveFilter = 'all';
       let noteSelectedColor = 'white';
       let noteDraftSource = 'manual';
@@ -16755,6 +17534,17 @@ service cloud.firestore {
         });
       }
 
+      function syncNoteEditorListVisibility() {
+        const form = document.getElementById('form-note-editor');
+        const editing = form && !form.classList.contains('hidden');
+        const grid = document.getElementById('notes-grid');
+        const tagBar = document.getElementById('notes-autotag-bar');
+        if (grid) grid.classList.toggle('hidden', !!editing);
+        if (tagBar) {
+          if (editing) tagBar.classList.add('hidden');
+          else if (Array.isArray(state.notes) && state.notes.length > 0) tagBar.classList.remove('hidden');
+        }
+      }
       function resetNoteForm() {
         const idEl = document.getElementById('note-edit-id');
         const tEl = document.getElementById('note-input-title');
@@ -16772,6 +17562,7 @@ service cloud.firestore {
         if (chkPin) chkPin.checked = false;
         if (lbl) lbl.querySelector('span').textContent = 'Trang mới';
         document.getElementById('form-note-editor')?.classList.add('hidden');
+        if (typeof syncNoteEditorListVisibility === 'function') syncNoteEditorListVisibility();
         if (typeof clearNoteDrawPad === 'function') clearNoteDrawPad();
         if (typeof closeNoteDrawPad === 'function') closeNoteDrawPad(); else document.getElementById('note-draw-panel')?.classList.add('hidden');
         noteDraftSource = 'manual';
@@ -16788,12 +17579,37 @@ service cloud.firestore {
 
         if (countBadge) countBadge.textContent = String(state.notes.length);
 
+        const tagCounts = {};
+        state.notes.forEach(n => {
+          const tags = detectNoteTags(n);
+          tags.forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
+        });
+        const tagBar = document.getElementById('notes-autotag-bar');
+        if (tagBar) {
+          const entries = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+          if (state.notes.length > 0 && entries.length > 0) {
+            const _edOpen = !document.getElementById('form-note-editor')?.classList.contains('hidden'); tagBar.classList.toggle('hidden', _edOpen);
+            const isAll = !noteActiveFilter.startsWith('tag:');
+            tagBar.innerHTML = [
+              `<button type="button" data-note-autotag="all" class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold border transition ${isAll ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">Tất cả (${state.notes.length})</button>`,
+              ...entries.map(([tg, ct]) => {
+                const active = noteActiveFilter === 'tag:' + tg;
+                return `<button type="button" data-note-autotag="${escapeHtml(tg)}" class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold border transition ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${escapeHtml(tg)} (${ct})</button>`;
+              })
+            ].join('');
+          } else {
+            tagBar.classList.add('hidden');
+            tagBar.innerHTML = '';
+          }
+        }
+
         const filtered = state.notes.filter(n => {
           if (noteActiveFilter === 'pinned' && !n.pinned) return false;
           if (noteActiveFilter.startsWith('src:') && (n.source || 'manual') !== noteActiveFilter.slice(4)) return false;
           if (noteActiveFilter.startsWith('cat:') && (n.category || 'Cá nhân') !== noteActiveFilter.slice(4)) return false;
+          if (noteActiveFilter.startsWith('tag:') && !detectNoteTags(n).includes(noteActiveFilter.slice(4))) return false;
           if (q) {
-            const hay = `${n.title || ''} ${n.content || ''} ${n.category || ''}`.toLowerCase();
+            const hay = `${n.title || ''} ${n.content || ''} ${n.category || ''} ${detectNoteTags(n).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -16818,55 +17634,76 @@ service cloud.firestore {
           const checkedSet = new Set(Array.isArray(n.checkedLines) ? n.checkedLines : []);
           const words = (n.content || '').trim() ? (n.content || '').trim().split(/\s+/).length : 0;
           const dateStr = n.updatedAt ? new Date(n.updatedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
+          const finMatches = getNoteFinanceMatches(n);
+          const ideaMatches = getNoteIdeaMatches(n);
+          const isLinkMuted = Array.isArray(n.mutedTags) && n.mutedTags.includes('link');
+          const activeTagSnippet =
+            noteActiveFilter === 'tag:💰 Tài chính' && finMatches.length
+              ? getNoteTagSnippet(n, finMatches, '💰', 'bg-emerald-50 border-emerald-200 text-emerald-900')
+              : noteActiveFilter === 'tag:💡 Ý tưởng' && ideaMatches.length
+                ? getNoteTagSnippet(n, ideaMatches, '💡', 'bg-amber-50 border-amber-200 text-amber-900')
+                : '';
 
           let bodyHtml = '';
           if (n.isChecklist) {
             const lines = (n.content || '').split('\n').map(x => x.trim()).filter(Boolean);
-            bodyHtml = `<div class="space-y-1 mt-1.5">${lines.map((line, idx) => {
+            bodyHtml = `<div class="space-y-1 mt-1.5 max-h-40 overflow-y-auto overflow-x-hidden pr-0.5" style="overflow-wrap:anywhere;">${lines.map((line, idx) => {
               const done = checkedSet.has(idx);
               return `<label class="flex items-start gap-1.5 text-xs cursor-pointer select-none">
                 <input type="checkbox" class="note-check-item mt-0.5 accent-indigo-600 rounded" data-note-id="${escapeHtml(n.id)}" data-line-idx="${idx}" ${done ? 'checked' : ''} />
-                <span class="${done ? 'line-through text-slate-400' : 'text-slate-700'} break-words">${escapeHtml(line)}</span>
+                <span class="${done ? 'line-through text-slate-400' : 'text-slate-700'} break-words">${linkifyNoteHtml(line, finMatches, ideaMatches, n)}</span>
               </label>`;
             }).join('')}</div>`;
           } else {
-            bodyHtml = `<p class="text-xs text-slate-700 whitespace-pre-wrap break-words mt-1.5 leading-relaxed">${escapeHtml(n.content || '')}</p>`;
+            bodyHtml = `<p class="text-xs text-slate-700 whitespace-pre-wrap break-words mt-1.5 leading-relaxed max-h-40 overflow-y-auto overflow-x-hidden pr-0.5" style="overflow-wrap:anywhere;">${linkifyNoteHtml(n.content || '', finMatches, ideaMatches, n)}</p>`;
           }
 
           const drawImgHtml = n.drawingDataUrl
             ? `<div class="mt-1.5 rounded-xl border border-slate-200/70 bg-white/90 overflow-hidden"><img src="${n.drawingDataUrl}" alt="Viết tay" class="w-full h-auto max-h-40 object-contain block" /></div>`
             : '';
-          return `<article class="note-card-${escapeHtml(n.color || 'white')} note-paper-card rounded-2xl border p-3 shadow-xs flex flex-col justify-between gap-2 ${color.card}">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-xs font-bold text-slate-900 break-words leading-snug">
-                  ${n.pinned ? '<span class="mr-1" title="Đã ghim">📌</span>' : ''}${escapeHtml(n.title || 'Ghi chú nhanh')}
+          return `<article class="note-card-${escapeHtml(n.color || 'white')} note-paper-card min-w-0 overflow-hidden rounded-2xl border p-3 shadow-xs flex flex-col justify-between gap-2 ${color.card}">
+            <div class="min-w-0">
+              <div class="flex items-start justify-between gap-2 min-w-0">
+                <h4 class="min-w-0 flex-1 text-xs font-bold text-slate-900 break-words leading-snug line-clamp-2" style="overflow-wrap:anywhere;">
+                  ${n.pinned ? '<span class="mr-1" title="Đã ghim">📌</span>' : ''}${linkifyNoteHtml(n.title || 'Ghi chú nhanh', finMatches, ideaMatches, n)}
                 </h4>
                 <span class="inline-flex items-center shrink-0 text-[10px] leading-none px-1.5 py-0.5 rounded-full font-semibold ${srcMeta.cls}" title="${srcMeta.label}">${srcMeta.emoji}</span>
               </div>
+              ${activeTagSnippet}
               ${drawImgHtml}
               ${bodyHtml}
             </div>
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-1.5 py-0.5 rounded-md bg-white/80 border border-slate-200/80 text-[9.5px] font-semibold text-slate-600 truncate">${escapeHtml(n.category || 'Cá nhân')}</span>
+            <div class="flex flex-col gap-1.5 pt-2 border-t border-slate-200/60">
+              <div class="flex flex-wrap items-center gap-1 min-w-0">
+                <span class="px-1.5 py-0.5 rounded-md bg-white/80 border border-slate-200/80 text-[9.5px] font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(n.category || 'Cá nhân')}</span>
+                ${detectNoteTags(n).includes('🔗 Link') ? `<span class="inline-flex items-center gap-0.5 rounded-md bg-sky-50 border border-sky-200 text-[9.5px] font-semibold text-sky-700 whitespace-nowrap overflow-hidden"><button type="button" data-hl-jump="link" class="pl-1.5 pr-1 py-0.5 hover:bg-sky-100 transition" title="Bấm để nhảy tới link trong ghi chú">🔗 Link</button><button type="button" data-mute-tag="link" data-id="${escapeHtml(n.id)}" class="pr-1.5 pl-0.5 py-0.5 hover:bg-sky-200/70 text-sky-600 font-bold" title="Không phải link — bỏ gắn thẻ này">×</button></span>` : ''}
+                ${finMatches.length ? `<span class="inline-flex items-center gap-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[9.5px] font-semibold text-emerald-700 whitespace-nowrap overflow-hidden"><button type="button" data-hl-jump="fin" class="pl-1.5 pr-1 py-0.5 hover:bg-emerald-100 transition max-w-[110px] truncate" title="Bấm để nhảy tới chỗ Tài chính (${escapeHtml(finMatches.join(', '))})">💰 ${escapeHtml(finMatches.join(', '))}</button><button type="button" data-mute-tag="fin" data-id="${escapeHtml(n.id)}" class="pr-1.5 pl-0.5 py-0.5 hover:bg-emerald-200/70 text-emerald-600 font-bold" title="Không phải Tài chính — bỏ gắn thẻ này">×</button></span>` : ''}
+                ${ideaMatches.length ? `<span class="inline-flex items-center gap-0.5 rounded-md bg-amber-50 border border-amber-200 text-[9.5px] font-semibold text-amber-700 whitespace-nowrap overflow-hidden"><button type="button" data-hl-jump="idea" class="pl-1.5 pr-1 py-0.5 hover:bg-amber-100 transition max-w-[110px] truncate" title="Bấm để nhảy tới chỗ Ý tưởng (${escapeHtml(ideaMatches.join(', '))})">💡 ${escapeHtml(ideaMatches.join(', '))}</button><button type="button" data-mute-tag="idea" data-id="${escapeHtml(n.id)}" class="pr-1.5 pl-0.5 py-0.5 hover:bg-amber-200/70 text-amber-600 font-bold" title="Không phải Ý tưởng — bỏ gắn thẻ này">×</button></span>` : ''}
                 <span class="text-[9.5px] text-slate-400 whitespace-nowrap">${words} từ • ${dateStr}</span>
               </div>
-              <div class="flex items-center gap-0.5 shrink-0">
-                <button type="button" class="note-act-pin p-1 rounded-lg hover:bg-black/5 text-slate-500" data-id="${escapeHtml(n.id)}" title="${n.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}">
-                  <span class="text-[11px]">${n.pinned ? '📍' : '📌'}</span>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" class="note-act-edit justify-center py-1 rounded-lg bg-white/85 hover:bg-white border border-slate-200/80 text-[10.5px] font-semibold text-slate-700 flex items-center gap-1 transition" data-id="${escapeHtml(n.id)}">
+                  <span>✏️</span><span>Sửa</span>
                 </button>
-                <button type="button" class="note-act-task p-1 rounded-lg hover:bg-black/5 text-slate-500" data-id="${escapeHtml(n.id)}" title="Đẩy sang Giao việc">
-                  <span class="text-[11px]">📤</span>
+                <button type="button" class="note-act-copy justify-center py-1 rounded-lg bg-white/85 hover:bg-white border border-slate-200/80 text-[10.5px] font-semibold text-slate-700 flex items-center gap-1 transition" data-id="${escapeHtml(n.id)}">
+                  <span>📋</span><span>Chép</span>
                 </button>
-                <button type="button" class="note-act-copy p-1 rounded-lg hover:bg-black/5 text-slate-500" data-id="${escapeHtml(n.id)}" title="Copy ghi chú">
-                  <span class="text-[11px]">📋</span>
+                <button type="button" class="note-act-more justify-center py-1 rounded-lg bg-slate-100/90 hover:bg-slate-200/80 text-[10.5px] font-semibold text-slate-600 flex items-center gap-0.5 transition" data-id="${escapeHtml(n.id)}" aria-expanded="false">
+                  <span class="note-more-ico">⌄</span><span class="note-more-lbl">Mở rộng</span>
                 </button>
-                <button type="button" class="note-act-edit p-1 rounded-lg hover:bg-black/5 text-slate-500" data-id="${escapeHtml(n.id)}" title="Sửa ghi chú">
-                  <span class="text-[11px]">✏️</span>
+              </div>
+              <div class="note-more-tray hidden flex flex-col gap-1 pt-1.5 border-t border-dashed border-slate-200/80" data-tray-for="${escapeHtml(n.id)}">
+                <button type="button" class="note-act-expand w-full px-2 py-1.5 rounded-lg bg-white/90 hover:bg-amber-50 border border-slate-200/70 text-[11px] font-medium text-slate-700 flex items-center gap-2 text-left transition" data-id="${escapeHtml(n.id)}">
+                  <span>⤢</span><span>Xem toàn màn hình</span>
                 </button>
-                <button type="button" class="note-act-del p-1 rounded-lg hover:bg-red-50 text-red-500" data-id="${escapeHtml(n.id)}" title="Xóa ghi chú">
-                  <span class="text-[11px]">🗑️</span>
+                <button type="button" class="note-act-pin w-full px-2 py-1.5 rounded-lg bg-white/90 hover:bg-amber-50 border border-slate-200/70 text-[11px] font-medium text-slate-700 flex items-center gap-2 text-left transition" data-id="${escapeHtml(n.id)}">
+                  <span>${n.pinned ? '📍' : '📌'}</span><span>${n.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}</span>
+                </button>
+                <button type="button" class="note-act-task w-full px-2 py-1.5 rounded-lg bg-white/90 hover:bg-sky-50 border border-slate-200/70 text-[11px] font-medium text-slate-700 flex items-center gap-2 text-left transition" data-id="${escapeHtml(n.id)}">
+                  <span>📤</span><span>Chuyển sang Giao việc</span>
+                </button>
+                <button type="button" class="note-act-del w-full px-2 py-1.5 rounded-lg bg-white/90 hover:bg-red-50 border border-red-100 text-[11px] font-medium text-red-600 flex items-center gap-2 text-left transition" data-id="${escapeHtml(n.id)}">
+                  <span>🗑️</span><span>Xóa ghi chú</span>
                 </button>
               </div>
             </div>
@@ -16881,10 +17718,12 @@ service cloud.firestore {
         if (opening) {
           resetNoteForm();
           form.classList.remove('hidden');
+          if (typeof syncNoteEditorListVisibility === 'function') syncNoteEditorListVisibility();
           form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           setTimeout(() => document.getElementById('note-input-title')?.focus(), 60);
         } else {
           form.classList.add('hidden');
+          if (typeof syncNoteEditorListVisibility === 'function') syncNoteEditorListVisibility();
         }
       });
 
@@ -16985,19 +17824,6 @@ service cloud.firestore {
 
       document.getElementById('btn-note-voice')?.addEventListener('click', startNoteVoiceDictation);
 
-      document.getElementById('btn-notes-quick-voice')?.addEventListener('click', () => {
-        const form = document.getElementById('form-note-editor');
-        if (!form) return;
-        if (form.classList.contains('hidden')) {
-          resetNoteForm();
-          form.classList.remove('hidden');
-          form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else if (typeof closeNoteDrawPad === 'function') {
-          closeNoteDrawPad();
-        }
-        startNoteVoiceDictation();
-      });
-
       document.getElementById('form-note-editor')?.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!Array.isArray(state.notes)) state.notes = [];
@@ -17015,7 +17841,8 @@ service cloud.firestore {
         const category = document.getElementById('note-input-cat')?.value || 'Cá nhân';
         const isChecklist = !!document.getElementById('note-input-checklist')?.checked;
         const pinned = !!document.getElementById('note-input-pin')?.checked;
-        const title = titleRaw || (bodyRaw ? (bodyRaw.length > 42 ? bodyRaw.slice(0, 42) + '...' : bodyRaw) : 'Ghi chú viết tay');
+        const firstLine = (bodyRaw.split('\n')[0] || '').trim();
+        const title = titleRaw || (firstLine ? (firstLine.length > 42 ? firstLine.slice(0, 42) + '...' : firstLine) : 'Ghi chú viết tay');
 
         if (editId) {
           const idx = state.notes.findIndex(x => x.id === editId);
@@ -17054,6 +17881,7 @@ service cloud.firestore {
         saveState();
         resetNoteForm();
         document.getElementById('form-note-editor')?.classList.add('hidden');
+        if (typeof syncNoteEditorListVisibility === 'function') syncNoteEditorListVisibility();
         renderNotes();
       });
 
@@ -17145,6 +17973,7 @@ ${note.content || ''}` : (note.content || '');
             const lbl = document.getElementById('note-form-mode-label');
             if (lbl) lbl.querySelector('span').textContent = 'Sửa trang';
             document.getElementById('form-note-editor')?.classList.remove('hidden');
+            if (typeof syncNoteEditorListVisibility === 'function') syncNoteEditorListVisibility();
             document.getElementById('form-note-editor')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             document.getElementById('note-input-body')?.focus();
           }
@@ -17446,19 +18275,6 @@ ${note.content || ''}` : (note.content || '');
         }
       });
 
-      document.getElementById('btn-notes-quick-draw')?.addEventListener('click', () => {
-        const form = document.getElementById('form-note-editor');
-        if (!form) return;
-        if (form.classList.contains('hidden')) {
-          resetNoteForm();
-          form.classList.remove('hidden');
-        }
-        noteDraftSource = 'handwrite';
-        updateNoteDraftSourceBadge();
-        openNoteDrawPad('');
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-
 
       // ========================================================
       // S PEN HANDWRITING -> TEXT (OCR VIA GEMINI VISION)
@@ -17603,7 +18419,7 @@ ${note.content || ''}` : (note.content || '');
       function updateLvTonePill() {
         const pill = document.getElementById('live-voice-tone-pill');
         if (!pill) return;
-        const mode = (typeof getActiveToneMode === 'function') ? getActiveToneMode() : 'cute';
+        const mode = (typeof getActiveToneMode === 'function') ? getActiveToneMode() : 'pro';
         const meta = (typeof APP_TONE_MODES !== 'undefined' && APP_TONE_MODES[mode]) ? APP_TONE_MODES[mode] : { geminiLabel: 'Gemini' };
         const extra = (mode === 'xianxia' && typeof getXianxiaRank === 'function')
           ? (getXianxiaRank() === 'elder' ? ' • Tiền bối' : ' • Đạo hữu')
@@ -18010,27 +18826,192 @@ ${note.content || ''}` : (note.content || '');
 
       function switchNotesSubTab(sub) {
         const isBills = sub === 'bills';
+        const isFin = sub === 'finance';
+        const isNotes = !isBills && !isFin;
         const subNotes = document.getElementById('notes-sub-notes');
         const subBills = document.getElementById('notes-sub-bills');
+        const subFin = document.getElementById('notes-sub-finance');
         const hdrActions = document.getElementById('notes-header-actions');
         const bNotes = document.getElementById('btn-nsub-notes');
         const bBills = document.getElementById('btn-nsub-bills');
-        if (subNotes) subNotes.classList.toggle('hidden', isBills);
-        if (subBills) {
-          subBills.classList.toggle('hidden', !isBills);
-          subBills.classList.toggle('flex', isBills);
-        }
-        if (hdrActions) hdrActions.classList.toggle('hidden', isBills);
-        if (bNotes && bBills) {
-          bNotes.className = !isBills
-            ? 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-xs'
-            : 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100';
-          bBills.className = isBills
-            ? 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-xs'
-            : 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100';
-        }
+        const bFin = document.getElementById('btn-nsub-finance');
+        if (subNotes) subNotes.classList.toggle('hidden', !isNotes);
+        if (subBills) { subBills.classList.toggle('hidden', !isBills); subBills.classList.toggle('flex', isBills); }
+        if (subFin) { subFin.classList.toggle('hidden', !isFin); subFin.classList.toggle('flex', isFin); }
+        if (hdrActions) hdrActions.classList.toggle('hidden', !isNotes);
+        const onCls = 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-xs';
+        const offCls = 'flex-1 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100';
+        if (bNotes) bNotes.className = isNotes ? onCls : offCls;
+        if (bBills) bBills.className = isBills ? onCls : offCls;
+        if (bFin) bFin.className = isFin ? onCls : offCls;
         if (isBills) renderUtilityBills();
+        if (isFin) renderFinance();
         if (window.lucide) lucide.createIcons();
+      }
+
+      let _finInputMode = 'auto';
+      function ensureFinanceState() {
+        if (!state.finance || typeof state.finance !== 'object') state.finance = { budget: 0, entries: [] };
+        if (!Array.isArray(state.finance.entries)) state.finance.entries = [];
+        if (typeof state.finance.budget !== 'number') state.finance.budget = Number(state.finance.budget) || 0;
+      }
+      function parseFinanceInput(raw, forcedType) {
+        const s = String(raw || '').trim();
+        if (!s) return null;
+        const allNums = [...s.matchAll(/([+-])?\s*(\d+(?:[.,]\d+)?)\s*(tr|triệu|trieu|m|k|nghìn|nghin|ngàn|ngan|đ|d|vnd)?/gi)];
+        if (!allNums.length) return null;
+        const withUnit = allNums.filter(x => !!x[3]);
+        const m = withUnit.length ? withUnit[withUnit.length - 1] : allNums[allNums.length - 1];
+        const sign = m[1] || '';
+        const num = parseFloat(m[2].replace(',', '.'));
+        if (!isFinite(num) || num <= 0) return null;
+        const unit = (m[3] || '').toLowerCase();
+        let amount = num;
+        if (unit === 'tr' || unit === 'triệu' || unit === 'trieu' || unit === 'm') amount = Math.round(num * 1000000);
+        else if (unit === 'k' || unit === 'nghìn' || unit === 'nghin' || unit === 'ngàn' || unit === 'ngan') amount = Math.round(num * 1000);
+        else amount = Math.round(num);
+
+        const label = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).replace(/^[+-]+\s*/, '').replace(/\s{2,}/g, ' ').trim();
+        const low = label.toLowerCase();
+        // Chuẩn hóa không dấu + sửa lỗi gõ lặp ký tự / dư phím Telex (VD: "chuyênnr", "chuyeenr", "đưaa", "trar", "lươnng")
+        const normToken = (tok) => {
+          let t = tok.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+          t = t.replace(/([a-z])\1+/g, '$1');
+          const telexRules = [
+            [/^chuye?n[rsfxjvw]*$/, 'chuyen'],
+            [/^chuy[ernsfxjvw]*n[rsfxjvw]*$/, 'chuyen'],
+            [/^ck[rsfxjvw]*$/, 'chuyen'],
+            [/^du[aeio]*w+[rsfxjv]*$/, 'dua'],
+            [/^dua[rsfxjvw]+$/, 'dua'],
+            [/^duoc[rsfxjvw]*$/, 'duoc'],
+            [/^d[uow]c[rsfxjvw]*$/, 'duoc'],
+            [/^nhan[rsfxjvw]*$/, 'nhan'],
+            [/^luong[rsfxjvw]*$/, 'luong'],
+            [/^thuong[rsfxjvw]*$/, 'thuong'],
+            [/^bieu[rsfxjvw]*$/, 'bieu'],
+            [/^tang[rsfxjvw]*$/, 'tang'],
+            [/^gui[rsfxjvw]*$/, 'gui'],
+            [/^tra[rsfxjvw]+$/, 'tra'],
+            [/^mua[rsfxjvw]+$/, 'mua'],
+            [/^dong[rsfxjvw]*$/, 'dong'],
+            [/^nop[rsfxjvw]*$/, 'nop'],
+            [/^sam[rsfxjvw]*$/, 'sam'],
+            [/^phat[rsfxjvw]*$/, 'phat'],
+            [/^mat[rsfxjvw]*$/, 'mat'],
+            [/^hoa[rsfxjvw]*$/, 'hoa'],
+            [/^hong[rsfxjvw]*$/, 'hong'],
+            [/^tip[rsfxjvw]*$/, 'tip'],
+            [/^boa[rsfxjvw]*$/, 'boa'],
+            [/^bo[rsfxjv]+$/, 'bo'],
+          ];
+          for (const [re, rep] of telexRules) {
+            if (re.test(t)) return rep;
+          }
+          return t;
+        };
+        const norm = low.split(/\s+/).filter(Boolean).map(normToken).join(' ');
+        let type = forcedType === 'in' || forcedType === 'out' ? forcedType : 'out';
+
+        if (forcedType === 'auto' || !forcedType) {
+          const isExplicitPlus = sign === '+' || /^\+/.test(s);
+          const isExplicitMinus = sign === '-' || /^-/.test(s);
+          if (isExplicitPlus) {
+            type = 'in';
+          } else if (isExplicitMinus) {
+            type = 'out';
+          } else {
+            // 1. Cụm CHI rõ ràng (ưu tiên kiểm tra trước để tránh nhầm "cho/đưa/trả")
+            const outExplicitRe = /(?:^|\s)(cho ai|dua ai|tra tien|chi tra|tra no|tra gop|bo cho|boa cho|tip cho|tiep cho|dua ban|dua me|dua ma|dua ba|dua vo|dua chong|dua con|dua em|dua anh|dua chi|chuyen cho|gui cho|cho vay|cho muon|lam mat|mat tien|bi mat|bi phat|danh roi|dong tien|nop tien|dong hoc|dong hui|dong dien|dong nuoc|tien dien|tien nuoc|tien nha|tien mang|wifi|do xang|tien xang|xang|an sang|an trua|an toi|an vat|an uong|an com|ca phe|cafe|tra sua|di cho|sieu thi|mua sam|mua do|sua xe|rua xe|gui xe|tien rac|mung cuoi|tien dam|tien thuoc|kham benh|dat hang|ship)(?:$|\s)/i;
+            // 2. Động từ CHI đứng ĐẦU câu ("cho Nam 50k", "đưa mẹ 2tr", "mua bánh 60k", "trả nợ 1tr", "chuyển 200k")
+            const outLeadVerbRe = /^(?:cho|dua|bieu|tang|gui|chuyen|tra|nop|dong|mua|sam|uong|do|thue|ton|mat|roi|phat|ung ho|tai tro|gop|mung|dat|ship|sua|kham|giat|rua|vay|muon)(?:$|\s)/i;
+            // Riêng "ăn" và "chi" kiểm tra trên `low` để tránh nhầm tên riêng "An cho 50k" hoặc "chị 2 đưa 200k"
+            const outLeadEatRe = /^(?:ăn|chi)(?:$|\s)/i;
+            // 3. Cụm THU rõ ràng ("được/dc/nhận/lương/thưởng/lì xì/trúng/hoa hồng/khách trả/...")
+            // Lưu ý: dùng "nhận" có dấu hoặc cụm không phải "nhân viên" để tránh "bo cho nhân viên" bị hiểu nhầm là THU
+            const inExplicitRe = /(?:^|\s)(duoc|dc|nhan(?!\s+vien)|lanh|linh|kiem duoc|thu duoc|ban duoc|an duoc|luom duoc|nhat duoc|trung|li xi|luong|thuong|tien bo|hoa hong|doanh thu|tien lai|lai suat|co tuc|hoan tien|hoan thue|boi thuong|phu cap|tro cap|tien cong|thu nhap|thu tien|thu no|khach tra|khach chuyen|khach dua|khach bo|nguoi khac cho|nguoi khac bieu|nguoi khac tang|nguoi ta cho|cong|tat toan|tien loi|tien boa|boa)(?:$|\s)/i;
+            // 4. [Chủ ngữ người khác] + [cho/đưa/trả/biếu/tặng/chuyển/gửi/bo/tip] ("An cho 50k", "chị 2 đưa 200k", "Má chuyển 1tr", "Má chuyênnr 1tr")
+            const otherGivesMeRe = /^\S+(?:\s+\S+){0,3}\s+(?:cho|dua|bieu|tang|tra|chuyen|gui|thuong|bo|tip|boa)(?:$|\s)/i;
+            // 5. Ghi ngắn mỗi chữ "bo" / "tip" / "boa" / "lương" / "thưởng" / "lãi" / "lời" / "thu" / "nhận"
+            const shortInRe = /^(?:bo|tip|boa|luong|thuong|lai|loi|thu|nhan)$/i;
+
+            if (inExplicitRe.test(norm)) {
+              type = 'in';
+            } else if (outExplicitRe.test(norm)) {
+              type = 'out';
+            } else if (shortInRe.test(norm)) {
+              type = 'in';
+            } else if (outLeadEatRe.test(low) || outLeadVerbRe.test(norm)) {
+              type = 'out';
+            } else if (otherGivesMeRe.test(norm)) {
+              type = 'in';
+            } else {
+              type = 'out';
+            }
+          }
+        }
+        return { label: label || (type === 'in' ? 'Khoản thu' : 'Khoản chi'), amount, type };
+      }
+      function formatVnd(n) {
+        return Math.round(Number(n) || 0).toLocaleString('vi-VN') + ' đ';
+      }
+      function renderFinance() {
+        ensureFinanceState();
+        const now = new Date();
+        const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const ml = document.getElementById('fin-month-label');
+        if (ml) ml.textContent = `Tháng ${now.getMonth() + 1}/${now.getFullYear()}`;
+        const monthEntries = state.finance.entries.filter(e => String(e.date || '').startsWith(ym));
+        const sumIn = monthEntries.filter(e => e.type === 'in').reduce((a, e) => a + (Number(e.amount) || 0), 0);
+        const sumOut = monthEntries.filter(e => e.type === 'out').reduce((a, e) => a + (Number(e.amount) || 0), 0);
+        const bal = sumIn - sumOut;
+        const elIn = document.getElementById('fin-sum-in');
+        const elOut = document.getElementById('fin-sum-out');
+        const elBal = document.getElementById('fin-sum-bal');
+        if (elIn) elIn.textContent = formatVnd(sumIn);
+        if (elOut) elOut.textContent = formatVnd(sumOut);
+        if (elBal) elBal.textContent = formatVnd(bal);
+
+        const bInp = document.getElementById('fin-budget-input');
+        const bBar = document.getElementById('fin-budget-bar');
+        const bNote = document.getElementById('fin-budget-note');
+        const budget = Number(state.finance.budget) || 0;
+        if (bInp && document.activeElement !== bInp) bInp.value = budget > 0 ? String(budget) : '';
+        if (bBar && bNote) {
+          if (budget > 0) {
+            const pct = Math.min(100, Math.round((sumOut / budget) * 100));
+            bBar.style.width = pct + '%';
+            bBar.className = 'h-full transition-all duration-300 ' + (pct >= 100 ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-500' : 'bg-emerald-500');
+            bNote.textContent = pct >= 100
+              ? `⚠️ Đã vượt ngân sách (${formatVnd(sumOut)} / ${formatVnd(budget)} — ${pct}%)`
+              : `Đã chi ${pct}% ngân sách (${formatVnd(sumOut)} / ${formatVnd(budget)})`;
+          } else {
+            bBar.style.width = '0%';
+            bNote.textContent = 'Chưa đặt hạn mức ngân sách tháng.';
+          }
+        }
+        const list = document.getElementById('fin-entries-list');
+        if (list) {
+          if (!monthEntries.length) {
+            list.innerHTML = '<div class="text-center text-xs text-slate-400 py-6 bg-white rounded-2xl border border-dashed border-slate-200">Chưa có khoản thu/chi nào trong tháng này.</div>';
+          } else {
+            list.innerHTML = monthEntries.map(e => {
+              const isIn = e.type === 'in';
+              return `<div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-sm">${isIn ? '💚' : '💸'}</span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(e.label || '')}</p>
+                    <p class="text-[10px] text-slate-400">${escapeHtml(String(e.date || '').replace('T', ' ').slice(0, 16))}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-fin-toggle="${escapeHtml(e.id)}" class="px-2 py-0.5 rounded-lg border text-xs font-bold transition ${isIn ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100' : 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100'}" title="Chạm để đổi Thu ↔ Chi">${isIn ? '+' : '-'}${formatVnd(e.amount)} ⇄</button>
+                  <button type="button" data-fin-del="${escapeHtml(e.id)}" class="text-slate-400 hover:text-rose-600 text-xs px-1" title="Xóa">✕</button>
+                </div>
+              </div>`;
+            }).join('');
+          }
+        }
       }
 
       function renderUtilityBills() {
@@ -18306,6 +19287,67 @@ ${note.content || ''}` : (note.content || '');
 
       document.getElementById('btn-nsub-notes')?.addEventListener('click', () => switchNotesSubTab('notes'));
       document.getElementById('btn-nsub-bills')?.addEventListener('click', () => switchNotesSubTab('bills'));
+      document.getElementById('btn-nsub-finance')?.addEventListener('click', () => switchNotesSubTab('finance'));
+      ['auto', 'out', 'in'].forEach(tp => {
+        document.getElementById('btn-fin-type-' + tp)?.addEventListener('click', () => {
+          _finInputMode = tp;
+          ['auto', 'out', 'in'].forEach(k => {
+            const b = document.getElementById('btn-fin-type-' + k);
+            if (!b) return;
+            b.className = k === tp
+              ? 'px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white'
+              : 'px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-slate-100 text-slate-600';
+          });
+        });
+      });
+      document.getElementById('btn-fin-save-budget')?.addEventListener('click', () => {
+        ensureFinanceState();
+        const val = Math.max(0, Math.round(Number(document.getElementById('fin-budget-input')?.value) || 0));
+        state.finance.budget = val;
+        saveState();
+        renderFinance();
+        showToast(val > 0 ? `🎯 Đã lưu ngân sách tháng: ${formatVnd(val)}` : 'Đã tắt hạn mức ngân sách.', 'success');
+      });
+      document.getElementById('fin-quick-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ensureFinanceState();
+        const inp = document.getElementById('fin-quick-input');
+        const parsed = parseFinanceInput(inp ? inp.value : '', _finInputMode);
+        if (!parsed) { showToast('Hãy nhập kèm số tiền (vd: ăn sáng 35k, lương 12tr).', 'warn'); return; }
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        state.finance.entries.unshift({
+          id: 'fin_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          label: parsed.label, amount: parsed.amount, type: parsed.type,
+          date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`
+        });
+        if (inp) inp.value = '';
+        saveState();
+        renderFinance();
+        showToast(`${parsed.type === 'in' ? '💚 Đã ghi Thu' : '💸 Đã ghi Chi'}: ${parsed.label} (${formatVnd(parsed.amount)})`, 'success');
+      });
+      document.getElementById('fin-entries-list')?.addEventListener('click', (e) => {
+        const tog = e.target.closest('[data-fin-toggle]');
+        if (tog) {
+          ensureFinanceState();
+          const item = state.finance.entries.find(x => x.id === tog.getAttribute('data-fin-toggle'));
+          if (item) {
+            item.type = item.type === 'in' ? 'out' : 'in';
+            saveState();
+            renderFinance();
+            showToast(`⇄ Đã đổi "${item.label}" sang ${item.type === 'in' ? 'Thu' : 'Chi'}.`, 'success');
+          }
+          return;
+        }
+        const del = e.target.closest('[data-fin-del]');
+        if (!del) return;
+        ensureFinanceState();
+        const id = del.getAttribute('data-fin-del');
+        state.finance.entries = state.finance.entries.filter(x => x.id !== id);
+        saveState();
+        renderFinance();
+        showToast('Đã xóa khoản thu/chi.', 'info');
+      });
       function updateBillNotifyButtonUI() {
         const btn = document.getElementById('btn-bill-notify-perm');
         const icon = document.getElementById('bill-notify-icon');
@@ -18882,7 +19924,7 @@ ${note.content || ''}` : (note.content || '');
         const cfg = collectFbCfgFromInputs();
         saveFbCfg(cfg);
         if (!hasFbProject(cfg)) {
-          showToast('Cần điền Firebase Project ID & Web API Key trước (khi đóng gói APK con sẽ gắn sẵn).', 'warn');
+          showToast('Cần điền Firebase Project ID & Web API Key trước.', 'warn');
           return;
         }
         // Native Capacitor GoogleAuth plugin path (for packaged Android APK)
@@ -18929,18 +19971,7 @@ ${note.content || ''}` : (note.content || '');
           const fbAuth = await _loadFbWebAuth(cfg);
           const provider = new window.firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account' });
-          let cred = null;
-          try {
-            cred = await fbAuth.signInWithPopup(provider);
-          } catch (popErr) {
-            const pCode = (popErr && popErr.code) || '';
-            if (pCode === 'auth/popup-blocked' || pCode === 'auth/operation-not-supported-in-this-environment') {
-              try { sessionStorage.setItem('tlcn_fb_redirect_pending', '1'); } catch (_) {}
-              await fbAuth.signInWithRedirect(provider);
-              return;
-            }
-            throw popErr;
-          }
+          const cred = await fbAuth.signInWithPopup(provider);
           await _finalizeFbWebUser(cred && cred.user);
         } catch (err) {
           const code = (err && err.code) || '';
@@ -18951,6 +19982,10 @@ ${note.content || ''}` : (note.content || '');
             showToast('Chưa thêm tên miền ' + (location.hostname || '') + ' vào Firebase (Xác thực → Cài đặt → Miền được ủy quyền).', 'error');
           } else if (code === 'auth/operation-not-allowed') {
             showToast('Chưa bật đăng nhập Google trên Firebase.', 'error');
+          } else if (code === 'auth/popup-blocked') {
+            showToast('Trình duyệt đã chặn cửa sổ bật lên (pop-up). Hãy cho phép pop-up hoặc dùng ô Email bên dưới.', 'warn');
+          } else if (/requested action is invalid/i.test(msg)) {
+            showToast('Firebase từ chối miền hiện tại — hãy kiểm tra đã thêm ' + (location.hostname || '') + ' vào Miền được ủy quyền trong Firebase (Xác thực → Cài đặt).', 'error');
           } else {
             showToast('Không đăng nhập Google được: ' + (msg || code || 'lỗi kết nối') + ' (có thể dùng ô Email bên dưới).', 'warn');
           }
@@ -18983,13 +20018,13 @@ ${note.content || ''}` : (note.content || '');
           })().catch(e => { _fbSdkPromise = null; throw e; });
         }
         await _fbSdkPromise;
-        const appName = 'tlcn_' + cfg.projectId;
-        const existingApp = (window.firebase.apps || []).find(a => a && a.name === appName);
-        const app = existingApp || window.firebase.initializeApp({
-          apiKey: cfg.apiKey,
-          authDomain: cfg.projectId + '.firebaseapp.com',
-          projectId: cfg.projectId
-        }, appName);
+        const app = (window.firebase.apps && window.firebase.apps.length)
+          ? window.firebase.app()
+          : window.firebase.initializeApp({
+              apiKey: cfg.apiKey,
+              authDomain: cfg.projectId + '.firebaseapp.com',
+              projectId: cfg.projectId
+            });
         return app.auth();
       }
       async function _finalizeFbWebUser(user) {
@@ -19540,7 +20575,8 @@ ${note.content || ''}` : (note.content || '');
           const previewFree = !!p.previewFree;
           if (previewFree) return { isPro: false, isAdmin: (isAdminUser() && getAccountMode() === 'admin'), previewFree: true, sku: '' };
           if (isAdminUser() && (typeof getAccountMode === 'function' ? getAccountMode() === 'admin' : true)) return { isPro: true, isAdmin: true, previewFree: false, sku: 'admin' };
-          return { isPro: !!p.isPro, isAdmin: false, previewFree: false, sku: p.sku || '', licenseKey: p.licenseKey || '' };
+          const hasRealPro = !!p.isPro && p.sku !== 'admin';
+          return { isPro: hasRealPro, isAdmin: false, previewFree: false, sku: hasRealPro ? (p.sku || '') : '', licenseKey: hasRealPro ? (p.licenseKey || '') : '' };
         } catch (_) {
           const adm = isAdminUser();
           return { isPro: adm, isAdmin: adm, previewFree: false, sku: adm ? 'admin' : '' };
@@ -19578,7 +20614,8 @@ ${note.content || ''}` : (note.content || '');
         }
         if (chk) chk.checked = !!plan.previewFree;
         if (banner) banner.classList.toggle('hidden', plan.isPro);
-        document.body.style.paddingBottom = plan.isPro ? '' : '40px';
+        document.body.style.paddingBottom = '';
+        if (typeof syncFooterBottomSpace === 'function') syncFooterBottomSpace();
         if (typeof updateAvatarRoleBadges === 'function') updateAvatarRoleBadges();
 
         // Native Capacitor AdMob bridge hook (khi đóng gói APK có plugin AdMob)
@@ -20459,6 +21496,333 @@ ${note.content || ''}` : (note.content || '');
       applyCustomAvatarUI();
       syncAccountModeUI();
       applyAppPlanUI();
+
+
+
+      // Tự động canh khoảng đệm dưới footer © by HAOTH_VLG khớp chính xác thanh điều hướng / quảng cáo đang hiện
+      function syncFooterBottomSpace() {
+        const footer = document.getElementById('app-footer');
+        if (!footer) return;
+        const nav = document.getElementById('mobile-bottom-nav');
+        const ad = document.getElementById('ad-banner-slot');
+        let navH = 0;
+        if (nav && window.getComputedStyle(nav).display !== 'none' && !nav.classList.contains('translate-y-full')) {
+          navH = nav.offsetHeight || 56;
+        }
+        let adH = 0;
+        if (ad && !ad.classList.contains('hidden') && window.getComputedStyle(ad).display !== 'none') {
+          adH = ad.offsetHeight || 36;
+        }
+        const needed = Math.max(navH, adH);
+        const padPx = needed > 0 ? needed + 6 : 8;
+        footer.style.setProperty('--footer-pad-b', padPx + 'px');
+      }
+      window.addEventListener('resize', () => {
+        if (typeof syncFooterBottomSpace === 'function') syncFooterBottomSpace();
+      }, { passive: true });
+      window.addEventListener('load', () => {
+        if (typeof syncFooterBottomSpace === 'function') syncFooterBottomSpace();
+      }, { passive: true });
+      setTimeout(syncFooterBottomSpace, 80);
+
+
+      // --- Nâng cấp trải nghiệm Sổ tay: Menu "⋯ Thêm" rõ chữ + Tự giãn khung viết + Toàn màn hình ---
+      let noteEditorFullscreen = false;
+      function autoResizeNoteTextarea() {
+        const ta = document.getElementById('note-input-body');
+        if (!ta) return;
+        if (noteEditorFullscreen) {
+          ta.style.height = '';
+          ta.style.maxHeight = 'none';
+          return;
+        }
+        ta.style.maxHeight = '68vh';
+        ta.style.height = 'auto';
+        const nextH = Math.max(240, ta.scrollHeight + 4);
+        ta.style.height = Math.min(nextH, Math.round(window.innerHeight * 0.68)) + 'px';
+      }
+      let noteEditorPlaceholder = null;
+      function setNoteEditorFullscreen(on) {
+        const form = document.getElementById('form-note-editor');
+        const btn = document.getElementById('btn-note-fullscreen');
+        const ta = document.getElementById('note-input-body');
+        if (!form) return;
+        noteEditorFullscreen = !!on;
+        const fsClasses = ['fixed', 'inset-0', 'z-[10070]', 'rounded-none', 'border-0', 'flex', 'flex-col', 'overflow-y-auto', 'bg-white'];
+        const normClasses = ['rounded-3xl', 'border', 'border-amber-200/90', 'shadow-md'];
+        if (noteEditorFullscreen) {
+          if (!noteEditorPlaceholder && form.parentNode) {
+            noteEditorPlaceholder = document.createComment('note-editor-anchor');
+            form.parentNode.insertBefore(noteEditorPlaceholder, form);
+          }
+          if (form.parentNode !== document.body) {
+            document.body.appendChild(form);
+          }
+          normClasses.forEach(c => form.classList.remove(c));
+          fsClasses.forEach(c => form.classList.add(c));
+          form.style.paddingTop = 'calc(env(safe-area-inset-top, 0px) + 14px)';
+          form.style.paddingBottom = 'calc(env(safe-area-inset-bottom, 0px) + 16px)';
+          if (ta) { ta.classList.add('flex-1'); ta.style.minHeight = '55vh'; ta.style.maxHeight = 'none'; }
+          if (btn) btn.textContent = '⤡ Thu gọn';
+        } else {
+          fsClasses.forEach(c => form.classList.remove(c));
+          normClasses.forEach(c => form.classList.add(c));
+          form.style.paddingTop = '';
+          form.style.paddingBottom = '';
+          if (noteEditorPlaceholder && noteEditorPlaceholder.parentNode) {
+            noteEditorPlaceholder.parentNode.insertBefore(form, noteEditorPlaceholder);
+            noteEditorPlaceholder.parentNode.removeChild(noteEditorPlaceholder);
+            noteEditorPlaceholder = null;
+          }
+          if (ta) { ta.classList.remove('flex-1'); ta.style.minHeight = '240px'; ta.style.maxHeight = '68vh'; }
+          if (btn) btn.textContent = '⤢ Mở rộng';
+        }
+        autoResizeNoteTextarea();
+      }
+      document.getElementById('btn-note-fullscreen')?.addEventListener('click', () => {
+        setNoteEditorFullscreen(!noteEditorFullscreen);
+      });
+      document.getElementById('note-input-body')?.addEventListener('input', autoResizeNoteTextarea);
+      document.getElementById('btn-note-cancel-edit')?.addEventListener('click', () => {
+        if (noteEditorFullscreen) setNoteEditorFullscreen(false);
+      });
+      document.getElementById('form-note-editor')?.addEventListener('submit', () => {
+        if (noteEditorFullscreen) setNoteEditorFullscreen(false);
+      });
+      document.getElementById('btn-notes-new-toggle')?.addEventListener('click', () => {
+        setTimeout(autoResizeNoteTextarea, 80);
+      });
+      document.getElementById('notes-grid')?.addEventListener('click', (e) => {
+
+        const moreBtn = e.target.closest('.note-act-more');
+        if (moreBtn) {
+          e.stopPropagation();
+          const nid = moreBtn.getAttribute('data-id');
+          document.querySelectorAll('#notes-grid .note-more-tray').forEach(tr => {
+            const tid = tr.getAttribute('data-tray-for');
+            const btnEl = document.querySelector(`#notes-grid .note-act-more[data-id="${tid}"]`);
+            if (tid === nid) {
+              const willOpen = tr.classList.contains('hidden');
+              tr.classList.toggle('hidden', !willOpen);
+              if (btnEl) {
+                btnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                const ico = btnEl.querySelector('.note-more-ico');
+                const lbl = btnEl.querySelector('.note-more-lbl');
+                if (ico) ico.textContent = willOpen ? '⌃' : '⌄';
+                if (lbl) lbl.textContent = willOpen ? 'Thu hẹp' : 'Mở rộng';
+              }
+            } else {
+              tr.classList.add('hidden');
+              if (btnEl) {
+                btnEl.setAttribute('aria-expanded', 'false');
+                const ico = btnEl.querySelector('.note-more-ico');
+                const lbl = btnEl.querySelector('.note-more-lbl');
+                if (ico) ico.textContent = '⌄';
+                if (lbl) lbl.textContent = 'Mở rộng';
+              }
+            }
+          });
+          return;
+        }
+        const expandBtn = e.target.closest('.note-act-expand');
+        if (expandBtn) {
+          const card = expandBtn.closest('article');
+          const fakeEdit = card?.querySelector('.note-act-edit');
+          if (fakeEdit) {
+            fakeEdit.click();
+            setTimeout(() => {
+              if (typeof setNoteEditorFullscreen === 'function') setNoteEditorFullscreen(true);
+            }, 60);
+          }
+          return;
+        }
+        if (e.target.closest('.note-act-edit')) {
+          setTimeout(autoResizeNoteTextarea, 100);
+        }
+      });
+
+
+      // Bấm vào nhãn/đoạn nổi bật (💰 Tài chính / 💡 Ý tưởng) để nhảy thẳng tới đúng chỗ trong ghi chú dài
+      document.getElementById('notes-grid')?.addEventListener('click', (e) => {
+        const jBtn = e.target.closest('[data-hl-jump]');
+        if (!jBtn) return;
+        e.stopPropagation();
+        const kind = jBtn.getAttribute('data-hl-jump');
+        const card = jBtn.closest('article');
+        if (!card) return;
+        const marks = [...card.querySelectorAll(`[data-note-hl="${kind}"]`)];
+        if (!marks.length) return;
+        const key = 'hlIdx_' + kind;
+        const prev = Number(card.dataset[key] || -1);
+        const nextIdx = (prev + 1) % marks.length;
+        card.dataset[key] = String(nextIdx);
+        const target = marks[nextIdx];
+        const scroller = target.closest('.overflow-y-auto');
+        if (scroller) {
+          const tTop = target.offsetTop - scroller.offsetTop;
+          if (typeof scroller.scrollTo === 'function') scroller.scrollTo({ top: Math.max(0, tTop - scroller.clientHeight / 2 + target.offsetHeight / 2), behavior: 'smooth' }); else scroller.scrollTop = Math.max(0, tTop - scroller.clientHeight / 2);
+        } else {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        const ringCls = kind === 'fin' ? ['ring-2', 'ring-emerald-500', 'ring-offset-1', 'bg-emerald-200'] : kind === 'link' ? ['ring-2', 'ring-sky-500', 'ring-offset-1', 'bg-sky-100', 'rounded'] : ['ring-2', 'ring-amber-500', 'ring-offset-1', 'bg-amber-200'];
+        target.classList.add(...ringCls);
+        setTimeout(() => target.classList.remove(...ringCls), 1600);
+        if (marks.length > 1) {
+          showToast(`Đã tới vị trí ${nextIdx + 1}/${marks.length}`, 'info');
+        }
+      });
+
+
+      // --- Cho phép bỏ gắn thẻ tự động (×) & tự bôi đen đoạn bất kỳ làm Ý tưởng / Tài chính ---
+      function markSelectedNoteText(kind) {
+        const ta = document.getElementById('note-input-body');
+        if (!ta) return;
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const selected = String(ta.value || '').slice(start, end).trim();
+        if (!selected) {
+          showToast('Ba bôi đen một đoạn chữ trong ghi chú trước rồi bấm nút này nhé!', 'warn');
+          return;
+        }
+        const editId = (document.getElementById('note-edit-id')?.value || '').trim();
+        const label = kind === 'idea' ? 'Ý tưởng' : kind === 'link' ? 'Link' : 'Tài chính';
+        if (editId) {
+          const note = (state.notes || []).find(x => x.id === editId);
+          if (note) {
+            if (!Array.isArray(note.customHighlights)) note.customHighlights = [];
+            if (!note.customHighlights.some(h => h.kind === kind && String(h.text).toLowerCase() === selected.toLowerCase())) {
+              note.customHighlights.push({ kind, text: selected.slice(0, 80) });
+            }
+            if (Array.isArray(note.mutedTags)) {
+              note.mutedTags = note.mutedTags.filter(t => t !== kind);
+            }
+            if (Array.isArray(note.mutedItems)) {
+              note.mutedItems = note.mutedItems.filter(x => !(x.kind === kind && String(x.text).toLowerCase() === selected.toLowerCase()));
+            }
+            if (typeof saveState === 'function') saveState();
+            renderNotes();
+            showToast(`${kind === 'idea' ? '💡' : kind === 'link' ? '🔗' : '💰'} Đã đánh dấu "${selected.slice(0, 30)}${selected.length > 30 ? '…' : ''}" là ${label}!`, 'success');
+          }
+        } else {
+          if (!Array.isArray(window._draftNoteCustomHighlights)) window._draftNoteCustomHighlights = [];
+          if (!window._draftNoteCustomHighlights.some(h => h.kind === kind && h.text.toLowerCase() === selected.toLowerCase())) {
+            window._draftNoteCustomHighlights.push({ kind, text: selected.slice(0, 80) });
+          }
+          showToast(`${kind === 'idea' ? '💡' : kind === 'link' ? '🔗' : '💰'} Đã chọn "${selected.slice(0, 30)}${selected.length > 30 ? '…' : ''}" — bấm Lưu để hoàn tất!`, 'info');
+        }
+      }
+      document.getElementById('btn-note-mark-idea')?.addEventListener('click', () => markSelectedNoteText('idea'));
+      document.getElementById('btn-note-mark-fin')?.addEventListener('click', () => markSelectedNoteText('fin'));
+      document.getElementById('btn-note-mark-link')?.addEventListener('click', () => markSelectedNoteText('link'));
+
+      // Lưu kèm customHighlights khi tạo ghi chú mới (tìm thẻ vừa tạo ở đầu mảng state.notes)
+      document.getElementById('form-note-editor')?.addEventListener('submit', () => {
+        const drafts = window._draftNoteCustomHighlights;
+        if (Array.isArray(drafts) && drafts.length > 0) {
+          setTimeout(() => {
+            const topNote = Array.isArray(state.notes) ? state.notes[0] : null;
+            if (topNote) {
+              if (!Array.isArray(topNote.customHighlights)) topNote.customHighlights = [];
+              drafts.forEach(d => {
+                if (!topNote.customHighlights.some(h => h.kind === d.kind && h.text.toLowerCase() === d.text.toLowerCase())) {
+                  topNote.customHighlights.push(d);
+                }
+              });
+              if (typeof saveState === 'function') saveState();
+              renderNotes();
+            }
+            window._draftNoteCustomHighlights = [];
+          }, 30);
+        }
+      });
+
+      document.getElementById('notes-grid')?.addEventListener('click', (e) => {
+        const muteBtn = e.target.closest('[data-mute-tag]');
+        if (!muteBtn) return;
+        e.stopPropagation();
+        const kind = muteBtn.getAttribute('data-mute-tag');
+        const nid = muteBtn.getAttribute('data-id');
+        const note = (state.notes || []).find(x => x.id === nid);
+        if (!note) return;
+        if (!Array.isArray(note.mutedTags)) note.mutedTags = [];
+        if (!note.mutedTags.includes(kind)) note.mutedTags.push(kind);
+        if (Array.isArray(note.customHighlights)) {
+          note.customHighlights = note.customHighlights.filter(h => h.kind !== kind);
+        }
+        if (typeof saveState === 'function') saveState();
+        renderNotes();
+        showToast(kind === 'link' ? 'Đã bỏ gắn thẻ Link cho ghi chú này.' : kind === 'idea' ? 'Đã bỏ gắn thẻ Ý tưởng cho ghi chú này.' : 'Đã bỏ gắn thẻ Tài chính cho ghi chú này.', 'info');
+      });
+
+
+
+      // --- Bấm trực tiếp vào từ tô sáng (💰 / 💡 / 🔗) trong nội dung để mở nhanh: Mở link | Sửa | Bỏ riêng từ này ---
+      function closeNoteHlPopover() {
+        document.getElementById('note-hl-popover')?.remove();
+      }
+      document.getElementById('notes-grid')?.addEventListener('click', (e) => {
+        const hlEl = e.target.closest('[data-note-hl]');
+        if (!hlEl) return;
+        const nid = hlEl.getAttribute('data-note-id') || hlEl.closest('article')?.querySelector('.note-act-edit')?.getAttribute('data-id');
+        const kind = hlEl.getAttribute('data-note-hl');
+        const word = hlEl.getAttribute('data-hl-text') || hlEl.textContent || '';
+        const href = hlEl.getAttribute('data-href') || '';
+        if (!nid || !word || (kind !== 'fin' && kind !== 'idea' && kind !== 'link')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        closeNoteHlPopover();
+        const pop = document.createElement('div');
+        pop.id = 'note-hl-popover';
+        pop.className = 'fixed inset-0 z-[10080] flex items-end sm:items-center justify-center bg-slate-900/25 p-4';
+        const kindTitle = kind === 'link' ? '🔗 Liên kết' : kind === 'fin' ? '💰 Tài chính' : '💡 Ý tưởng';
+        pop.innerHTML = `<div class="w-full max-w-xs bg-white rounded-2xl shadow-xl border border-slate-200 p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-500">${kindTitle}</div>
+              <div class="text-sm font-bold text-slate-900 break-words mt-0.5">${escapeHtml(word)}</div>
+            </div>
+            <button type="button" data-pop-act="close" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">×</button>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            ${kind === 'link' && href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-pop-act="open" class="w-full px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-800 text-center transition">🌐 Mở liên kết này</a>` : ''}
+            <button type="button" data-pop-act="edit" class="w-full px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 transition">✏️ Sửa ghi chú này</button>
+            <button type="button" data-pop-act="mute-item" class="w-full px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 transition">✕ Chỉ bỏ đánh dấu "${escapeHtml(word.slice(0, 24))}${word.length > 24 ? '…' : ''}"</button>
+          </div>
+        </div>`;
+        pop.addEventListener('click', (ev) => {
+          if (ev.target === pop || ev.target.closest('[data-pop-act="close"]')) {
+            closeNoteHlPopover();
+            return;
+          }
+          if (ev.target.closest('[data-pop-act="open"]')) {
+            setTimeout(closeNoteHlPopover, 60);
+            return;
+          }
+          if (ev.target.closest('[data-pop-act="edit"]')) {
+            closeNoteHlPopover();
+            const cardEdit = document.querySelector(`#notes-grid .note-act-edit[data-id="${nid}"]`);
+            if (cardEdit) cardEdit.click();
+            return;
+          }
+          if (ev.target.closest('[data-pop-act="mute-item"]')) {
+            const note = (state.notes || []).find(x => x.id === nid);
+            if (note) {
+              if (!Array.isArray(note.mutedItems)) note.mutedItems = [];
+              if (!note.mutedItems.some(x => x.kind === kind && String(x.text).toLowerCase() === word.toLowerCase())) {
+                note.mutedItems.push({ kind, text: word });
+              }
+              if (Array.isArray(note.customHighlights)) {
+                note.customHighlights = note.customHighlights.filter(h => !(h.kind === kind && String(h.text).toLowerCase() === word.toLowerCase()));
+              }
+              if (typeof saveState === 'function') saveState();
+              renderNotes();
+              showToast(`Đã chỉ bỏ đánh dấu "${word.slice(0, 28)}" — các mục khác vẫn giữ nguyên!`, 'success');
+            }
+            closeNoteHlPopover();
+          }
+        });
+        document.body.appendChild(pop);
+      });
 
     })();
 </script>
