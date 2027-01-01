@@ -1351,6 +1351,113 @@
       overflow-x: clip;
     }
 
+    /* === VIP Tier-Matched Animated Avatar Borders (PRO = Gold, ADMIN = Crimson+Gold) === */
+    #btn-header-avatar.avatar-ring-pro {
+      animation: logoProCharge 2.8s ease-in-out infinite !important;
+      border-radius: 0.75rem;
+    }
+    .header-logo-electric.tier-pro .logo-electric-halo {
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(245, 158, 11, 0.36) 54%, rgba(217, 119, 6, 0) 80%) !important;
+      animation: logoHaloPulse 2.4s ease-in-out infinite !important;
+    }
+    @keyframes logoProCharge {
+      0%, 100% { box-shadow: 0 0 0 2px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.55), 0 0 14px rgba(254, 240, 138, 0.32); }
+      50% { box-shadow: 0 0 0 2.5px #fef08a, 0 0 14px rgba(245, 158, 11, 0.92), 0 0 22px rgba(217, 119, 6, 0.5); }
+    }
+
+    #btn-header-avatar.avatar-ring-admin {
+      animation: logoAdminCharge 2.6s ease-in-out infinite !important;
+      border-radius: 0.75rem;
+    }
+    .header-logo-electric.tier-admin .logo-electric-halo {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.65) 0%, rgba(225, 29, 72, 0.42) 52%, rgba(136, 19, 55, 0) 80%) !important;
+      animation: logoHaloPulse 2.2s ease-in-out infinite !important;
+    }
+    @keyframes logoAdminCharge {
+      0%, 100% { box-shadow: 0 0 0 2px #fbbf24, 0 0 0 3.5px rgba(159, 18, 57, 0.75), 0 0 14px rgba(225, 29, 72, 0.6); }
+      50% { box-shadow: 0 0 0 2.5px #fde68a, 0 0 0 4px rgba(217, 119, 6, 0.85), 0 0 20px rgba(225, 29, 72, 0.9), 0 0 26px rgba(251, 191, 36, 0.5); }
+    }
+
+    #avatar-modal-logo.avatar-ring-pro {
+      box-shadow: 0 0 0 2.5px #fef08a, 0 0 12px rgba(245, 158, 11, 0.85) !important;
+      animation: logoProCharge 2.8s ease-in-out infinite;
+    }
+    #avatar-modal-logo.avatar-ring-admin {
+      box-shadow: 0 0 0 2.5px #fde68a, 0 0 0 4px rgba(159, 18, 57, 0.75), 0 0 14px rgba(225, 29, 72, 0.75) !important;
+      animation: logoAdminCharge 2.6s ease-in-out infinite;
+    }
+
+    /* === Smooth Tab, Modal & Sub-window Transitions === */
+    @keyframes appTabEnter {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.992); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    [id^="tab-"]:not(.hidden) {
+      animation: appTabEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    @keyframes appModalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes appModalPanelIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.965); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    [id^="modal-"].fixed:not(.hidden) {
+      animation: appModalBackdropIn 0.22s ease-out both;
+    }
+    [id^="modal-"].fixed:not(.hidden) > div:first-child {
+      animation: appModalPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    [id^="modal-"].fixed.app-modal-closing {
+      opacity: 0 !important;
+      transition: opacity 0.16s ease-in !important;
+      pointer-events: none !important;
+    }
+    [id^="modal-"].fixed.app-modal-closing > div:first-child {
+      opacity: 0 !important;
+      transform: translate3d(0, 12px, 0) scale(0.97) !important;
+      transition: opacity 0.16s ease-in, transform 0.16s ease-in !important;
+    }
+    .app-modal-back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      font-weight: 700;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .app-modal-back-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .app-modal-back-btn:active { transform: scale(0.92); }
+    .app-modal-back-btn.is-light {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .app-modal-back-btn.is-light:hover { background: #e2e8f0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #btn-header-avatar.avatar-ring-pro,
+      #btn-header-avatar.avatar-ring-admin,
+      #avatar-modal-logo.avatar-ring-pro,
+      #avatar-modal-logo.avatar-ring-admin,
+      [id^="tab-"]:not(.hidden),
+      [id^="modal-"].fixed:not(.hidden),
+      [id^="modal-"].fixed:not(.hidden) > div:first-child {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col">
@@ -21107,8 +21214,19 @@ ${note.content || ''}` : (note.content || '');
         const role = isAdm ? 'admin' : ((plan.isPro && !plan.previewFree) ? 'pro' : 'free');
 
         const btnHdr = document.getElementById('btn-header-avatar');
+        const haloWrap = btnHdr ? btnHdr.closest('.header-logo-electric') : null;
+        const modalLogo = document.getElementById('avatar-modal-logo');
         if (btnHdr) {
-          btnHdr.classList.remove('avatar-ring-admin', 'avatar-ring-pro');
+          btnHdr.classList.toggle('avatar-ring-admin', role === 'admin');
+          btnHdr.classList.toggle('avatar-ring-pro', role === 'pro');
+        }
+        if (haloWrap) {
+          haloWrap.classList.toggle('tier-admin', role === 'admin');
+          haloWrap.classList.toggle('tier-pro', role === 'pro');
+        }
+        if (modalLogo) {
+          modalLogo.classList.toggle('avatar-ring-admin', role === 'admin');
+          modalLogo.classList.toggle('avatar-ring-pro', role === 'pro');
         }
         const pairs = [
           ['avatar-role-crown', 'avatar-role-badge'],
@@ -22123,6 +22241,97 @@ ${note.content || ''}` : (note.content || '');
         renderAdminAccountsWidePage();
         showToast(`✅ Đã thêm ${email}`, 'success');
       });
+
+            // ========== GLOBAL MODAL BACK ARROW (<) NAVIGATION STACK ==========
+      (function initModalBackNavigation() {
+        const _modalStack = [];
+        const _isOverlayModal = (el) => {
+          return !!(el && el.id && el.id.startsWith('modal-') && el.classList && el.classList.contains('fixed'));
+        };
+        function _closeModalSmoothly(el) {
+          if (!el || el.classList.contains('hidden')) return;
+          if (el.id === 'modal-admin-accounts-page' && typeof setAdminWidePageOpen === 'function') {
+            el.classList.add('app-modal-closing');
+            setTimeout(() => {
+              el.classList.remove('app-modal-closing');
+              setAdminWidePageOpen(false);
+            }, 150);
+            return;
+          }
+          el.classList.add('app-modal-closing');
+          setTimeout(() => {
+            el.classList.remove('app-modal-closing');
+            el.classList.add('hidden');
+          }, 150);
+        }
+        function _stepBackOneModal() {
+          if (!_modalStack.length) return false;
+          const topId = _modalStack.pop();
+          const topEl = document.getElementById(topId);
+          if (topEl && !topEl.classList.contains('hidden')) {
+            _closeModalSmoothly(topEl);
+          }
+          // Restore previous modal underneath if it was hidden
+          if (_modalStack.length) {
+            const prevId = _modalStack[_modalStack.length - 1];
+            const prevEl = document.getElementById(prevId);
+            if (prevEl && prevEl.classList.contains('hidden')) {
+              prevEl.classList.remove('hidden');
+            }
+          }
+          return true;
+        }
+        function _ensureBackArrow(modalEl) {
+          if (!_isOverlayModal(modalEl)) return;
+          if (modalEl.id === 'modal-confirm' || modalEl.id === 'modal-copy-fallback') return;
+          if (modalEl.querySelector('[data-modal-back-btn="1"]')) return;
+          const panel = modalEl.id === 'modal-admin-accounts-page' ? modalEl : modalEl.firstElementChild;
+          const hdr = panel && panel.firstElementChild;
+          if (!hdr || !hdr.classList || !hdr.classList.contains('flex')) return;
+          const hdrCls = hdr.className || '';
+          const isLight = /bg-white|bg-slate-50|bg-slate-100/.test(hdrCls) && !/bg-gradient/.test(hdrCls);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-modal-back-btn', '1');
+          btn.setAttribute('aria-label', 'Quay lại');
+          btn.title = 'Quay lại bước trước';
+          btn.className = 'app-modal-back-btn mr-1.5' + (isLight ? ' is-light' : '');
+          btn.textContent = '‹';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = _modalStack.lastIndexOf(modalEl.id);
+            if (idx >= 0) _modalStack.length = idx + 1;
+            _stepBackOneModal();
+          });
+          const leftWrap = hdr.firstElementChild;
+          if (leftWrap && leftWrap.tagName === 'DIV' && leftWrap.classList.contains('flex')) {
+            leftWrap.insertBefore(btn, leftWrap.firstChild);
+          } else {
+            hdr.insertBefore(btn, hdr.firstChild);
+          }
+        }
+        const _allModals = Array.from(document.querySelectorAll('[id^="modal-"]')).filter(_isOverlayModal);
+        _allModals.forEach((el) => {
+          _ensureBackArrow(el);
+          const obs = new MutationObserver(() => {
+            const isOpen = !el.classList.contains('hidden') && !el.classList.contains('app-modal-closing');
+            const idx = _modalStack.indexOf(el.id);
+            if (isOpen) {
+              _ensureBackArrow(el);
+              if (idx === -1) _modalStack.push(el.id);
+            } else if (!el.classList.contains('app-modal-closing') && idx !== -1) {
+              _modalStack.splice(idx, 1);
+            }
+          });
+          obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && _modalStack.length) {
+            e.preventDefault();
+            _stepBackOneModal();
+          }
+        });
+      })();
 
             applyCustomAvatarUI();
       syncAccountModeUI();
