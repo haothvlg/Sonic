@@ -20280,6 +20280,7 @@ ${note.content || ''}` : (note.content || '');
       document.getElementById('btn-fb-email-signup')?.addEventListener('click', () => fbEmailAuth('signup'));
       document.getElementById('btn-fb-signout')?.addEventListener('click', () => {
         saveFbAuth(null);
+        try { localStorage.removeItem(OWNER_SETUP_KEY); localStorage.setItem(ACCOUNT_MODE_KEY, 'user'); } catch (_) {}
         renderFbCfgUI();
         showToast('Đã đăng xuất khỏi tủ đám mây (dữ liệu trên máy vẫn còn nguyên).', 'info');
       });
@@ -20578,13 +20579,17 @@ ${note.content || ''}` : (note.content || '');
             return true;
           }
           // Mặc định MỌI người mở link đều là Tài khoản thường (Miễn phí).
-          // Chỉ máy chủ app mở khóa 1 lần bằng ?setup=admin mới thấy quyền cài đặt Admin khi chưa gắn Firebase.
-          if (typeof location !== 'undefined' && /[?&]setup=admin\b/i.test(location.search || '')) {
-            localStorage.setItem(OWNER_SETUP_KEY, '1');
-            return true;
-          }
-          if (localStorage.getItem(OWNER_SETUP_KEY) === '1') {
-            return true;
+          // Khi Firebase đã gắn sẵn, CHỈ tài khoản email Admin đã đăng nhập thật mới có quyền Admin/Pro.
+          const fbCfg = typeof loadFbCfg === 'function' ? loadFbCfg() : null;
+          const fbReady = !!(fbCfg && typeof hasFbProject === 'function' && hasFbProject(fbCfg));
+          if (!fbReady) {
+            if (typeof location !== 'undefined' && /[?&]setup=admin\b/i.test(location.search || '')) {
+              localStorage.setItem(OWNER_SETUP_KEY, '1');
+              return true;
+            }
+            if (localStorage.getItem(OWNER_SETUP_KEY) === '1') {
+              return true;
+            }
           }
         } catch (_) {}
         return false;
