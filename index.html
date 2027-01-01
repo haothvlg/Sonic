@@ -19969,27 +19969,25 @@ ${note.content || ''}` : (note.content || '');
           showToast('Hãy mở qua link Web (https://haothvlg.github.io/Sonic/) hoặc dùng Email & Mật khẩu bên dưới.', 'warn');
           return;
         }
-        const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
         const startGoogleRedirect = async (fbAuthObj, provObj) => {
-          try { sessionStorage.setItem('tlcn_fb_redirect_pending', '1'); } catch (_) {}
-          showToast('Đang chuyển sang trang đăng nhập Google (cùng 1 tab)...', 'info');
+          try {
+            localStorage.setItem('tlcn_fb_redirect_pending', '1');
+            sessionStorage.setItem('tlcn_fb_redirect_pending', '1');
+          } catch (_) {}
+          showToast('Đang chuyển sang trang đăng nhập Google...', 'info');
           await fbAuthObj.signInWithRedirect(provObj);
         };
         try {
           const fbAuth = await _loadFbWebAuth(cfg);
           const provider = new window.firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account' });
-          if (isMobileUa) {
-            await startGoogleRedirect(fbAuth, provider);
-            return;
-          }
           showToast('Đang mở cửa sổ đăng nhập Google...', 'info');
           const cred = await fbAuth.signInWithPopup(provider);
           await _finalizeFbWebUser(cred && cred.user);
         } catch (err) {
           const code = (err && err.code) || '';
           const msg = (err && err.message) || '';
-          if (code === 'auth/popup-blocked' && !isMobileUa) {
+          if (code === 'auth/popup-blocked') {
             try {
               const fbAuth = await _loadFbWebAuth(cfg);
               const provider = new window.firebase.auth.GoogleAuthProvider();
@@ -20059,6 +20057,11 @@ ${note.content || ''}` : (note.content || '');
           refreshToken: user.refreshToken || '',
           expiresAt: Date.now() + 3500 * 1000
         });
+        const _signedEmail = String(user.email || '').trim().toLowerCase();
+        const _isAdminEmail = (typeof getAllAdminEmails === 'function') && getAllAdminEmails().includes(_signedEmail);
+        if (_isAdminEmail) {
+          try { localStorage.setItem(ACCOUNT_MODE_KEY, 'admin'); } catch (_) {}
+        }
         renderFbCfgUI();
         if (typeof syncAccountModeUI === 'function') syncAccountModeUI();
         if (typeof applyAppPlanUI === 'function') applyAppPlanUI();
@@ -20071,8 +20074,11 @@ ${note.content || ''}` : (note.content || '');
       }
       // Handle Google redirect sign-in completion on mobile browsers
       try {
-        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('tlcn_fb_redirect_pending') === '1') {
-          sessionStorage.removeItem('tlcn_fb_redirect_pending');
+        const hasPending = (typeof localStorage !== 'undefined' && localStorage.getItem('tlcn_fb_redirect_pending') === '1')
+          || (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('tlcn_fb_redirect_pending') === '1');
+        if (hasPending) {
+          try { localStorage.removeItem('tlcn_fb_redirect_pending'); } catch (_) {}
+          try { sessionStorage.removeItem('tlcn_fb_redirect_pending'); } catch (_) {}
           const rCfg = loadFbCfg();
           if (hasFbProject(rCfg)) {
             _loadFbWebAuth(rCfg).then(a => a.getRedirectResult()).then(res => {
