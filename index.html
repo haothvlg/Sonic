@@ -4258,7 +4258,7 @@
               <!-- Signed-out View -->
               <div id="fb-auth-signedout" class="space-y-1.5">
                 <button id="btn-fb-google-signin" type="button" class="w-full px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-                  <span>🔐</span><span>Đăng nhập bằng Google (1 chạm trên APK/Web)</span>
+                  <span>🔐</span><span>Đăng nhập bằng Google (1 chạm trên Web &amp; APK)</span>
                 </button>
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="fb-auth-email" type="email" autocomplete="email" placeholder="Email của bạn" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -18714,7 +18714,7 @@ ${note.content || ''}` : (note.content || '');
           const c = raw ? JSON.parse(raw) : {};
           return {
             projectId: String(c.projectId || FB_BUILTIN_CONFIG.projectId || '').trim(),
-            apiKey: String(c.apiKey || FB_BUILTIN_CONFIG.apiKey || '').trim(),
+            apiKey: String((c.apiKey === 'AIzaSyAmoSt7HV1rM9D8QfeF8dG1950ril3RZ2Q' ? FB_BUILTIN_CONFIG.apiKey : (c.apiKey || FB_BUILTIN_CONFIG.apiKey)) || '').trim(),
             syncCode: String(c.syncCode || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''),
             autoSync: !!c.autoSync,
             lastSyncAt: Number(c.lastSyncAt) || 0
@@ -18919,9 +18919,111 @@ ${note.content || ''}` : (note.content || '');
           }
           return;
         }
-        // Friendly notice when running standalone HTML outside APK
-        showToast('Nút Google 1 chạm chạy khi đóng gói APK (Capacitor) — hiện tại Ba dùng ô Email & Mật khẩu ngay bên dưới để test liền nhé!', 'info');
+        // Web Google Sign-In via Firebase Auth JS SDK (loaded on demand)
+        if (typeof location !== 'undefined' && location.protocol === 'file:') {
+          showToast('Hãy mở qua link Web (https://haothvlg.github.io/Sonic/) hoặc dùng Email & Mật khẩu bên dưới.', 'warn');
+          return;
+        }
+        try {
+          showToast('Đang mở cửa sổ đăng nhập Google...', 'info');
+          const fbAuth = await _loadFbWebAuth(cfg);
+          const provider = new window.firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          let cred = null;
+          try {
+            cred = await fbAuth.signInWithPopup(provider);
+          } catch (popErr) {
+            const pCode = (popErr && popErr.code) || '';
+            if (pCode === 'auth/popup-blocked' || pCode === 'auth/operation-not-supported-in-this-environment') {
+              try { sessionStorage.setItem('tlcn_fb_redirect_pending', '1'); } catch (_) {}
+              await fbAuth.signInWithRedirect(provider);
+              return;
+            }
+            throw popErr;
+          }
+          await _finalizeFbWebUser(cred && cred.user);
+        } catch (err) {
+          const code = (err && err.code) || '';
+          const msg = (err && err.message) || '';
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            showToast('Đã hủy đăng nhập Google.', 'info');
+          } else if (code === 'auth/unauthorized-domain') {
+            showToast('Chưa thêm tên miền ' + (location.hostname || '') + ' vào Firebase (Xác thực → Cài đặt → Miền được ủy quyền).', 'error');
+          } else if (code === 'auth/operation-not-allowed') {
+            showToast('Chưa bật đăng nhập Google trên Firebase.', 'error');
+          } else {
+            showToast('Không đăng nhập Google được: ' + (msg || code || 'lỗi kết nối') + ' (có thể dùng ô Email bên dưới).', 'warn');
+          }
+        }
       }
+
+      let _fbSdkPromise = null;
+      function _loadScriptOnce(url) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[src="' + url + '"]');
+          if (existing) {
+            if (existing.getAttribute('data-loaded') === '1') return resolve();
+            existing.addEventListener('load', () => resolve(), { once: true });
+            existing.addEventListener('error', () => reject(new Error('Không tải được SDK Firebase')), { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = () => { s.setAttribute('data-loaded', '1'); resolve(); };
+          s.onerror = () => reject(new Error('Không tải được SDK Firebase'));
+          document.head.appendChild(s);
+        });
+      }
+      async function _loadFbWebAuth(cfg) {
+        if (!_fbSdkPromise) {
+          _fbSdkPromise = (async () => {
+            await _loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');
+            await _loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js');
+          })().catch(e => { _fbSdkPromise = null; throw e; });
+        }
+        await _fbSdkPromise;
+        const appName = 'tlcn_' + cfg.projectId;
+        const existingApp = (window.firebase.apps || []).find(a => a && a.name === appName);
+        const app = existingApp || window.firebase.initializeApp({
+          apiKey: cfg.apiKey,
+          authDomain: cfg.projectId + '.firebaseapp.com',
+          projectId: cfg.projectId
+        }, appName);
+        return app.auth();
+      }
+      async function _finalizeFbWebUser(user) {
+        if (!user) throw new Error('missing user');
+        const idToken = await user.getIdToken(true);
+        saveFbAuth({
+          uid: user.uid,
+          email: user.email || 'Google User',
+          idToken,
+          refreshToken: user.refreshToken || '',
+          expiresAt: Date.now() + 3500 * 1000
+        });
+        renderFbCfgUI();
+        if (typeof syncAccountModeUI === 'function') syncAccountModeUI();
+        if (typeof applyAppPlanUI === 'function') applyAppPlanUI();
+        if (typeof updateAvatarRoleBadges === 'function') updateAvatarRoleBadges();
+        const isAdm = (typeof isAdminUser === 'function' && isAdminUser());
+        showToast(isAdm
+          ? `👑 Đã đăng nhập Admin (${user.email})!`
+          : `✅ Đã đăng nhập Google (${user.email})!`, 'success');
+        if (typeof smartCloudSync === 'function') smartCloudSync(true);
+      }
+      // Handle Google redirect sign-in completion on mobile browsers
+      try {
+        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('tlcn_fb_redirect_pending') === '1') {
+          sessionStorage.removeItem('tlcn_fb_redirect_pending');
+          const rCfg = loadFbCfg();
+          if (hasFbProject(rCfg)) {
+            _loadFbWebAuth(rCfg).then(a => a.getRedirectResult()).then(res => {
+              if (res && res.user) _finalizeFbWebUser(res.user);
+            }).catch(() => {});
+          }
+        }
+      } catch (_) {}
 
       async function getFbRequestSpec(cfg) {
         const auth = await ensureFreshIdToken(cfg);
@@ -19436,8 +19538,8 @@ ${note.content || ''}` : (note.content || '');
           const raw = localStorage.getItem(APP_PLAN_KEY);
           const p = raw ? JSON.parse(raw) : {};
           const previewFree = !!p.previewFree;
-          if (previewFree) return { isPro: false, isAdmin: isAdminUser(), previewFree: true, sku: '' };
-          if (isAdminUser()) return { isPro: true, isAdmin: true, previewFree: false, sku: 'admin' };
+          if (previewFree) return { isPro: false, isAdmin: (isAdminUser() && getAccountMode() === 'admin'), previewFree: true, sku: '' };
+          if (isAdminUser() && (typeof getAccountMode === 'function' ? getAccountMode() === 'admin' : true)) return { isPro: true, isAdmin: true, previewFree: false, sku: 'admin' };
           return { isPro: !!p.isPro, isAdmin: false, previewFree: false, sku: p.sku || '', licenseKey: p.licenseKey || '' };
         } catch (_) {
           const adm = isAdminUser();
