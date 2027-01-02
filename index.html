@@ -2720,7 +2720,10 @@
               <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚖️</span><span>Chỉ số cơ thể &amp; BMI</span></h3>
               <p class="text-[10.5px] text-slate-500">Tính tự động BMI (chuẩn châu Á), BMR, TDEE &amp; lượng nước</p>
             </div>
-            <button id="btn-health-ask-ai" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[10.5px] font-bold shrink-0">✨ Hỏi AI</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-open-health-notes-full" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10.5px] font-bold shrink-0">📋 Ghi chú</button>
+              <button id="btn-health-ask-ai" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[10.5px] font-bold shrink-0">✨ Hỏi AI</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
             <label class="space-y-0.5">
@@ -2820,6 +2823,14 @@
           </form>
           <div id="hl-workout-list" class="space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin"></div>
         </section>
+
+        <button id="btn-open-health-notes-card" type="button" class="w-full text-left bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 border border-emerald-200 hover:border-emerald-400 rounded-2xl p-3.5 shadow-xs flex items-center justify-between gap-2 transition active:scale-[0.99]">
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold text-emerald-950 flex items-center gap-1.5"><span>📋</span><span>Ghi chú Sức khỏe</span></h3>
+            <p class="text-[11px] text-emerald-800/80 mt-0.5">Mở trang riêng toàn màn hình để xem thực đơn, lịch tập &amp; ghi chú</p>
+          </div>
+          <span id="hl-notes-count" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold shrink-0">0</span>
+        </button>
       </div>
 
       <!-- SUB-TAB 5: TỬ VI -->
@@ -2831,7 +2842,10 @@
             <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-1.5 mt-0.5"><span>📜</span><span>Bói toán — Diễn Cầm Tam Thế</span></h3>
             <p class="text-[11px] text-amber-50/95 mt-0.5">34 mục lục cổ thư • Xem cưới hỏi, vợ chồng, tuổi, mệnh, giờ sanh</p>
           </div>
-          <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white/20 backdrop-blur-xs text-[11px] font-extrabold whitespace-nowrap">Mở trang ›</span>
+          <div class="shrink-0 flex flex-col items-end gap-1">
+            <span id="bt-entry-admin-lock-badge" class="hidden px-2 py-0.5 rounded-full bg-slate-900/75 text-amber-200 text-[9.5px] font-bold whitespace-nowrap">🔒 Đang tắt với user</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-white/20 backdrop-blur-xs text-[11px] font-extrabold whitespace-nowrap">Mở trang ›</span>
+          </div>
         </button>
 
         <!-- Fortune Chart Form -->
@@ -2883,6 +2897,7 @@
             <button id="btn-tv-ask-ai" type="button" class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">✨ AI luận sâu</button>
           </div>
           <div id="tv-result-card" class="hidden rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 border border-amber-200 p-3.5 space-y-2.5"></div>
+          <div id="tv-ai-deep-card" class="hidden rounded-2xl bg-white border border-indigo-200 p-3.5 shadow-xs space-y-2.5 text-xs"></div>
         </section>
 
         <!-- Saved Charts -->
@@ -4561,32 +4576,81 @@
     <span>Thu gọn</span>
   </button>
 
-  <!-- PRIVACY POLICY MODAL (For Google Play Compliance & User Transparency) -->
-  <div id="modal-privacy" class="fixed inset-0 z-[120] hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-3">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0 bg-emerald-50/60">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-          <h3 class="text-sm font-bold text-slate-900">Chính sách bảo mật (30/12/2026)</h3>
+  <!-- PRIVACY POLICY MODAL (Professional, Google Play & App Store Compliance) -->
+  <div id="modal-privacy" class="fixed inset-0 z-[120] hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-3 font-sans">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden antialiased">
+      <div class="px-4 py-3.5 border-b border-emerald-100 flex items-center justify-between gap-3 shrink-0 bg-gradient-to-r from-emerald-50 to-teal-50">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Chính sách Bảo mật &amp; Quyền riêng tư</h3>
+            <p class="text-[11px] text-emerald-800/90 font-medium">Cập nhật lần cuối: 02/01/2027 • Ứng dụng Trợ Lý Cá Nhân</p>
+          </div>
         </div>
-        <button id="btn-close-privacy" type="button" class="w-7 h-7 rounded-full hover:bg-slate-200/70 text-slate-500 flex items-center justify-center text-sm font-bold">✕</button>
+        <button id="btn-close-privacy" type="button" aria-label="Đóng chính sách bảo mật" class="w-8 h-8 rounded-full hover:bg-slate-200/70 text-slate-500 flex items-center justify-center text-sm font-bold shrink-0 transition">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto scrollbar-thin space-y-3 text-xs text-slate-700 leading-relaxed">
-        <p><strong class="text-slate-900">1. Lưu trữ cục bộ:</strong> Toàn bộ công việc, lịch hẹn, gói dịch vụ, sổ tay, kho kiến thức và lịch sử chat được lưu trực tiếp trên thiết bị của bạn (<code>localStorage</code>). App không có máy chủ riêng để thu thập hay bán dữ liệu.</p>
-        <p><strong class="text-slate-900">2. Quyền Micro:</strong> Chỉ hoạt động khi bạn chủ động bấm mic, đọc ghi chú hoặc bật <b>Live Voice</b>. Không ghi âm ngầm.</p>
-        <p><strong class="text-slate-900">3. Ảnh &amp; S Pen:</strong> Khi bạn dùng <b>Đọc từ ảnh</b> hoặc OCR <b>S Pen</b>, ảnh chỉ được dùng để trích xuất chữ tiếng Việt phục vụ bạn. App không tự quét thư viện ảnh.</p>
-        <p><strong class="text-slate-900">4. Google Gemini API (BYOK):</strong> Nếu bạn tự gắn API Key Gemini cá nhân để chat online hoặc đọc ảnh/viết tay, nội dung sẽ gửi trực tiếp tới máy chủ Google Gemini theo chính sách bảo mật của Google. Key lưu trên máy của bạn.</p>
-        <p><strong class="text-slate-900">5. Google Sheets:</strong> Chỉ đọc link chia sẻ bạn chủ động dán và cấp quyền; có thể thu hồi hoặc xóa bất kỳ lúc nào.</p>
-        <p><strong class="text-slate-900">6. Quyền xóa dữ liệu:</strong> Bạn có thể xóa từng mục, xóa API Key, thu hồi quyền Sheet hoặc xóa sạch toàn bộ dữ liệu bằng cách gỡ ứng dụng / xóa bộ nhớ app.</p>
-        <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">Nhà phát triển: <b>HAOTH_VLG</b> (Trần Hoàng Hảo) · Email: <a href="mailto:Haoth.vlg@gmail.com" class="text-indigo-600 font-semibold hover:underline">Haoth.vlg@gmail.com</a></p>
+      <div class="p-4 sm:p-5 overflow-y-auto scrollbar-thin space-y-3.5 text-[12.5px] text-slate-700 leading-relaxed font-normal">
+        <p class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 text-slate-800">
+          Chúng tôi tôn trọng quyền riêng tư của bạn. Ứng dụng <strong>Trợ Lý Cá Nhân</strong> được thiết kế theo nguyên tắc <strong>ưu tiên lưu trữ cục bộ trên thiết bị</strong>, minh bạch về quyền truy cập và không thu thập hay bán dữ liệu cá nhân cho bên thứ ba.
+        </p>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">1. Dữ liệu và nơi lưu trữ</h4>
+          <p>Toàn bộ công việc, lịch hẹn, ghi chú, sổ tay sức khỏe, kho kiến thức cá nhân, lá số tử vi đã lưu và lịch sử trò chuyện được lưu trữ trực tiếp trên trình duyệt hoặc bộ nhớ thiết bị của bạn thông qua cơ chế <code>localStorage</code> và bộ nhớ nội bộ của ứng dụng. Nhà phát triển không sở hữu máy chủ trung gian để đọc hoặc khai thác nội dung riêng tư này.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">2. Đồng bộ đám mây (Firebase) &amp; quản trị hệ thống</h4>
+          <p>Ứng dụng sử dụng dịch vụ <strong>Google Firebase (Firestore &amp; Authentication)</strong> chỉ nhằm mục đích xác thực đăng nhập, đồng bộ cấu hình hệ thống, phân quyền gói sử dụng (Miễn phí / Pro) và trạng thái mở tính năng từ Quản trị viên đến người dùng trên cả <strong>H5, Android và iOS</strong>. Dữ liệu ghi chú cá nhân không bị công khai.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">3. Quyền truy cập thiết bị</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Micro:</strong> Chỉ được kích hoạt khi bạn chủ động nhấn nút ghi âm, đọc bằng giọng nói hoặc bật <em>Live Voice</em>. Ứng dụng không ghi âm ngầm.</li>
+            <li><strong>Hình ảnh &amp; OCR (S Pen):</strong> Chỉ xử lý hình ảnh bạn tự chọn tải lên để trích xuất văn bản tiếng Việt phục vụ công việc của bạn. Ứng dụng không tự động quét thư viện ảnh.</li>
+            <li><strong>Thông báo:</strong> Chỉ dùng để nhắc lịch hẹn và việc cần làm do chính bạn thiết lập.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">4. Tích hợp dịch vụ bên thứ ba</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Google Gemini API (tự cung cấp khóa — BYOK):</strong> Nếu bạn nhập khóa API Gemini cá nhân, nội dung câu hỏi hoặc hình ảnh cần phân tích sẽ được gửi trực tiếp từ thiết bị của bạn đến máy chủ Google theo chính sách bảo mật của Google. Khóa API chỉ được lưu cục bộ trên máy của bạn.</li>
+            <li><strong>Google Sheets &amp; Google Drive:</strong> Ứng dụng chỉ đọc các tệp hoặc đường liên kết chia sẻ mà bạn chủ động dán và cấp quyền. Bạn có thể thay đổi, thu hồi quyền hoặc xóa liên kết bất kỳ lúc nào.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">5. Nội dung tham khảo văn hóa &amp; sức khỏe</h4>
+          <p>Các mục <strong>Tử vi</strong> và <strong>Bói toán</strong> chỉ mang tính chất tham khảo văn hóa truyền thống và tinh thần. Các gợi ý về dinh dưỡng hoặc luyện tập trong mục <strong>Sức khỏe</strong> chỉ nhằm mục đích hỗ trợ theo dõi thói quen cá nhân, không thay thế tư vấn, chẩn đoán hoặc điều trị y khoa chuyên nghiệp.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">6. Quyền kiểm soát và xóa dữ liệu của bạn</h4>
+          <p>Bạn có toàn quyền xuất bản sao lưu dữ liệu (định dạng JSON), chỉnh sửa hoặc xóa từng mục, xóa khóa API, thu hồi quyền đọc Google Sheets hoặc xóa toàn bộ dữ liệu đã lưu bất kỳ lúc nào trong phần <strong>Dữ liệu → Xóa toàn bộ dữ liệu</strong> hoặc bằng cách gỡ cài đặt ứng dụng.</p>
+        </section>
+
+        <section class="space-y-1">
+          <h4 class="text-[13px] font-bold text-slate-900">7. Cập nhật chính sách</h4>
+          <p>Chính sách này có thể được cập nhật để phù hợp với tính năng mới hoặc yêu cầu pháp lý từ nền tảng phân phối (Google Play, App Store). Phiên bản mới nhất luôn được hiển thị trực tiếp trong ứng dụng.</p>
+        </section>
+
+        <div class="text-[11.5px] text-slate-600 pt-2.5 border-t border-slate-200 space-y-0.5">
+          <p><strong>Đơn vị phát triển:</strong> HAOTH_VLG (Trần Hoàng Hảo)</p>
+          <p><strong>Email hỗ trợ &amp; bảo mật:</strong> <a href="mailto:haoth.vlg@gmail.com" class="text-emerald-700 font-semibold hover:underline">haoth.vlg@gmail.com</a></p>
+        </div>
       </div>
-      <div class="px-4 py-2.5 border-t border-slate-100 flex justify-end shrink-0">
-        <button id="btn-ok-privacy" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Đã hiểu</button>
+      <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-[10.5px] text-slate-500">Minh bạch • An toàn • Tôn trọng quyền riêng tư</span>
+        <button id="btn-ok-privacy" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">Đã hiểu</button>
       </div>
     </div>
   </div>
 
-<!-- FREE-TIER AD BANNER SLOT (Google AdMob placeholder; hidden on Pro) -->
+  <!-- FREE-TIER AD BANNER SLOT (Google AdMob placeholder; hidden on Pro) -->
   <div id="ad-banner-slot" class="fixed bottom-0 left-0 right-0 z-30 h-9 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-700 px-3 flex items-center justify-between gap-2 text-[10.5px] shadow-sm">
     <div class="flex items-center gap-1.5 min-w-0">
       <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold shrink-0">QC</span>
@@ -4879,6 +4943,7 @@
         <!-- TAB 3: SYSTEM -->
         <div id="admin-pane-sys" class="hidden space-y-2.5">
           <div id="admin-stats-grid" class="grid grid-cols-3 gap-2"></div>
+
           <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
             <label class="block text-[11px] font-bold text-slate-800">🔐 Mã PIN bảo vệ chế độ Admin (tuỳ chọn)</label>
             <div class="flex gap-1.5">
@@ -5171,7 +5236,34 @@ service cloud.firestore {
   </div>
 
   <!-- FULL-SCREEN BÓI TOÁN PAGE: SÁCH SỐ DIỄN CẦM TAM THẾ DIỄN NGHĨA (34 MỤC) -->
-  <div id="modal-boitoan-full" class="fixed inset-0 z-[125] hidden flex-col bg-gradient-to-b from-amber-50 via-white to-orange-50/50">
+    <!-- MODAL FULL MÀN: GHI CHÚ SỨC KHỎE -->
+  <div id="modal-health-notes-full" class="fixed inset-0 z-[200] hidden flex-col bg-emerald-50 pb-16 md:pb-0" style="background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 45%, #f0fdfa 100%); z-index: 200;">
+    <header class="shrink-0 sticky top-0 z-10 bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-800 text-white px-3 py-2.5 shadow-md">
+      <div class="max-w-3xl mx-auto flex items-center gap-2.5">
+        <button id="btn-hl-notes-close" type="button" aria-label="Quay lại Sức khỏe" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl font-bold shrink-0">‹</button>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-sm sm:text-base font-extrabold truncate">📋 Ghi chú Sức khỏe</h2>
+          <p class="text-[10.5px] text-emerald-100 truncate">Thực đơn, kế hoạch dinh dưỡng, lịch tập &amp; theo dõi cơ thể</p>
+        </div>
+        <span id="hlf-notes-count" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold shrink-0">0</span>
+      </div>
+    </header>
+    <div class="flex-1 overflow-y-auto px-3 py-3">
+      <div class="max-w-3xl mx-auto space-y-3 pb-6">
+        <form id="hlf-note-form" class="bg-white border border-emerald-200 rounded-2xl p-3.5 shadow-xs space-y-2">
+          <input id="hlf-note-title" type="text" placeholder="Tiêu đề ghi chú sức khỏe (VD: Thực đơn giảm mỡ tuần 1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <textarea id="hlf-note-body" rows="3" placeholder="Nhập nội dung ghi chú sức khỏe..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-hlf-submit-note" type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">+ Lưu ghi chú</button>
+            <button id="btn-hlf-cancel-edit" type="button" class="hidden px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Hủy sửa</button>
+          </div>
+        </form>
+        <div id="hlf-notes-list" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+<div id="modal-boitoan-full" class="fixed inset-0 z-[200] hidden flex-col bg-amber-50 pb-16 md:pb-0" style="background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%, #fff7ed 100%); z-index: 200;">
     <!-- Sticky Header -->
     <header class="shrink-0 sticky top-0 z-10 bg-gradient-to-r from-amber-700 via-orange-700 to-rose-800 text-white px-3 py-2.5 shadow-md">
       <div class="max-w-3xl mx-auto flex items-center gap-2.5">
@@ -5181,6 +5273,17 @@ service cloud.firestore {
           <p class="text-[10.5px] text-amber-100 truncate">Soạn giả Dương Công Hầu (Khương Đức, 1952) • 34 mục lục</p>
         </div>
         <span id="boitoan-admin-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[10px] font-extrabold shrink-0">ADMIN</span>
+      </div>
+      <!-- Admin-Only ON/OFF Switch (Hidden from regular users) -->
+      <div id="bt-admin-power-bar" class="hidden max-w-3xl mx-auto mt-2 px-2.5 py-2 rounded-xl bg-black/25 border border-amber-200/40 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-extrabold text-amber-100 leading-tight">Chế độ phát hành (chỉ Admin thấy)</p>
+          <p id="admin-boitoan-status-text" class="text-[10px] font-bold text-rose-200 leading-snug">🔒 Đang TẮT — chỉ Admin xem được</p>
+        </div>
+        <label for="toggle-admin-boitoan-enabled" class="relative inline-flex items-center shrink-0 cursor-pointer select-none" title="Bật/Tắt trang Bói toán cho người dùng">
+          <input id="toggle-admin-boitoan-enabled" type="checkbox" class="sr-only peer" />
+          <span class="w-11 h-6 bg-slate-400/80 peer-checked:bg-emerald-500 rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:w-5 after:h-5 after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"></span>
+        </label>
       </div>
       <!-- View Switcher -->
       <div class="max-w-3xl mx-auto flex items-center gap-1.5 mt-2 bg-black/15 p-1 rounded-xl">
@@ -5243,7 +5346,10 @@ service cloud.firestore {
               <span class="text-[11px] font-bold text-amber-900">Nội dung sách / bài thơ gốc</span>
               <textarea id="bt-adm-content" rows="4" placeholder="Dán nội dung hoặc bài thơ từ sách Diễn Cầm Tam Thế cho mục này..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
             </label>
-            <button id="btn-bt-adm-save-content" type="button" class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold">💾 Lưu nội dung sách</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-bt-adm-save-content" type="button" class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-extrabold">💾 Lưu nội dung sách</button>
+              <button id="btn-bt-adm-toggle-hide" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-extrabold">🙈 Ẩn mục này</button>
+            </div>
 
             <div class="pt-2 border-t border-amber-200 space-y-2">
               <p class="text-[11px] font-extrabold text-amber-900">➕ Thêm quy tắc đối chiếu mới</p>
@@ -8226,7 +8332,8 @@ service cloud.firestore {
         const hasFutureGoalPlan = !!(timeCheck && timeCheck.hasTime) &&
           /(toi se|minh se|ba se|se di|se lam|muon |dinh |du dinh|tinh se)/.test(normClean) &&
           (/(de |nham |cho |giup |vi |de co the)/.test(normClean) || /(toi se|minh se|toi dinh|minh dinh|toi muon|minh muon)/.test(normClean));
-        const looksLikeSmartIdea = !isQuestionForm && !explicitTaskPrefix && !explicitApptPrefix && !looksLikeNaturalPkg &&
+        const isConsultPrompt = /^(?:tu van|phan tich|goi y|lap ke hoach|len thuc don|che do an|lich tap|giai thich|so sanh|huong dan|kiem tra)\b/.test(normClean);
+        const looksLikeSmartIdea = !isQuestionForm && !isConsultPrompt && !explicitTaskPrefix && !explicitApptPrefix && !looksLikeNaturalPkg &&
           (hasExplicitIdeaKw || hasFutureGoalPlan);
 
         if (looksLikeSmartIdea) {
@@ -9767,6 +9874,9 @@ service cloud.firestore {
                 <button type="button" data-read-sheet="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold flex items-center gap-1 transition">
                   <i data-lucide="refresh-cw" class="w-3 h-3"></i> Đọc / Đồng bộ
                 </button>
+                <button type="button" data-edit-sheet="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-semibold flex items-center gap-1 transition">
+                  ✏️ Sửa
+                </button>
                 <select data-change-sheet-perm="${escapeHtml(s.id)}" class="px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700">
                   <option value="granted" ${s.permission === 'granted' ? 'selected' : ''}>Cấp quyền đọc</option>
                   <option value="ask_every_time" ${s.permission === 'ask_every_time' ? 'selected' : ''}>Hỏi mỗi lần đọc</option>
@@ -10963,6 +11073,23 @@ service cloud.firestore {
         }
 
         // Read Google Sheet (respects permission!)
+        const editSheetBtn = e.target.closest('[data-edit-sheet]');
+        if (editSheetBtn) {
+          const id = editSheetBtn.dataset.editSheet;
+          const s = (state.sheetSources || []).find(x => x.id === id);
+          if (s) {
+            document.getElementById('sheet-id-internal').value = s.id;
+            document.getElementById('sheet-name').value = s.name || '';
+            document.getElementById('sheet-url').value = s.url || '';
+            document.getElementById('sheet-tab-name').value = s.tabName || '';
+            document.getElementById('sheet-perm-mode').value = s.permission || 'pending';
+            const ttl = document.getElementById('modal-sheet-title');
+            if (ttl) ttl.textContent = 'Chỉnh sửa kết nối Google Sheets';
+            openModal('modal-sheet');
+          }
+          return;
+        }
+
         const readSheetBtn = e.target.closest('[data-read-sheet]');
         if (readSheetBtn) {
           requestReadGoogleSheet(readSheetBtn.dataset.readSheet);
@@ -12044,29 +12171,59 @@ service cloud.firestore {
         document.getElementById('form-sheet').reset();
         document.getElementById('sheet-id-internal').value = '';
         document.getElementById('sheet-perm-mode').value = 'pending';
+        const ttl = document.getElementById('modal-sheet-title');
+        if (ttl) ttl.textContent = 'Kết nối tệp Google Sheets';
         openModal('modal-sheet');
       });
 
       document.getElementById('form-sheet').addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('sheet-id-internal').value.trim();
         const url = document.getElementById('sheet-url').value.trim();
+        const newName = document.getElementById('sheet-name').value.trim();
+        const newTab = document.getElementById('sheet-tab-name').value.trim();
+        const newPerm = document.getElementById('sheet-perm-mode').value;
         const meta = extractSheetMeta(url);
         if (!meta.sheetId) {
           showToast('Link Google Sheets chưa đúng định dạng (cần chứa /spreadsheets/d/...).', 'error');
           return;
         }
+        if (!Array.isArray(state.sheetSources)) state.sheetSources = [];
+        if (editId) {
+          const existing = state.sheetSources.find(x => x.id === editId);
+          if (existing) {
+            const sourceChanged = (existing.url !== url) || ((existing.tabName || '') !== newTab);
+            existing.name = newName;
+            existing.url = url;
+            existing.tabName = newTab;
+            existing.permission = newPerm;
+            if (sourceChanged) {
+              existing.cachedLines = [];
+              existing.rowCount = 0;
+              existing.lastSynced = '';
+              existing.lastError = '';
+            }
+            saveState();
+            closeModal('modal-sheet');
+            renderAll();
+            showToast(sourceChanged ? '✅ Đã cập nhật tên & tab Google Sheets! Đang sẵn sàng đọc dữ liệu mới.' : '✅ Đã cập nhật thông tin Google Sheets!', 'success');
+            if (sourceChanged && newPerm === 'granted' && typeof requestReadGoogleSheet === 'function') {
+              requestReadGoogleSheet(existing.id);
+            }
+            return;
+          }
+        }
         const entry = {
           id: 'sh_' + Date.now(),
-          name: document.getElementById('sheet-name').value.trim(),
+          name: newName,
           url,
-          tabName: document.getElementById('sheet-tab-name').value.trim(),
-          permission: document.getElementById('sheet-perm-mode').value,
+          tabName: newTab,
+          permission: newPerm,
           cachedLines: [],
           rowCount: 0,
           lastSynced: '',
           lastError: ''
         };
-        if (!Array.isArray(state.sheetSources)) state.sheetSources = [];
         state.sheetSources.unshift(entry);
         saveState();
         closeModal('modal-sheet');
@@ -21009,6 +21166,7 @@ ${note.content || ''}` : (note.content || '');
             if (typeof applyCustomAvatarUI === 'function') applyCustomAvatarUI();
             if (typeof applyAppPlanUI === 'function') applyAppPlanUI();
             if (typeof updateAvatarRoleBadges === 'function') updateAvatarRoleBadges();
+        if (typeof window.__btApplyAccessUI === 'function') window.__btApplyAccessUI();
             if (typeof refreshSignedInLabel === 'function') refreshSignedInLabel();
             if (typeof renderAboutInfo === 'function') renderAboutInfo();
             if (typeof renderTuviTab === 'function') renderTuviTab();
@@ -21878,11 +22036,17 @@ ${note.content || ''}` : (note.content || '');
           return Array.isArray(arr) ? arr.map(e => String(e || '').trim().toLowerCase()).filter(Boolean) : [];
         } catch (_) { return []; }
       }
-      function saveExtraAdminEmails(arr) {
+      function saveExtraAdminEmails(arr, opts) {
         try {
           const clean = [...new Set((arr || []).map(e => String(e || '').trim().toLowerCase()).filter(Boolean))];
           localStorage.setItem(EXTRA_ADMIN_EMAILS_KEY, JSON.stringify(clean));
-        } catch (_) {}
+        
+        const _skipCloud = opts && opts.sync === false;
+        const _isAdm = (typeof isAdminUser === 'function' && isAdminUser() && typeof getAccountMode === 'function' && getAccountMode() === 'admin');
+        if (!_skipCloud && _isAdm && typeof pushRemoteProUsers === 'function') {
+          pushRemoteProUsers(loadAdminUsers());
+        }
+      } catch (_) {}
       }
       function getAllAdminEmails() {
         return [...new Set([
@@ -22254,8 +22418,15 @@ ${note.content || ''}` : (note.content || '');
         if (!cfg || !cfg.projectId || !cfg.apiKey) return { ok: false, reason: 'no_cfg' };
         let auth = null;
         try { if (typeof ensureFreshIdToken === 'function') auth = await ensureFreshIdToken(cfg); } catch (_) {}
-        if (!auth || !auth.idToken) return { ok: false, reason: 'no_auth' };
+        if (!auth || !auth.idToken) {
+          try { localStorage.setItem('tlcn_admin_dirty_pro_v1', '1'); } catch (_) {}
+          return { ok: false, reason: 'no_auth' };
+        }
         const nowIso = new Date().toISOString();
+        let keysArr = [];
+        try { keysArr = typeof loadAdminKeys === 'function' ? loadAdminKeys() : []; } catch (_) {}
+        let coAdminsArr = [];
+        try { coAdminsArr = typeof loadExtraAdminEmails === 'function' ? loadExtraAdminEmails() : []; } catch (_) {}
         const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/tlcn_config/pro?key=${encodeURIComponent(cfg.apiKey)}`;
         try {
           const resp = await fetch(url, {
@@ -22264,17 +22435,24 @@ ${note.content || ''}` : (note.content || '');
             body: JSON.stringify({
               fields: {
                 usersJson: { stringValue: JSON.stringify(_buildRemoteProMap(arr)) },
+                keysJson: { stringValue: JSON.stringify(Array.isArray(keysArr) ? keysArr : []) },
+                coAdminsJson: { stringValue: JSON.stringify(Array.isArray(coAdminsArr) ? coAdminsArr : []) },
                 updatedAt: { stringValue: nowIso },
                 updatedBy: { stringValue: String(auth.email || 'admin') }
               }
             })
           });
           if (resp.ok) {
-            try { localStorage.setItem(ADMIN_PRO_SYNC_KEY, JSON.stringify({ updatedAt: nowIso })); } catch (_) {}
+            try {
+              localStorage.setItem(ADMIN_PRO_SYNC_KEY, JSON.stringify({ updatedAt: nowIso }));
+              localStorage.removeItem('tlcn_admin_dirty_pro_v1');
+            } catch (_) {}
             return { ok: true, updatedAt: nowIso };
           }
+          try { localStorage.setItem('tlcn_admin_dirty_pro_v1', '1'); } catch (_) {}
           return { ok: false, reason: resp.status === 403 ? 'forbidden' : ('http_' + resp.status), status: resp.status };
         } catch (_) {
+          try { localStorage.setItem('tlcn_admin_dirty_pro_v1', '1'); } catch (_) {}
           return { ok: false, reason: 'network' };
         }
       }
@@ -22291,33 +22469,40 @@ ${note.content || ''}` : (note.content || '');
           const doc = await resp.json();
           const f = (doc && doc.fields) || {};
           const raw = f.usersJson && f.usersJson.stringValue;
+          const rawKeys = f.keysJson && f.keysJson.stringValue;
+          const rawCoAdmins = f.coAdminsJson && f.coAdminsJson.stringValue;
           const remoteTs = (f.updatedAt && f.updatedAt.stringValue) || '';
+          const localDirty = (() => { try { return localStorage.getItem('tlcn_admin_dirty_pro_v1') === '1'; } catch (_) { return false; } })();
+          if (localDirty && typeof isAdminUser === 'function' && isAdminUser() && typeof getAccountMode === 'function' && getAccountMode() === 'admin') {
+            pushRemoteProUsers(loadAdminUsers());
+            return false;
+          }
+          if (rawKeys) {
+            try {
+              const rKeys = JSON.parse(rawKeys);
+              if (Array.isArray(rKeys)) localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(rKeys));
+            } catch (_) {}
+          }
+          if (rawCoAdmins) {
+            try {
+              const rCo = JSON.parse(rawCoAdmins);
+              if (Array.isArray(rCo) && typeof saveExtraAdminEmails === 'function') {
+                saveExtraAdminEmails(rCo, { sync: false });
+              }
+            } catch (_) {}
+          }
           if (!raw) return false;
           const remoteList = JSON.parse(raw);
           if (!Array.isArray(remoteList)) return false;
-          // Merge remote into local ADMIN_USERS_KEY (remote wins for role/status/proExpiry)
-          const localArr = loadAdminUsers();
-          const byEmail = new Map();
-          for (const u of localArr) {
-            const em = String(u && u.email || '').trim().toLowerCase();
-            if (em) byEmail.set(em, { ...u, email: em });
-          }
-          for (const ru of remoteList) {
-            const em = String(ru && ru.email || '').trim().toLowerCase();
-            if (!em) continue;
-            const prev = byEmail.get(em) || { email: em };
-            byEmail.set(em, {
-              ...prev,
-              email: em,
-              role: ru.role || prev.role || 'user',
-              status: ru.status || prev.status || 'active',
-              proExpiry: typeof ru.proExpiry === 'string' ? ru.proExpiry : (prev.proExpiry || ''),
-              addedAt: ru.addedAt || prev.addedAt || ''
-            });
-          }
-          const merged = Array.from(byEmail.values());
+          const cleanRemote = remoteList.map(ru => ({
+            email: String(ru && ru.email || '').trim().toLowerCase(),
+            role: ru.role || 'user',
+            status: ru.status || 'active',
+            proExpiry: typeof ru.proExpiry === 'string' ? ru.proExpiry : '',
+            addedAt: ru.addedAt || ''
+          })).filter(u => u.email);
           try {
-            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(merged));
+            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(cleanRemote));
             localStorage.setItem(ADMIN_PRO_SYNC_KEY, JSON.stringify({ updatedAt: remoteTs || new Date().toISOString() }));
           } catch (_) {}
           if (typeof applyAppPlanUI === 'function') applyAppPlanUI();
@@ -22332,7 +22517,33 @@ ${note.content || ''}` : (note.content || '');
           _proCloudSyncBusy = false;
         }
       }
-      setTimeout(() => { try { syncRemoteProUsers(false); } catch (_) {} }, 600);
+      window.__syncAllAdminConfig = async function(forceRefresh) {
+        try {
+          const isAdm = (typeof isAdminUser === 'function' && isAdminUser() && typeof getAccountMode === 'function' && getAccountMode() === 'admin');
+          if (isAdm) {
+            if (localStorage.getItem('tlcn_admin_dirty_pro_v1') === '1') {
+              await pushRemoteProUsers(loadAdminUsers());
+            }
+            if (typeof window.__btFlushDirty === 'function') await window.__btFlushDirty();
+          }
+          await syncRemoteProUsers(!!forceRefresh);
+          if (typeof window.__btSyncCloud === 'function') await window.__btSyncCloud(!!forceRefresh);
+        } catch (_) {}
+      };
+      setTimeout(() => { try { window.__syncAllAdminConfig(false); } catch (_) {} }, 600);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          try { window.__syncAllAdminConfig(false); } catch (_) {}
+        }
+      });
+      window.addEventListener('online', () => {
+        try { window.__syncAllAdminConfig(true); } catch (_) {}
+      });
+      window.addEventListener('pageshow', (ev) => {
+        if (ev && ev.persisted) {
+          try { window.__syncAllAdminConfig(false); } catch (_) {}
+        }
+      });
       function saveAdminUsers(arr, opts) {
         try { localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(arr)); } catch (_) {}
         const _skipCloud = opts && opts.sync === false;
@@ -22357,8 +22568,17 @@ ${note.content || ''}` : (note.content || '');
           return Array.isArray(arr) ? arr : [];
         } catch (_) { return []; }
       }
-      function saveAdminKeys(arr) {
+      function saveAdminKeys(arr, opts) {
         try { localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(arr)); } catch (_) {}
+        const _skipCloud = opts && opts.sync === false;
+        const _isAdm = (typeof isAdminUser === 'function' && isAdminUser() && typeof getAccountMode === 'function' && getAccountMode() === 'admin');
+        if (!_skipCloud && _isAdm) {
+          pushRemoteProUsers(loadAdminUsers()).then(res => {
+            if (res && res.ok && typeof showToast === 'function') {
+              showToast('☁️ Đã đồng bộ Mã Pro lên Cloud (H5, Android, iOS)!', 'success');
+            }
+          });
+        }
       }
       function updateAvatarRoleBadges() {
       var CROWN_SVG_PRO = '<svg viewBox="0 0 32 22" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">'
@@ -23953,16 +24173,251 @@ ${note.content || ''}` : (note.content || '');
         renderHealthTab();
         showToast('🏋️ Đã ghi nhận buổi tập!', 'success');
       });
+      let _hlEditingNoteId = null;
+      function _hlResetEditForm() {
+        _hlEditingNoteId = null;
+        const ti = document.getElementById('hlf-note-title');
+        const bi = document.getElementById('hlf-note-body');
+        const sb = document.getElementById('btn-hlf-submit-note');
+        const cb = document.getElementById('btn-hlf-cancel-edit');
+        if (ti) ti.value = '';
+        if (bi) bi.value = '';
+        if (sb) sb.textContent = '+ Lưu ghi chú';
+        if (cb) cb.classList.add('hidden');
+      }
+      function renderHealthNotesList(highlightId) {
+        const box = document.getElementById('hlf-notes-list') || document.getElementById('hl-notes-list');
+        const notes = (Array.isArray(state.notes) ? state.notes : []).filter(n => String(n.category || '').toLowerCase() === 'sức khỏe');
+        const c1 = document.getElementById('hl-notes-count');
+        const c2 = document.getElementById('hlf-notes-count');
+        if (c1) c1.textContent = String(notes.length);
+        if (c2) c2.textContent = String(notes.length);
+        if (!box) return;
+        if (!notes.length) {
+          box.innerHTML = '<p class="text-[11px] text-slate-400 italic text-center py-3">Chưa có ghi chú sức khỏe nào. Bấm <strong>✨ Hỏi AI</strong> phía trên để tạo thực đơn &amp; lịch tập tự động!</p>';
+          return;
+        }
+        box.innerHTML = notes.map(n => {
+          const isHl = highlightId && n.id === highlightId;
+          if (_hlEditingNoteId && n.id === _hlEditingNoteId) {
+            return `<div data-hl-note-id="${escapeHtml(n.id)}" class="rounded-2xl border-2 border-emerald-500 bg-white p-3.5 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-extrabold text-emerald-700">✏️ Đang sửa trực tiếp</p>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-hl-inline-cancel class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Hủy</button>
+                  <button type="button" data-hl-inline-save="${escapeHtml(n.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">💾 Lưu</button>
+                </div>
+              </div>
+              <input type="text" data-hl-inline-title value="${escapeHtml(n.title || '')}" placeholder="Tiêu đề ghi chú..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/30 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <textarea data-hl-inline-body rows="8" placeholder="Nội dung ghi chú..." class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/20 text-xs text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y min-h-[180px] max-h-[45vh] overflow-y-auto">${escapeHtml(n.content || '')}</textarea>
+            </div>`;
+          }
+          return `<div data-hl-note-id="${escapeHtml(n.id)}" class="rounded-xl border ${isHl ? 'border-emerald-500 ring-2 ring-emerald-300 bg-emerald-50/70' : 'border-emerald-200 bg-emerald-50/30'} p-3 space-y-1.5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-extrabold text-emerald-950 leading-snug">${escapeHtml(n.title || 'Ghi chú sức khỏe')}</p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-hl-edit-note="${escapeHtml(n.id)}" class="text-emerald-700 hover:bg-emerald-100 border border-emerald-200 bg-white px-2 py-0.5 rounded-lg text-[10.5px] font-bold">✏️ Sửa</button>
+                <button type="button" data-hl-del-note="${escapeHtml(n.id)}" class="text-rose-500 hover:bg-rose-50 px-1.5 py-0.5 rounded text-xs font-bold">✕</button>
+              </div>
+            </div>
+            <div class="text-[11.5px] text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.content || '')}</div>
+            <p class="text-[10px] text-slate-400">${escapeHtml(n.updatedAt ? new Date(n.updatedAt).toLocaleString('vi-VN') : '')}</p>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-hl-edit-note]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _hlEditingNoteId = btn.dataset.hlEditNote;
+            renderHealthNotesList(_hlEditingNoteId);
+            const ta = box.querySelector('[data-hl-inline-body]');
+            if (ta) {
+              const card = ta.closest('[data-hl-note-id]');
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              setTimeout(() => { try { ta.focus(); } catch (_) {} }, 80);
+            }
+          });
+        });
+        box.querySelectorAll('[data-hl-inline-cancel]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _hlEditingNoteId = null;
+            renderHealthNotesList();
+          });
+        });
+        box.querySelectorAll('[data-hl-inline-save]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.hlInlineSave;
+            const card = btn.closest('[data-hl-note-id]');
+            const t = (card?.querySelector('[data-hl-inline-title]')?.value || '').trim();
+            const b = (card?.querySelector('[data-hl-inline-body]')?.value || '').trim();
+            if (!t && !b) { showToast('Vui lòng nhập tiêu đề hoặc nội dung.', 'warn'); return; }
+            const existing = (Array.isArray(state.notes) ? state.notes : []).find(n => n.id === id);
+            if (existing) {
+              existing.title = t || b.slice(0, 48);
+              existing.content = b || t;
+              existing.updatedAt = new Date().toISOString();
+            }
+            _hlEditingNoteId = null;
+            if (typeof saveState === 'function') saveState();
+            renderHealthNotesList(id);
+            if (typeof renderNotes === 'function') renderNotes();
+            showToast('✅ Đã lưu chỉnh sửa!', 'success');
+          });
+        });
+                box.querySelectorAll('[data-hl-del-note]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.hlDelNote;
+            state.notes = (Array.isArray(state.notes) ? state.notes : []).filter(n => n.id !== id);
+            if (_hlEditingNoteId === id) _hlResetEditForm();
+            if (typeof saveState === 'function') saveState();
+            renderHealthNotesList();
+            if (typeof renderNotes === 'function') renderNotes();
+            showToast('🗑️ Đã xóa ghi chú sức khỏe.', 'info');
+          });
+        });
+      }
+      document.getElementById('hl-note-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = (document.getElementById('hl-note-title')?.value || '').trim();
+        const b = (document.getElementById('hl-note-body')?.value || '').trim();
+        if (!t && !b) { showToast('Vui lòng nhập tiêu đề hoặc nội dung ghi chú sức khỏe.', 'warn'); return; }
+        if (!Array.isArray(state.notes)) state.notes = [];
+        const newId = 'hl_' + Date.now();
+        state.notes.unshift({
+          id: newId,
+          title: t || b.slice(0, 48),
+          content: b || t,
+          category: 'Sức khỏe',
+          color: 'emerald',
+          pinned: false,
+          updatedAt: new Date().toISOString()
+        });
+        const _hltEl = document.getElementById('hl-note-title'); if (_hltEl) _hltEl.value = '';
+        const _hlbEl = document.getElementById('hl-note-body'); if (_hlbEl) _hlbEl.value = '';
+        if (typeof saveState === 'function') saveState();
+        renderHealthNotesList(newId);
+        if (typeof renderNotes === 'function') renderNotes();
+        showToast('📋 Đã lưu vào Ghi chú Sức khỏe!', 'success');
+      });
       document.getElementById('btn-health-ask-ai')?.addEventListener('click', () => {
         const m = readHealthInputs();
         const st = computeHealthStats(m);
         const goalLbl = m.goal === 'lose' ? 'giảm cân' : (m.goal === 'gain' ? 'tăng cơ' : 'giữ dáng');
-        const prompt = `Tư vấn chi tiết chế độ ăn uống và lịch tập 1 tuần cho người ${m.gender === 'female' ? 'nữ' : 'nam'} ${m.age} tuổi, cao ${m.height}cm, nặng ${m.weight}kg (BMI ${st.bmi.toFixed(1)} - ${st.cat}, TDEE ${st.tdee} kcal), mục tiêu ${goalLbl}.`;
-        if (typeof switchTab === 'function') switchTab('assistant');
-        const inp = document.getElementById('chat-input');
-        if (inp) { inp.value = prompt; inp.focus(); }
-        showToast('✨ Đã điền câu hỏi sức khỏe sang khung chat!', 'info');
+        const targetKcal = m.goal === 'lose' ? Math.max(1200, Math.round(st.tdee - 400)) : (m.goal === 'gain' ? Math.round(st.tdee + 300) : Math.round(st.tdee));
+        const proteinG = Math.round(m.weight * (m.goal === 'gain' ? 2.0 : 1.6));
+        const fatG = Math.round((targetKcal * 0.25) / 9);
+        const carbG = Math.max(80, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
+        const waterL = (Math.round((m.weight * 0.035) * 10) / 10).toFixed(1);
+        const genderLbl = m.gender === 'female' ? 'Nữ' : 'Nam';
+        const todayStr = new Date().toLocaleDateString('vi-VN');
+        const planText = [
+          `📊 Hồ sơ (${todayStr}): ${genderLbl}, ${m.age} tuổi, cao ${m.height}cm, nặng ${m.weight}kg`,
+          `• BMI: ${st.bmi.toFixed(1)} (${st.cat}) | TDEE: ${st.tdee} kcal/ngày`,
+          `• Mục tiêu: ${goalLbl.toUpperCase()} → Nạp khoảng ${targetKcal} kcal/ngày`,
+          `• Tỉ lệ dinh dưỡng gợi ý: Đạm ${proteinG}g • Tinh bột ${carbG}g • Béo tốt ${fatG}g • Nước ${waterL} lít/ngày`,
+          '',
+          '🍽️ Gợi ý chia bữa trong ngày:',
+          '• Sáng: 2 trứng + 1 phần tinh bột chậm (yến mạch/khoai lang/bánh mì nguyên cám) + rau xanh',
+          '• Trưa: Cơm gạo lứt hoặc cơm trắng vừa đủ + thịt nạc/cá/ức gà (~150g) + rau củ luộc',
+          '• Phụ chiều: Trái cây ít đường (ổi/táo/bưởi) hoặc sữa chua không đường',
+          '• Tối: Ưu tiên đạm dễ tiêu (cá, đậu hũ, gà nạc) + nhiều rau, giảm tinh bột muộn sau 20h',
+          '',
+          '🏋️ Lịch tập gợi ý 1 tuần:',
+          '• Thứ 2: Toàn thân / Ngực + Vai + Tay (35–45 phút)',
+          '• Thứ 3: Đi bộ nhanh / Cardio nhẹ (30 phút)',
+          '• Thứ 4: Lưng + Xô + Cơ bụng (35–45 phút)',
+          '• Thứ 5: Nghỉ phục hồi / Giãn cơ nhẹ',
+          '• Thứ 6: Chân + Đùi + Mông (35–45 phút)',
+          '• Thứ 7: Cardio vừa hoặc môn thể thao yêu thích (30–40 phút)',
+          '• Chủ nhật: Nghỉ ngơi, đi bộ thư giãn, ngủ đủ 7–8 tiếng'
+        ].join('\n');
+        if (!Array.isArray(state.notes)) state.notes = [];
+        const newId = 'hl_ai_' + Date.now();
+        state.notes.unshift({
+          id: newId,
+          title: `Kế hoạch ${goalLbl} (${todayStr}) — ${m.weight}kg, ${targetKcal} kcal`,
+          content: planText,
+          category: 'Sức khỏe',
+          color: 'emerald',
+          pinned: true,
+          updatedAt: new Date().toISOString()
+        });
+        if (typeof saveState === 'function') saveState();
+        renderHealthNotesList(newId);
+        if (typeof renderNotes === 'function') renderNotes();
+        if (typeof hlOpenNotesFull === 'function') hlOpenNotesFull(newId);
+        showToast('✨ Đã tạo thực đơn & lịch tập và lưu thẳng vào Ghi chú Sức khỏe!', 'success');
       });
+      function hlOpenNotesFull(highlightId) {
+        const mod = document.getElementById('modal-health-notes-full');
+        if (!mod) return;
+        renderHealthNotesList(highlightId);
+        mod.classList.remove('hidden');
+        mod.classList.add('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) {
+          _mnav.classList.remove('hidden');
+          _mnav.style.zIndex = '240';
+          _mnav.style.backgroundColor = '#ffffff';
+          _mnav.style.pointerEvents = 'auto';
+        }
+      }
+      function hlCloseNotesFull() {
+        const mod = document.getElementById('modal-health-notes-full');
+        if (!mod) return;
+        mod.classList.add('hidden');
+        mod.classList.remove('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) {
+          _mnav.classList.remove('hidden');
+          _mnav.style.zIndex = '';
+          _mnav.style.backgroundColor = '';
+        }
+      }
+      document.getElementById('btn-open-health-notes-full')?.addEventListener('click', () => hlOpenNotesFull());
+      document.getElementById('btn-open-health-notes-card')?.addEventListener('click', () => hlOpenNotesFull());
+      document.getElementById('btn-hl-notes-close')?.addEventListener('click', hlCloseNotesFull);
+      document.querySelectorAll('#mobile-bottom-nav [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mod = document.getElementById('modal-health-notes-full');
+          if (mod && !mod.classList.contains('hidden')) hlCloseNotesFull();
+        });
+      });
+      document.getElementById('btn-hlf-cancel-edit')?.addEventListener('click', _hlResetEditForm);
+      document.getElementById('hlf-note-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = (document.getElementById('hlf-note-title')?.value || '').trim();
+        const b = (document.getElementById('hlf-note-body')?.value || '').trim();
+        if (!t && !b) { showToast('Vui lòng nhập tiêu đề hoặc nội dung ghi chú sức khỏe.', 'warn'); return; }
+        if (!Array.isArray(state.notes)) state.notes = [];
+        let targetId = '';
+        if (_hlEditingNoteId) {
+          const existing = state.notes.find(n => n.id === _hlEditingNoteId);
+          if (existing) {
+            existing.title = t || b.slice(0, 48);
+            existing.content = b || t;
+            existing.updatedAt = new Date().toISOString();
+            targetId = existing.id;
+          }
+          _hlResetEditForm();
+          showToast('✅ Đã cập nhật ghi chú sức khỏe!', 'success');
+        } else {
+          targetId = 'hl_' + Date.now();
+          state.notes.unshift({
+            id: targetId,
+            title: t || b.slice(0, 48),
+            content: b || t,
+            category: 'Sức khỏe',
+            color: 'emerald',
+            pinned: false,
+            updatedAt: new Date().toISOString()
+          });
+          _hlResetEditForm();
+          showToast('📋 Đã lưu vào Ghi chú Sức khỏe!', 'success');
+        }
+        if (typeof saveState === 'function') saveState();
+        renderHealthNotesList(targetId);
+        if (typeof renderNotes === 'function') renderNotes();
+      });
+      renderHealthNotesList();
 
       // ========== SỔ TAY: TỬ VI (CUNG MỆNH, NẠP ÂM 60 HOA GIÁP & KHO SÁCH ADMIN) ==========
       const TUVI_SAVED_KEY = 'tlcn_tuvi_saved_v1';
@@ -24144,15 +24599,109 @@ ${note.content || ''}` : (note.content || '');
         renderTuviTab();
         showToast('✅ Đã lưu lá số tử vi!', 'success');
       });
-      document.getElementById('btn-tv-ask-ai')?.addEventListener('click', () => {
+      document.getElementById('btn-tv-ask-ai')?.addEventListener('click', async () => {
         const dob = document.getElementById('tv-dob')?.value || '';
-        const c = calcTuviChart(dob, document.getElementById('tv-hour')?.value || '', document.getElementById('tv-gender')?.value || 'male', document.getElementById('tv-name')?.value || '');
+        const hour = document.getElementById('tv-hour')?.value || '';
+        const gender = document.getElementById('tv-gender')?.value || 'male';
+        const name = document.getElementById('tv-name')?.value || '';
+        const c = calcTuviChart(dob, hour, gender, name);
         if (!c) { showToast('Vui lòng chọn ngày sinh trước.', 'warn'); return; }
-        const prompt = `Luận giải chi tiết tử vi & cung mệnh tham khảo cho ${c.name || 'người'} ${c.gender === 'female' ? 'nữ' : 'nam'} sinh ngày ${c.dob}, giờ ${c.hour} (${c.canChi}, mệnh ${c.napAm}, cung ${c.cung} - ${c.group}). Phân tích tính cách, công danh, tài lộc, tình duyên và lời khuyên năm nay.`;
-        if (typeof switchTab === 'function') switchTab('assistant');
-        const inp = document.getElementById('chat-input');
-        if (inp) { inp.value = prompt; inp.focus(); }
-        showToast('✨ Đã điền yêu cầu luận giải sang khung chat!', 'info');
+        if (typeof renderTuviResult === 'function') renderTuviResult(c);
+        const deepBox = document.getElementById('tv-ai-deep-card');
+        if (!deepBox) return;
+
+        // Instant structured deep reading from chart + Diễn Cầm Tam Thế basics
+        const genderLbl = c.gender === 'female' ? 'Nữ mạng' : 'Nam mạng';
+        const curYear = new Date().getFullYear();
+        const birthYear = Number(String(c.dob || '').slice(0, 4)) || curYear;
+        const tuoiMu = Math.max(1, curYear - birthYear + 1);
+        const elemTips = {
+          'Kim': ['Quyết đoán, trọng nghĩa khí, tư duy mạch lạc.', 'Hợp tài chính, kỹ thuật, quản lý, kinh doanh chính trực.', 'Cẩn trọng lời nói sắc bén khi tranh luận, giữ đều nhịp nghỉ ngơi cho phổi & đường thở.'],
+          'Mộc': ['Nhân hậu, sáng tạo, thích khám phá và giúp đỡ người khác.', 'Hợp giáo dục, thiết kế, nông nghiệp công nghệ, dịch vụ cộng đồng.', 'Duy trì kế hoạch dài hạn thay vì dàn trải nhiều việc cùng lúc.'],
+          'Thủy': ['Linh hoạt, khéo léo, giỏi thích nghi và thấu hiểu lòng người.', 'Hợp giao tiếp, thương mại, vận tải, tư vấn, truyền thông.', 'Giữ tâm vững, ngủ đủ giấc để tránh suy nghĩ quá nhiều vào ban đêm.'],
+          'Hỏa': ['Nhiệt huyết, năng động, giàu cảm hứng dẫn dắt.', 'Hợp nghệ thuật, bán hàng, công nghệ, marketing, khởi nghiệp.', 'Tiết chế nóng vội, cân bằng cảm xúc trước các quyết định tiền bạc lớn.'],
+          'Thổ': ['Điềm đạm, đáng tin cậy, bền bỉ và trọng chữ tín.', 'Hợp bất động sản, xây dựng, hậu cần, quản trị vận hành, sản xuất.', 'Chủ động đón nhận thay đổi mới, giữ nhịp vận động đều cho tiêu hóa & xương khớp.']
+        };
+        const elKey = Object.keys(elemTips).find(k => String(c.element || c.napAm || '').includes(k)) || 'Thổ';
+        const [traitTxt, careerTxt, adviceTxt] = elemTips[elKey];
+        const tsStart = { Kim:'Tỵ', 'Mộc':'Hợi', 'Thủy':'Thân', 'Thổ':'Thân', 'Hỏa':'Dần' };
+        const tsNames = ['Trường Sanh','Mộc Dục','Quan Đái','Lâm Quan','Đế Vượng','Suy','Bịnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+        const chiSeq = ['Tý','Sửu','Dần','Mẹo','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+        const ccParts = String(c.canChi || '').split(/\s+/);
+        const rawChi = ccParts[1] === 'Mão' ? 'Mẹo' : (ccParts[1] || '');
+        const sIdx = chiSeq.indexOf(tsStart[elKey] || 'Thân');
+        const cIdx = chiSeq.indexOf(rawChi);
+        const tsWord = (sIdx >= 0 && cIdx >= 0) ? tsNames[(cIdx - sIdx + 12) % 12] : '';
+
+        const baseReading = [
+          `📜 Luận giải chuyên sâu cho ${c.name ? c.name + ' — ' : ''}${genderLbl} ${c.canChi} (${birthYear}) • ${tuoiMu} tuổi mụ (${curYear})`,
+          `• Mệnh Nạp Âm: ${c.napAm} (${elKey}) • Cung Phi: ${c.cung} (${c.group}) • Giờ sinh: ${c.hour}`,
+          tsWord ? `• Tay Trường Sanh (Diễn Cầm Tam Thế): Mạng ${elKey} khởi tại ${tsStart[elKey]} → tuổi ${rawChi} nhằm cung ${tsWord}.` : '',
+          '',
+          `✨ Tính cách cốt lõi: ${traitTxt}`,
+          `💼 Công danh & sự nghiệp: ${careerTxt}`,
+          `💰 Tài lộc & quản lý: Ưu tiên tích lũy từng bước vững chắc, hạn chế đầu tư theo cảm xúc trong năm ${curYear}.`,
+          `💞 Tình duyên & gia đạo: Lắng nghe và chia sẻ thẳng thắn sẽ giúp gia đạo êm ấm, hóa giải hiểu lầm nhỏ.`,
+          `🧭 Lời khuyên năm ${curYear}: ${adviceTxt}`
+        ].filter(Boolean).join('\n');
+
+        const renderDeep = (bodyText, sourceTag) => {
+          deepBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-sm">✨</span>
+                <h4 class="font-extrabold text-indigo-950 truncate">Bài luận chuyên sâu</h4>
+                <span class="px-1.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[9.5px] font-bold shrink-0">${escapeHtml(sourceTag)}</span>
+              </div>
+              <button type="button" id="btn-tv-save-deep" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10.5px] font-bold shrink-0">💾 Lưu ghi chú</button>
+            </div>
+            <div class="text-[11.5px] text-slate-800 whitespace-pre-wrap leading-relaxed bg-indigo-50/35 border border-indigo-100 rounded-xl p-3">${escapeHtml(bodyText)}</div>
+            <p class="text-[10px] text-slate-400 italic">Thông tin tử vi mang tính tham khảo văn hóa &amp; tinh thần.</p>
+          `;
+          deepBox.classList.remove('hidden');
+          deepBox.querySelector('#btn-tv-save-deep')?.addEventListener('click', () => {
+            if (!Array.isArray(state.notes)) state.notes = [];
+            state.notes.unshift({
+              id: 'tv_' + Date.now(),
+              title: `Tử vi ${c.name ? c.name + ' - ' : ''}${c.canChi} (${birthYear})`,
+              content: bodyText,
+              category: 'Tử vi',
+              color: 'amber',
+              pinned: false,
+              updatedAt: new Date().toISOString()
+            });
+            if (typeof saveState === 'function') saveState();
+            if (typeof renderNotes === 'function') renderNotes();
+            showToast('💾 Đã lưu bài luận Tử vi vào Sổ tay!', 'success');
+          });
+        };
+
+        renderDeep(baseReading, 'Luận nhanh');
+        deepBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // If user has Gemini API key configured, automatically upgrade reading live in-place!
+        let apiKey = '';
+        try {
+          apiKey = String((state && state.ai && state.ai.apiKey) || localStorage.getItem('tlcn_gemini_key') || '').trim();
+        } catch (_) {}
+        if (apiKey) {
+          const prompt = `Luận giải chi tiết tử vi & cung mệnh tham khảo (ngắn gọn, rõ ý, tiếng Việt lịch sự) cho ${c.name || 'người'} ${c.gender === 'female' ? 'nữ' : 'nam'} sinh ngày ${c.dob}, giờ ${c.hour} (${c.canChi}, mệnh ${c.napAm}, cung ${c.cung} - ${c.group}). Phân tích tính cách, công danh, tài lộc, tình duyên và lời khuyên năm ${curYear}.`;
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            if (resp.ok) {
+              const j = await resp.json();
+              const aiTxt = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map(p => p.text || '').join('\n').trim();
+              if (aiTxt) {
+                renderDeep(aiTxt, 'AI Gemini');
+                showToast('✨ Đã cập nhật bài luận sâu từ AI Gemini!', 'success');
+              }
+            }
+          } catch (_) {}
+        }
       });
       // Admin-only book image & document handlers
       document.getElementById('tv-book-img-input')?.addEventListener('change', (e) => {
@@ -25159,6 +25708,47 @@ ${note.content || ''}` : (note.content || '');
       ];
 
       const BT_SYNC_META_KEY = 'tlcn_boitoan_sync_meta_v1';
+      const BT_ENABLED_KEY = 'tlcn_boitoan_enabled_v1';
+      function btIsEnabledForUsers() {
+        try { return localStorage.getItem(BT_ENABLED_KEY) === '1'; } catch (_) { return false; }
+      }
+      function btApplyAccessUI() {
+        const enabled = btIsEnabledForUsers();
+        const isAdm = btIsAdmin();
+        const entryBtn = document.getElementById('btn-open-boitoan-full');
+        if (entryBtn) {
+          const canSee = enabled || isAdm;
+          entryBtn.classList.toggle('hidden', !canSee);
+        }
+        const lockBadge = document.getElementById('bt-entry-admin-lock-badge');
+        if (lockBadge) {
+          lockBadge.classList.toggle('hidden', !isAdm || enabled);
+        }
+        const admChk = document.getElementById('toggle-admin-boitoan-enabled');
+        if (admChk) admChk.checked = enabled;
+        const powerBar = document.getElementById('bt-admin-power-bar');
+        if (powerBar) powerBar.classList.toggle('hidden', !isAdm);
+        const admBadgeHdr = document.getElementById('boitoan-admin-badge');
+        if (admBadgeHdr) admBadgeHdr.classList.toggle('hidden', !isAdm);
+        const admStatus = document.getElementById('admin-boitoan-status-text');
+        if (admStatus) {
+          admStatus.textContent = enabled
+            ? '🟢 Đang MỞ cho tất cả người dùng (H5, Android, iOS)'
+            : '🔒 Đang TẮT — chỉ Admin xem được';
+          admStatus.className = enabled
+            ? 'text-[10px] font-bold text-emerald-200 leading-snug'
+            : 'text-[10px] font-bold text-rose-200 leading-snug';
+        }
+      }
+      window.__btApplyAccessUI = btApplyAccessUI;
+      window.__btSyncCloud = btSyncFromCloud;
+      window.__btFlushDirty = async function() {
+        try {
+          if (btIsAdmin() && localStorage.getItem('tlcn_admin_dirty_bt_v1') === '1') {
+            await btPushToCloud(btBuildDelta(btLoadData()));
+          }
+        } catch (_) {}
+      };
       let _btCloudSyncBusy = false;
       function _btGetFbCfg() {
         try {
@@ -25180,7 +25770,8 @@ ${note.content || ''}` : (note.content || '');
           const content = hasCustomContent ? u.content : (s.content || '');
           const hasCustomRules = Object.prototype.hasOwnProperty.call(u, 'rules') && Array.isArray(u.rules);
           const rules = hasCustomRules ? u.rules.slice() : (Array.isArray(s.rules) ? s.rules.slice() : []);
-          if (content || rules.length) merged[k] = { content, rules };
+          const hidden = Boolean(u.hidden);
+          if (content || rules.length || hidden) merged[k] = { content, rules, hidden };
         }
         return merged;
       }
@@ -25198,6 +25789,7 @@ ${note.content || ''}` : (note.content || '');
           const ur = Array.isArray(u.rules) ? u.rules : [];
           const sr = Array.isArray(s.rules) ? s.rules : [];
           if (JSON.stringify(ur) !== JSON.stringify(sr)) entry.rules = ur;
+          if (u.hidden) entry.hidden = true;
           if (Object.keys(entry).length) delta[k] = entry;
         }
         return delta;
@@ -25219,17 +25811,23 @@ ${note.content || ''}` : (note.content || '');
             body: JSON.stringify({
               fields: {
                 dataJson: { stringValue: JSON.stringify(deltaObj || {}) },
+                enabled: { booleanValue: btIsEnabledForUsers() },
                 updatedAt: { stringValue: nowIso },
                 updatedBy: { stringValue: String(auth.email || 'admin') }
               }
             })
           });
           if (resp.ok) {
-            try { localStorage.setItem(BT_SYNC_META_KEY, JSON.stringify({ updatedAt: nowIso })); } catch (_) {}
+            try {
+              localStorage.setItem(BT_SYNC_META_KEY, JSON.stringify({ updatedAt: nowIso }));
+              localStorage.removeItem('tlcn_admin_dirty_bt_v1');
+            } catch (_) {}
             return { ok: true, updatedAt: nowIso };
           }
+          try { localStorage.setItem('tlcn_admin_dirty_bt_v1', '1'); } catch (_) {}
           return { ok: false, reason: resp.status === 403 ? 'forbidden' : ('http_' + resp.status), status: resp.status };
         } catch (err) {
+          try { localStorage.setItem('tlcn_admin_dirty_bt_v1', '1'); } catch (_) {}
           return { ok: false, reason: 'network' };
         }
       }
@@ -25246,6 +25844,10 @@ ${note.content || ''}` : (note.content || '');
           const f = (doc && doc.fields) || {};
           const raw = f.dataJson && f.dataJson.stringValue;
           const remoteTs = (f.updatedAt && f.updatedAt.stringValue) || '';
+          if (f.enabled && typeof f.enabled.booleanValue === 'boolean') {
+            try { localStorage.setItem(BT_ENABLED_KEY, f.enabled.booleanValue ? '1' : '0'); } catch (_) {}
+            btApplyAccessUI();
+          }
           if (!raw) return false;
           let meta = {};
           try { meta = JSON.parse(localStorage.getItem(BT_SYNC_META_KEY) || '{}') || {}; } catch (_) {}
@@ -25337,7 +25939,13 @@ ${note.content || ''}` : (note.content || '');
         const clr = document.getElementById('btn-bt-search-clear');
         if (clr) clr.classList.toggle('hidden', !qRaw);
         const data = btLoadData();
+        const isAdm = btIsAdmin();
+        const allVisibleCount = BT_TOC.filter(([n]) => isAdm || !(data[String(n)] && data[String(n)].hidden)).length;
+        const tocTabBtn = document.getElementById('btn-bt-tab-toc');
+        if (tocTabBtn) tocTabBtn.textContent = `📖 Mục lục (${allVisibleCount})`;
         const list = BT_TOC.filter(([n, title]) => {
+          const isHidden = Boolean(data[String(n)] && data[String(n)].hidden);
+          if (isHidden && !isAdm) return false;
           if (!q) return true;
           const nt = (typeof normalizeVi === 'function' ? normalizeVi(title) : title).toLowerCase();
           return String(n) === q || nt.includes(q);
@@ -25345,23 +25953,44 @@ ${note.content || ''}` : (note.content || '');
         box.innerHTML = list.map(([n, title]) => {
           const rec = data[String(n)] || {};
           const hasContent = Boolean(String(rec.content || '').trim());
+          const isHidden = Boolean(rec.hidden);
           const ruleCnt = Array.isArray(rec.rules) ? rec.rules.length : 0;
           const isMarriage = (n === 19 || n === 20);
-          return `<button type="button" data-bt-open="${n}" class="text-left bg-white hover:border-amber-400 active:scale-[0.99] border ${isMarriage ? 'border-rose-200 bg-rose-50/30' : 'border-amber-200/80'} rounded-xl p-3 shadow-xs transition flex items-start gap-2.5">
-            <span class="w-7 h-7 rounded-lg ${isMarriage ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'} text-xs font-extrabold flex items-center justify-center shrink-0">${n}</span>
+          const cardCls = isHidden
+            ? 'border-dashed border-slate-300 bg-slate-50/80 opacity-65'
+            : (isMarriage ? 'border-rose-200 bg-rose-50/30' : 'border-amber-200/80 bg-white');
+          return `<div role="button" tabindex="0" data-bt-open="${n}" class="cursor-pointer text-left hover:border-amber-400 active:scale-[0.99] border ${cardCls} rounded-xl p-3 shadow-xs transition flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg ${isHidden ? 'bg-slate-200 text-slate-600' : (isMarriage ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900')} text-xs font-extrabold flex items-center justify-center shrink-0">${n}</span>
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-bold text-slate-900 leading-snug">${escapeHtml(title)}</p>
+              <p class="text-xs font-bold ${isHidden ? 'text-slate-500 line-through' : 'text-slate-900'} leading-snug">${escapeHtml(title)}</p>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                <span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold ${hasContent ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${hasContent ? '✅ Đã có nội dung' : '⏳ Chờ Admin cập nhật'}</span>
+                ${isHidden ? '<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-200 text-slate-700">🙈 Đang ẩn</span>' : ''}
+                <span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold ${hasContent ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${hasContent ? '✅ Đã có nội dung' : '📖 Đang cập nhật'}</span>
                 ${ruleCnt ? `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-50 text-amber-800">${ruleCnt} quy tắc</span>` : ''}
                 ${isMarriage ? `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-rose-100 text-rose-700">💑 Cưới hỏi</span>` : ''}
               </div>
             </div>
-          </button>`;
+            ${isAdm ? `<button type="button" data-bt-toggle-hide="${n}" class="px-2 py-1 rounded-lg border text-[10.5px] font-extrabold shrink-0 ${isHidden ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'}">${isHidden ? '👁️ Hiện' : '🙈 Ẩn'}</button>` : ''}
+          </div>`;
         }).join('') || '<p class="col-span-full text-center text-xs text-slate-400 py-6">Không tìm thấy mục lục phù hợp.</p>';
-        box.querySelectorAll('[data-bt-open]').forEach(btn => {
-          btn.addEventListener('click', () => btOpenDetail(Number(btn.dataset.btOpen)));
-        });
+        box.querySelectorAll('[data-bt-open]').forEach(el => el.addEventListener('click', () => btOpenDetail(Number(el.dataset.btOpen))));
+        if (isAdm) {
+          box.querySelectorAll('[data-bt-toggle-hide]').forEach(btn => {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const num = Number(btn.dataset.btToggleHide);
+              const d = btLoadData();
+              const k = String(num);
+              if (!d[k]) d[k] = { content: '', rules: [], hidden: false };
+              d[k].hidden = !d[k].hidden;
+              btSaveData(d);
+              btRenderToc();
+              if (typeof showToast === 'function') {
+                showToast(d[k].hidden ? `🙈 Đã ẩn mục ${num} khỏi người dùng.` : `👁️ Đã hiện lại mục ${num} cho người dùng.`, 'info');
+              }
+            });
+          });
+        }
       }
       function btRenderDetailRules(num) {
         const data = btLoadData();
@@ -25437,13 +26066,16 @@ ${note.content || ''}` : (note.content || '');
           </div>`;
         }
         const resBox = document.getElementById('bt-detail-match-result');
-        resBox.classList.add('hidden');
-        resBox.innerHTML = '';
+        if (resBox) {
+          resBox.classList.add('hidden');
+          resBox.innerHTML = '';
+        }
         const admEd = document.getElementById('bt-admin-editor');
         if (admEd) {
           const isAdm = btIsAdmin();
           admEd.classList.toggle('hidden', !isAdm);
-          if (isAdm) document.getElementById('bt-adm-content').value = rec.content || '';
+          const _admCont = document.getElementById('bt-adm-content');
+          if (isAdm && _admCont) _admCont.value = rec.content || '';
         }
         btRenderDetailRules(num);
         btSwitchView('detail');
@@ -25654,6 +26286,10 @@ ${note.content || ''}` : (note.content || '');
       }
 
       document.getElementById('btn-open-boitoan-full')?.addEventListener('click', () => {
+        if (!btIsEnabledForUsers() && !btIsAdmin()) {
+          if (typeof showToast === 'function') showToast('🔒 Trang Bói toán đang được Admin hoàn thiện, vui lòng quay lại sau.', 'info');
+          return;
+        }
         const mod = document.getElementById('modal-boitoan-full');
         if (!mod) return;
         const admBadge = document.getElementById('boitoan-admin-badge');
@@ -25662,13 +26298,34 @@ ${note.content || ''}` : (note.content || '');
         btSwitchView('toc');
         mod.classList.remove('hidden');
         mod.classList.add('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) {
+          _mnav.classList.remove('hidden');
+          _mnav.style.zIndex = '240';
+          _mnav.style.backgroundColor = '#ffffff';
+          _mnav.style.pointerEvents = 'auto';
+        }
         btSyncFromCloud(false);
       });
-      document.getElementById('btn-boitoan-close')?.addEventListener('click', () => {
+      function btCloseModal() {
         const mod = document.getElementById('modal-boitoan-full');
         if (!mod) return;
         mod.classList.add('hidden');
         mod.classList.remove('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) {
+          _mnav.classList.remove('hidden');
+          _mnav.style.zIndex = '';
+          _mnav.style.backgroundColor = '';
+        }
+      }
+      document.getElementById('btn-boitoan-close')?.addEventListener('click', btCloseModal);
+      // Tapping any bottom nav tab while inside Bói toán closes Bói toán and switches right away
+      document.querySelectorAll('#mobile-bottom-nav [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mod = document.getElementById('modal-boitoan-full');
+          if (mod && !mod.classList.contains('hidden')) btCloseModal();
+        });
       });
       document.getElementById('btn-bt-tab-toc')?.addEventListener('click', () => { btRenderToc(); btSwitchView('toc'); });
       document.getElementById('btn-bt-tab-couple')?.addEventListener('click', () => btSwitchView('couple'));
@@ -25683,6 +26340,33 @@ ${note.content || ''}` : (note.content || '');
       document.getElementById('btn-btc-check')?.addEventListener('click', btRunCoupleCheck);
       btBindCoupleAutoCalc('btc-y1', 'btc-a1', 'btc-m1');
       btBindCoupleAutoCalc('btc-y2', 'btc-a2', 'btc-m2');
+      document.getElementById('toggle-admin-boitoan-enabled')?.addEventListener('change', (e) => {
+        if (!btIsAdmin()) {
+          e.target.checked = btIsEnabledForUsers();
+          if (typeof showToast === 'function') showToast('Chỉ Admin mới bật/tắt được trang Bói toán.', 'warn');
+          return;
+        }
+        const nextEnabled = !!e.target.checked;
+        try { localStorage.setItem(BT_ENABLED_KEY, nextEnabled ? '1' : '0'); } catch (_) {}
+        btApplyAccessUI();
+        const delta = btBuildDelta(btLoadData());
+        btPushToCloud(delta).then(res => {
+          if (res && res.ok) {
+            if (typeof showToast === 'function') {
+              showToast(nextEnabled ? '🟢 Đã MỞ trang Bói toán cho tất cả người dùng (đã đồng bộ Cloud)!' : '🔒 Đã TẮT trang Bói toán với người dùng (đã đồng bộ Cloud)!', nextEnabled ? 'success' : 'info');
+            }
+          } else {
+            if (typeof showToast === 'function') {
+              showToast(nextEnabled ? '🟢 Đã MỞ trang Bói toán trên máy này.' : '🔒 Đã TẮT trang Bói toán trên máy này.', 'info');
+            }
+          }
+        });
+      });
+      btApplyAccessUI();
+      setTimeout(() => {
+        btApplyAccessUI();
+        btSyncFromCloud(false);
+      }, 900);
       document.getElementById('btn-bt-adm-save-content')?.addEventListener('click', () => {
         if (!btIsAdmin()) return;
         const d = btLoadData();
@@ -25693,6 +26377,19 @@ ${note.content || ''}` : (note.content || '');
         btOpenDetail(_btActiveNum);
         btRenderToc();
         if (typeof showToast === 'function') showToast('💾 Đã lưu nội dung sách cho mục ' + _btActiveNum, 'success');
+      });
+      document.getElementById('btn-bt-adm-toggle-hide')?.addEventListener('click', () => {
+        if (!btIsAdmin() || !_btActiveNum) return;
+        const d = btLoadData();
+        const k = String(_btActiveNum);
+        if (!d[k]) d[k] = { content: '', rules: [], hidden: false };
+        d[k].hidden = !d[k].hidden;
+        btSaveData(d);
+        btOpenDetail(_btActiveNum);
+        btRenderToc();
+        if (typeof showToast === 'function') {
+          showToast(d[k].hidden ? `🙈 Đã ẩn mục ${_btActiveNum} khỏi người dùng.` : `👁️ Đã hiện lại mục ${_btActiveNum} cho người dùng.`, 'info');
+        }
       });
       document.getElementById('btn-bt-adm-add-rule')?.addEventListener('click', () => {
         if (!btIsAdmin()) return;
@@ -25705,8 +26402,8 @@ ${note.content || ''}` : (note.content || '');
         if (!Array.isArray(d[k].rules)) d[k].rules = [];
         d[k].rules.push({ cond, text });
         btSaveData(d);
-        document.getElementById('bt-adm-rule-cond').value = '';
-        document.getElementById('bt-adm-rule-text').value = '';
+        const _rcEl = document.getElementById('bt-adm-rule-cond'); if (_rcEl) _rcEl.value = '';
+        const _rtEl = document.getElementById('bt-adm-rule-text'); if (_rtEl) _rtEl.value = '';
         btRenderDetailRules(_btActiveNum);
         btRenderToc();
         if (typeof showToast === 'function') showToast('✅ Đã thêm quy tắc đối chiếu!', 'success');
