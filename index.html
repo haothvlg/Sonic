@@ -601,7 +601,7 @@
       position: fixed;
       inset: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100vh; height: 100dvh;
       pointer-events: none;
       z-index: 46;
     }
@@ -624,7 +624,7 @@
       position: fixed;
       inset: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100vh; height: 100dvh;
       pointer-events: none;
       z-index: 46;
       overflow: visible;
@@ -1465,6 +1465,457 @@
         animation: none !important;
       }
     }
+
+  
+  /* === KẾT NỐI & TƯƠNG HỢP PHONG THỦY (Warm Parchment & Gold Serif) === */
+  .conn-parchment {
+    background-color: #FAF6EE;
+    background-image:
+      radial-gradient(circle at 50% 18%, rgba(212, 175, 95, 0.14) 0%, rgba(250, 246, 238, 0) 60%),
+      radial-gradient(circle at 12% 88%, rgba(184, 134, 11, 0.08) 0%, rgba(250, 246, 238, 0) 45%);
+    color: #1E242B;
+  }
+  .conn-serif {
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  }
+  .conn-gold-btn {
+    background: linear-gradient(180deg, #B5861A 0%, #9E7212 100%);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(168, 123, 22, 0.28);
+    transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  }
+  .conn-gold-btn:hover { filter: brightness(1.06); }
+  .conn-gold-btn:active { transform: scale(0.97); }
+  .conn-card {
+    background: #FFFFFF;
+    border: 1px solid #EDE4D3;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(120, 92, 42, 0.06);
+  }
+  .conn-pill-badge {
+    background: #F5ECD7;
+    color: #A27514;
+    border: 1px solid #E7D7B2;
+  }
+  .conn-node-btn {
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .conn-node-btn:hover { transform: translate(-50%, -50%) scale(1.04); }
+  .conn-node-btn.is-active {
+    border-color: #A87B16 !important;
+    box-shadow: 0 0 0 3px rgba(168, 123, 22, 0.22), 0 8px 20px rgba(120, 92, 42, 0.14) !important;
+  }
+  .conn-center-node {
+    background: linear-gradient(135deg, #25201A 0%, #3E3120 100%);
+    border: 2px solid #C89B32;
+    box-shadow: 0 8px 24px rgba(120, 92, 42, 0.24);
+  }
+  #modal-connections-full details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  #modal-connections-full details > summary::-webkit-details-marker {
+    display: none;
+  }
+  #modal-connections-full details[open] .conn-faq-chevron {
+    transform: rotate(180deg);
+  }
+  .conn-faq-chevron { transition: transform .2s ease; }
+  .conn-no-scrollbar::-webkit-scrollbar { display: none; }
+  .conn-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* === Multi-Frame Animated Sacred SVG Icons + Soft Halo Spotlight === */
+  @keyframes ctSunSpin {
+    0%   { transform: rotate(0deg) scale(1); opacity: 0.85; }
+    50%  { transform: rotate(180deg) scale(1.22); opacity: 1; }
+    100% { transform: rotate(360deg) scale(1); opacity: 0.85; }
+  }
+  @keyframes ctRoofGlow {
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 2px rgba(212,160,23,0.45)); }
+    50%      { transform: translateY(-2px); filter: drop-shadow(0 0 10px rgba(245,196,56,0.95)); }
+  }
+  @keyframes ctRingLeft {
+    0%, 100% { transform: translateX(-3px) scale(0.95); }
+    50%      { transform: translateX(2.5px) scale(1.12); }
+  }
+  @keyframes ctRingRight {
+    0%, 100% { transform: translateX(3px) scale(0.95); }
+    50%      { transform: translateX(-2.5px) scale(1.12); }
+  }
+  @keyframes ctSparkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.5) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.6) rotate(45deg); }
+  }
+  @keyframes ctCompassNeedle {
+    0%   { transform: rotate(-48deg); }
+    28%  { transform: rotate(42deg); }
+    55%  { transform: rotate(-22deg); }
+    78%  { transform: rotate(14deg); }
+    100% { transform: rotate(-48deg); }
+  }
+  @keyframes ctDialSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+  }
+  @keyframes ctChartDraw {
+    0%   { stroke-dashoffset: 48; opacity: 0.3; }
+    40%  { stroke-dashoffset: 0; opacity: 1; }
+    82%  { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: -48; opacity: 0.3; }
+  }
+  @keyframes ctNodeBlink {
+    0%, 100% { r: 1.9; opacity: 0.5; }
+    50%      { r: 4.1; opacity: 1; }
+  }
+  @keyframes ctHexBar {
+    0%, 100% { opacity: 0.25; transform: scaleX(0.75); }
+    50%      { opacity: 1; transform: scaleX(1.12); }
+  }
+  @keyframes ctMandalaCW {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes ctMandalaCCW {
+    from { transform: rotate(360deg); }
+    to   { transform: rotate(0deg); }
+  }
+  @keyframes ctMoteRise {
+    0%   { transform: translateY(8px) scale(0.35); opacity: 0; }
+    45%  { opacity: 1; }
+    100% { transform: translateY(-15px) scale(1.25); opacity: 0; }
+  }
+  @keyframes ctHaloBreath {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.72; }
+    50%      { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+  }
+  @keyframes ctIconLift {
+    0%, 100% { transform: translateY(-1px) scale(1.12); }
+    50%      { transform: translateY(-5px) scale(1.24); }
+  }
+
+  #conn-bottom-nav [data-conn-nav] {
+    position: relative;
+    border-radius: 16px;
+    border: none !important;
+    overflow: visible;
+    color: #827665;
+    opacity: 0.62;
+    background: transparent !important;
+    transition: opacity .25s ease, color .25s ease, background-color .25s ease;
+  }
+  #conn-bottom-nav [data-conn-nav] .ct-ico {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  #conn-bottom-nav [data-conn-nav] .ct-ico svg {
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+    transition: transform .25s ease, filter .25s ease;
+  }
+  #conn-bottom-nav [data-conn-nav] .ct-fx {
+    opacity: 0.22;
+    transition: opacity .25s ease;
+  }
+
+  /* Active Tab: Soft radiant golden spotlight — NO dark box, NO heavy border */
+  #conn-bottom-nav [data-conn-nav].is-active {
+    opacity: 1 !important;
+    color: #9A6705 !important;
+    font-weight: 800 !important;
+    background: radial-gradient(circle at 50% 38%, rgba(255, 224, 118, 0.42) 0%, rgba(250, 232, 178, 0.16) 62%, transparent 100%) !important;
+    box-shadow: none !important;
+  }
+  #conn-bottom-nav [data-conn-nav].is-active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 58px;
+    height: 58px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255, 215, 75, 0.65) 0%, rgba(255, 215, 75, 0.22) 45%, rgba(255, 215, 75, 0) 75%);
+    z-index: 0;
+    pointer-events: none;
+    animation: ctHaloBreath 1.8s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav].is-active > span:last-child {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 10px rgba(255, 215, 90, 0.65);
+  }
+  #conn-bottom-nav [data-conn-nav].is-active:not([data-conn-nav="gieoque"]) .ct-ico {
+    animation: ctIconLift 1.8s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav].is-active .ct-ico svg {
+    stroke: #9A6705 !important;
+    filter: drop-shadow(0 0 7px rgba(245, 196, 56, 0.85));
+  }
+  #conn-bottom-nav [data-conn-nav].is-active .ct-fx {
+    opacity: 1 !important;
+    stroke: #D99B0E !important;
+  }
+  #conn-bottom-nav [data-conn-nav].is-active .ct-spark-1,
+  #conn-bottom-nav [data-conn-nav].is-active .ct-spark-2,
+  #conn-bottom-nav [data-conn-nav].is-active .ct-chart-dot {
+    fill: #E8A310 !important;
+  }
+
+  /* Tab-specific strong multi-frame SVG motion when active */
+  #conn-bottom-nav [data-conn-nav="today"].is-active .ct-sun-rays {
+    transform-origin: 12px 9px;
+    animation: ctSunSpin 3.6s linear infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="today"].is-active .ct-roof {
+    animation: ctRoofGlow 1.5s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-ring-l {
+    transform-origin: 9.5px 12px;
+    animation: ctRingLeft 1.4s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-ring-r {
+    transform-origin: 14.5px 12px;
+    animation: ctRingRight 1.4s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-spark-1 {
+    transform-origin: 12px 5px;
+    animation: ctSparkle 1.1s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-spark-2 {
+    transform-origin: 12px 19px;
+    animation: ctSparkle 1.1s ease-in-out .55s infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active .ct-chart-line {
+    stroke-dasharray: 48;
+    animation: ctChartDraw 1.8s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active .ct-chart-dot {
+    animation: ctNodeBlink 1s ease-in-out infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active .ct-needle {
+    transform-origin: 12px 12px;
+    animation: ctCompassNeedle 1.6s cubic-bezier(.45,.05,.55,.95) infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active .ct-dial {
+    transform-origin: 12px 12px;
+    animation: ctDialSlow 4.5s linear infinite;
+  }
+
+  /* Center Gieo Quẻ orb — luminous golden spotlight halo + strong counter-rotating mandala */
+  #conn-bottom-nav [data-conn-nav="gieoque"] {
+    opacity: 0.96;
+    background: transparent !important;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active {
+    background: transparent !important;
+    color: #9A6705 !important;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active::after {
+    top: 26%;
+    width: 82px;
+    height: 82px;
+    background: radial-gradient(circle, rgba(255, 212, 66, 0.72) 0%, rgba(255, 212, 66, 0.25) 45%, rgba(255, 212, 66, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"] .ct-gq-orb {
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FAF6EE;
+    background: linear-gradient(135deg, #F5C438 0%, #C88F10 100%);
+    box-shadow: 0 4px 12px rgba(181, 134, 26, 0.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-gq-orb {
+    transform: translateY(-6px) scale(1.12);
+    background: linear-gradient(135deg, #FFE066 0%, #D99B0E 100%) !important;
+    border-color: #FFFDF7 !important;
+    box-shadow: 0 8px 24px rgba(212, 154, 24, 0.65), 0 0 22px rgba(255, 224, 102, 0.9);
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"] .ct-ring-outer,
+  #conn-bottom-nav [data-conn-nav="gieoque"] .ct-ring-inner,
+  #conn-bottom-nav [data-conn-nav="gieoque"] .ct-mote {
+    opacity: 0;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-ring-outer {
+    opacity: 1;
+    stroke: #FFF7D6 !important;
+    transform-origin: 24px 24px;
+    animation: ctMandalaCW 3.8s linear infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-ring-inner {
+    opacity: 1;
+    transform-origin: 24px 24px;
+    animation: ctMandalaCCW 2.8s linear infinite;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-1 { transform-origin: 24px 16px; animation: ctHexBar 1.1s ease-in-out 0s infinite; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-2 { transform-origin: 24px 21px; animation: ctHexBar 1.1s ease-in-out .16s infinite; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-3 { transform-origin: 24px 26px; animation: ctHexBar 1.1s ease-in-out .32s infinite; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-4 { transform-origin: 24px 31px; animation: ctHexBar 1.1s ease-in-out .48s infinite; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-mote-1 { animation: ctMoteRise 1.5s ease-out infinite; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-mote-2 { animation: ctMoteRise 1.5s ease-out .7s infinite; }
+
+  /* === Per-Tab Signature Sacred Aura Colors === */
+  /* 1. Hôm Nay — Ánh nắng vàng */
+  #conn-bottom-nav [data-conn-nav="today"].is-active {
+    color: #9A6705 !important;
+    background: radial-gradient(circle at 50% 38%, rgba(255, 219, 98, 0.45) 0%, rgba(255, 234, 168, 0.16) 62%, transparent 100%) !important;
+  }
+  #conn-bottom-nav [data-conn-nav="today"].is-active::after {
+    background: radial-gradient(circle, rgba(255, 210, 62, 0.72) 0%, rgba(255, 210, 62, 0.24) 45%, rgba(255, 210, 62, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="today"].is-active .ct-ico svg { stroke: #9A6705 !important; filter: drop-shadow(0 0 8px rgba(245, 196, 56, 0.92)); }
+  #conn-bottom-nav [data-conn-nav="today"].is-active .ct-fx { stroke: #E5A00D !important; }
+  #conn-bottom-nav [data-conn-nav="today"].is-active > span:last-child { text-shadow: 0 0 10px rgba(255, 210, 70, 0.75); }
+
+  /* 2. Nhân duyên — Hồng sen ấm áp */
+  #conn-bottom-nav [data-conn-nav="network"].is-active {
+    color: #BE185D !important;
+    background: radial-gradient(circle at 50% 38%, rgba(249, 168, 212, 0.48) 0%, rgba(253, 212, 232, 0.18) 62%, transparent 100%) !important;
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active::after {
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.65) 0%, rgba(244, 114, 182, 0.22) 45%, rgba(244, 114, 182, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-ico svg { stroke: #BE185D !important; filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.92)); }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-ring-r { stroke: #EC4899 !important; }
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-spark-1,
+  #conn-bottom-nav [data-conn-nav="network"].is-active .ct-spark-2 { fill: #F472B6 !important; }
+  #conn-bottom-nav [data-conn-nav="network"].is-active > span:last-child { text-shadow: 0 0 10px rgba(244, 114, 182, 0.75); }
+
+  /* 3. Gieo Quẻ — Ngọc lục bảo linh thiêng */
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active {
+    color: #047857 !important;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active::after {
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.72) 0%, rgba(52, 211, 153, 0.24) 45%, rgba(52, 211, 153, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-gq-orb {
+    background: linear-gradient(135deg, #34D399 0%, #059669 100%) !important;
+    border-color: #ECFDF5 !important;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.55), 0 0 22px rgba(110, 231, 183, 0.92) !important;
+  }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-ring-outer { stroke: #A7F3D0 !important; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-1,
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-2 line,
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-3,
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active .ct-hbar-4 line { stroke: #ECFDF5 !important; }
+  #conn-bottom-nav [data-conn-nav="gieoque"].is-active > span:last-child { text-shadow: 0 0 10px rgba(52, 211, 153, 0.72); }
+
+  /* 4. Tử Vi — Tím tinh tú huyền bí */
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active {
+    color: #6D28D9 !important;
+    background: radial-gradient(circle at 50% 38%, rgba(196, 181, 253, 0.5) 0%, rgba(221, 214, 254, 0.18) 62%, transparent 100%) !important;
+  }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active::after {
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.68) 0%, rgba(167, 139, 250, 0.22) 45%, rgba(167, 139, 250, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active .ct-ico svg { stroke: #6D28D9 !important; filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.95)); }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active .ct-chart-line { stroke: #8B5CF6 !important; }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active .ct-chart-dot { fill: #A78BFA !important; stroke: #5B21B6 !important; }
+  #conn-bottom-nav [data-conn-nav="tuvi"].is-active > span:last-child { text-shadow: 0 0 10px rgba(167, 139, 250, 0.78); }
+
+  /* 5. Khám phá — Xanh thiên thanh la bàn */
+  #conn-bottom-nav [data-conn-nav="explore"].is-active {
+    color: #0369A1 !important;
+    background: radial-gradient(circle at 50% 38%, rgba(125, 211, 252, 0.48) 0%, rgba(186, 230, 253, 0.18) 62%, transparent 100%) !important;
+  }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active::after {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(56, 189, 248, 0) 76%);
+  }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active .ct-ico svg { stroke: #0369A1 !important; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.92)); }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active .ct-dial { stroke: #0284C7 !important; }
+  #conn-bottom-nav [data-conn-nav="explore"].is-active > span:last-child { text-shadow: 0 0 10px rgba(56, 189, 248, 0.75); }
+
+
+
+  /* === CHÙA ONLINE (Tịnh Tâm · Gõ Mõ · Thắp Hương · Xin Xăm) === */
+  .chua-bg {
+    background: radial-gradient(circle at 50% 18%, #4B2E1E 0%, #26160F 55%, #160D09 100%);
+    color: #F7EBD2;
+  }
+  .chua-card {
+    background: rgba(54, 34, 22, 0.78);
+    border: 1px solid rgba(224, 178, 88, 0.28);
+    border-radius: 18px;
+    backdrop-filter: blur(6px);
+  }
+  @keyframes chuaSmokeRise {
+    0%   { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+    25%  { opacity: 0.55; }
+    60%  { transform: translateY(-48px) translateX(10px) scale(1.25); opacity: 0.35; }
+    100% { transform: translateY(-96px) translateX(-8px) scale(1.8); opacity: 0; }
+  }
+  @keyframes chuaFloatPlus {
+    0%   { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
+    100% { transform: translate(-50%, -62px) scale(1.22); opacity: 0; }
+  }
+  @keyframes chuaMoTap {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(0.88) rotate(-3deg); }
+    100% { transform: scale(1); }
+  }
+  @keyframes chuaBellSwing {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(-14deg); }
+    45%  { transform: rotate(12deg); }
+    70%  { transform: rotate(-7deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes chuaRipple {
+    0%   { transform: translate(-50%,-50%) scale(0.6); opacity: 0.85; }
+    100% { transform: translate(-50%,-50%) scale(1.9); opacity: 0; }
+  }
+  @keyframes chuaTubeShake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-14deg); }
+    40% { transform: rotate(14deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(10deg); }
+  }
+  .chua-smoke {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255,248,230,0.75) 0%, rgba(255,248,230,0) 70%);
+    pointer-events: none;
+    animation: chuaSmokeRise 3.2s ease-out infinite;
+  }
+  .chua-mo-hit { animation: chuaMoTap .18s ease-out; }
+  .chua-bell-hit { transform-origin: 50% 8%; animation: chuaBellSwing .9s ease-out; }
+  .chua-tube-hit { animation: chuaTubeShake .75s ease-in-out; }
+  .chua-float-txt {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    font-weight: 800;
+    color: #FDE047;
+    text-shadow: 0 2px 10px rgba(245,158,11,0.85);
+    pointer-events: none;
+    white-space: nowrap;
+    animation: chuaFloatPlus .95s ease-out forwards;
+  }
+  .chua-ripple-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    border-radius: 999px;
+    border: 2px solid rgba(253,224,71,0.78);
+    pointer-events: none;
+    animation: chuaRipple .65s ease-out forwards;
+  }
+
 
   </style>
 </head>
@@ -2839,18 +3290,33 @@
 
       <!-- SUB-TAB 5: TỬ VI -->
       <div id="notes-sub-tuvi" class="hidden flex-col gap-3">
-        <!-- Entry Card -> Full-screen Bói Toán (Diễn Cầm Tam Thế - 34 mục) -->
-        <button id="btn-open-boitoan-full" type="button" class="w-full text-left bg-gradient-to-r from-amber-600 via-orange-600 to-rose-700 hover:brightness-105 active:scale-[0.99] text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3 transition">
-          <div class="min-w-0 flex-1">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Sách số 1952 • Trang riêng toàn màn hình</p>
-            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-1.5 mt-0.5"><span>📜</span><span>Bói toán — Diễn Cầm Tam Thế</span></h3>
-            <p class="text-[11px] text-amber-50/95 mt-0.5">34 mục lục cổ thư • Xem cưới hỏi, vợ chồng, tuổi, mệnh, giờ sanh</p>
+
+        <!-- Entry Card -> Full-screen Kết nối & Tương hợp Phong thủy (Gold Button style) -->
+        <div class="conn-parchment rounded-2xl p-3.5 border border-[#E5D9C3] shadow-xs flex items-center justify-between gap-3 relative overflow-hidden">
+          <div class="pointer-events-none select-none absolute -right-6 -top-8 w-32 h-32 opacity-20" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" stroke="#B5861A" stroke-width="2">
+              <circle cx="60" cy="60" r="52" stroke-dasharray="4 4"/>
+              <circle cx="60" cy="60" r="34"/>
+              <line x1="60" y1="6" x2="60" y2="20"/>
+              <line x1="60" y1="100" x2="60" y2="114"/>
+              <line x1="6" y1="60" x2="20" y2="60"/>
+              <line x1="100" y1="60" x2="114" y2="60"/>
+            </svg>
           </div>
-          <div class="shrink-0 flex flex-col items-end gap-1">
-            <span id="bt-entry-admin-lock-badge" class="hidden px-2 py-0.5 rounded-full bg-slate-900/75 text-amber-200 text-[9.5px] font-bold whitespace-nowrap">🔒 Đang tắt với user</span>
-            <span class="px-2.5 py-1.5 rounded-xl bg-white/20 backdrop-blur-xs text-[11px] font-extrabold whitespace-nowrap">Mở trang ›</span>
+          <div class="min-w-0 flex-1 relative z-10">
+            <span class="conn-pill-badge inline-block text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">Kết nối &amp; Tương hợp</span>
+            <h3 class="conn-serif text-[15px] sm:text-base font-bold text-[#1E242B] leading-snug mt-1">
+              Mạng lưới <span class="italic text-[#A87B16]">Phong thủy</span>
+            </h3>
+            <p class="text-[11px] text-[#6B5F4E] mt-0.5 leading-snug">So sánh Can Chi, Ngũ hành Nạp Âm giữa bạn với gia đình &amp; đối tác</p>
           </div>
-        </button>
+          <div class="relative z-10 shrink-0 flex flex-col gap-1.5 items-stretch">
+            <button id="btn-open-connections-full" type="button" class="conn-gold-btn px-3.5 py-2 rounded-xl text-[12px] font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+              <span>Vào ứng dụng</span><span aria-hidden="true">→</span>
+            </button>
+            <button id="btn-open-conn-today" type="button" class="px-3 py-1 rounded-xl bg-white/90 hover:bg-white border border-[#DFD2B8] text-[#8C6512] text-[10.5px] font-extrabold whitespace-nowrap cursor-pointer">📅 Vận hôm nay</button>
+          </div>
+        </div>
 
         <!-- Fortune Chart Form -->
         <section class="bg-white border border-amber-200 rounded-2xl p-3.5 shadow-xs space-y-3">
@@ -2949,7 +3415,7 @@
   <footer id="app-footer" class="relative z-20 mt-1 pt-1.5 px-4 bg-transparent border-0 transition-[padding-bottom] duration-150" style="background: transparent !important; border: none !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--footer-pad-b, 8px));">
     <div class="max-w-6xl mx-auto flex items-center justify-center">
       <p class="text-[10.5px] font-medium tracking-[0.16em] text-slate-400/80 select-none">
-        © by <span class="font-semibold text-slate-500/90">HAOTH_VLG</span>
+        © <span class="js-haoth-year">2026–2027</span> by <span class="font-normal text-slate-500/75">HAOTH_VLG</span>
       </p>
     </div>
   </footer>
@@ -4167,7 +4633,7 @@
           <div class="bg-white border border-indigo-100/90 rounded-lg p-2.5 space-y-1 text-[11px] text-slate-700">
             <p class="font-semibold text-slate-900">Phiên bản 2.6 · Giao diện H5 di động</p>
             <p class="text-[10.5px] text-slate-600 leading-relaxed">Mới cập nhật: Nút trả lời/trích dẫn tin nhắn trong khung chat, gõ 3 cái tạm ẩn thú cưng 2 phút &amp; bong bóng bot 1 phút, nhập link kiến thức từ Google Drive và mục Giới thiệu/Phiên bản ngay khi chạm avatar.</p>
-            <p class="text-[10px] font-semibold text-indigo-600 pt-1">© by HAOTH_VLG · <a href="mailto:Haoth.vlg@gmail.com" class="hover:underline">Haoth.vlg@gmail.com</a></p>
+            <p class="text-[10px] font-light text-indigo-600/75 pt-1">© <span class="js-haoth-year">2026–2027</span> by HAOTH_VLG · <a href="mailto:Haoth.vlg@gmail.com" class="hover:underline">Haoth.vlg@gmail.com</a></p>
           </div>
         </section>
       </div>
@@ -4227,7 +4693,7 @@
         <i data-lucide="scan-face" class="w-4 h-4"></i> Mở bằng Khuôn mặt
       </button>
 
-      <span class="text-[10px] font-medium tracking-[0.16em] text-slate-400 pt-1">© by HAOTH_VLG</span>
+      <span class="text-[10px] font-light tracking-[0.16em] text-slate-400/75 pt-1">© <span class="js-haoth-year">2026–2027</span> by HAOTH_VLG</span>
     </div>
   </div>
 
@@ -5267,7 +5733,536 @@ service cloud.firestore {
     </div>
   </div>
 
-<div id="modal-boitoan-full" class="fixed inset-0 z-[200] hidden flex-col bg-amber-50 pb-16 md:pb-0" style="background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%, #fff7ed 100%); z-index: 200;">
+  <!-- Full-screen Modal: Kết nối & Tương hợp Phong thủy -->
+  <div id="modal-connections-full" class="fixed inset-0 z-[250] hidden flex-col conn-parchment" style="z-index: 250;">
+    <!-- Sticky Top Header -->
+    <header class="shrink-0 sticky top-0 z-20 border-b border-[#E5D9C3] px-3 sm:px-5 py-2.5" style="background: rgba(250, 246, 238, 0.94); backdrop-filter: blur(8px);">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="btn-connections-close" type="button" aria-label="Quay lại Trợ lý" class="w-9 h-9 rounded-xl bg-white border border-[#E5D9C3] hover:bg-[#F5ECD7] text-[#1E242B] flex items-center justify-center text-xl font-bold shrink-0 cursor-pointer">‹</button>
+          <div class="w-8 h-8 rounded-xl bg-[#1E1A15] border border-[#C89B32] flex items-center justify-center text-amber-300 text-sm shrink-0" aria-hidden="true">☯</div>
+          <div class="min-w-0">
+            <h2 id="conn-header-title" class="conn-serif text-sm sm:text-base font-bold text-[#1E242B] truncate leading-tight">Hôm Nay</h2>
+            <p id="conn-header-sub" class="text-[10px] text-[#7A6C58] truncate">Phong Thủy • Trợ Lý Cá Nhân</p>
+          </div>
+        </div>
+        <button id="btn-conn-add-top" type="button" class="conn-gold-btn px-3 sm:px-4 py-2 rounded-xl text-[12px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer">
+          <span>+ Thêm người</span>
+        </button>
+      </div>
+
+    </header>
+
+    <!-- Scrollable Content -->
+    <div id="conn-scroll-area" class="flex-1 overflow-y-auto">
+      <div class="relative overflow-x-clip">
+        <!-- Subtle Bagua Trigram Radial Watermark (matching 1000052203.jpg aesthetic) -->
+        <svg class="pointer-events-none select-none absolute left-1/2 -top-12 -translate-x-1/2 w-[560px] max-w-none h-[560px] opacity-30" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <circle cx="200" cy="200" r="185" stroke="#D5BC84" stroke-width="1"/>
+          <circle cx="200" cy="200" r="145" stroke="#D5BC84" stroke-width="1" stroke-dasharray="3 6"/>
+          <circle cx="200" cy="200" r="102" stroke="#D5BC84" stroke-width="0.9"/>
+          <!-- 8 Trigram motifs around perimeter -->
+          <g stroke="#CFAF69" stroke-width="4" stroke-linecap="round">
+            <!-- Top (Ly) -->
+            <line x1="184" y1="30" x2="216" y2="30"/><line x1="184" y1="40" x2="196" y2="40"/><line x1="204" y1="40" x2="216" y2="40"/><line x1="184" y1="50" x2="216" y2="50"/>
+            <!-- Bottom (Khảm) -->
+            <line x1="184" y1="350" x2="196" y2="350"/><line x1="204" y1="350" x2="216" y2="350"/><line x1="184" y1="360" x2="216" y2="360"/><line x1="184" y1="370" x2="196" y2="370"/><line x1="204" y1="370" x2="216" y2="370"/>
+            <!-- Left (Chấn) -->
+            <line x1="30" y1="184" x2="30" y2="216"/><line x1="40" y1="184" x2="40" y2="196"/><line x1="40" y1="204" x2="40" y2="216"/><line x1="50" y1="184" x2="50" y2="196"/><line x1="50" y1="204" x2="50" y2="216"/>
+            <!-- Right (Đoài) -->
+            <line x1="350" y1="184" x2="350" y2="196"/><line x1="350" y1="204" x2="350" y2="216"/><line x1="360" y1="184" x2="360" y2="216"/><line x1="370" y1="184" x2="370" y2="216"/>
+            <!-- Diagonals -->
+            <g transform="rotate(45 200 200)">
+              <line x1="184" y1="30" x2="216" y2="30"/><line x1="184" y1="40" x2="216" y2="40"/><line x1="184" y1="50" x2="216" y2="50"/>
+              <line x1="184" y1="350" x2="196" y2="350"/><line x1="204" y1="350" x2="216" y2="350"/><line x1="184" y1="360" x2="196" y2="360"/><line x1="204" y1="360" x2="216" y2="360"/><line x1="184" y1="370" x2="196" y2="370"/><line x1="204" y1="370" x2="216" y2="370"/>
+            </g>
+            <g transform="rotate(-45 200 200)">
+              <line x1="184" y1="30" x2="216" y2="30"/><line x1="184" y1="40" x2="216" y2="40"/><line x1="184" y1="50" x2="196" y2="50"/><line x1="204" y1="50" x2="216" y2="50"/>
+              <line x1="184" y1="350" x2="196" y2="350"/><line x1="204" y1="350" x2="216" y2="350"/><line x1="184" y1="360" x2="216" y2="360"/><line x1="184" y1="370" x2="216" y2="370"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- VIEW 1: HÔM NAY (Vận Hôm Nay + Giờ Tốt + Khám phá + Liễu Phàm Tứ Huấn) -->
+        <div id="conn-view-today" class="hidden relative z-10 max-w-2xl mx-auto px-3 sm:px-5 pt-4 pb-10 space-y-5">
+          <!-- Summary Fortune Card -->
+          <section id="conn-today-hero" class="conn-card p-4 space-y-3"></section>
+
+          <!-- 12 Giờ Tốt Hôm Nay -->
+          <section class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="conn-serif text-[17px] sm:text-lg font-bold text-[#1E242B] flex items-center gap-1.5"><span>⏰</span><span>Giờ Tốt Hôm Nay</span></h2>
+                <p id="conn-today-hours-sub" class="text-[11.5px] text-[#7A6C58] mt-0.5 leading-snug">Điểm giờ chung cho mọi người — chạm nút bên phải để chấm theo bản mệnh của bạn</p>
+              </div>
+              <div class="shrink-0 flex flex-col items-end gap-1">
+                <button id="btn-conn-today-personalize" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F5ECD7] hover:bg-[#EFE2C2] border border-[#E7D7B2] text-[#8C6512] text-[11px] font-extrabold whitespace-nowrap cursor-pointer">✨ Phân tích cho bạn</button>
+                <button id="btn-conn-today-edit-me" type="button" class="hidden px-2 py-0.5 rounded-lg bg-white hover:bg-[#F5ECD7] border border-[#DFD2B8] text-[#6B5F4E] text-[10px] font-bold whitespace-nowrap cursor-pointer">✎ Sửa tuổi</button>
+              </div>
+            </div>
+            <div id="conn-today-hours-list" class="space-y-1.5"></div>
+          </section>
+
+          <!-- Khám phá thêm (branded to Trợ Lý Cá Nhân) -->
+          <section class="space-y-2.5">
+            <div>
+              <h2 class="conn-serif text-[17px] sm:text-lg font-bold text-[#1E242B]">Khám phá thêm</h2>
+              <p class="text-[11.5px] text-[#7A6C58]">Các trải nghiệm hỗ trợ khi bạn muốn đi sâu hơn.</p>
+            </div>
+            <div class="space-y-2">
+              <button id="btn-conn-go-ai" type="button" class="w-full conn-card px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-[#C89B32] active:scale-[0.99] transition cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-[#FAF6EE] border border-[#E7D7B2] flex items-center justify-center text-[#A87B16] text-base shrink-0">💬</div>
+                  <div class="min-w-0">
+                    <div class="text-[13.5px] font-extrabold text-[#1E242B]">Hỏi Trợ lý Phong thủy AI</div>
+                    <div class="text-[11.5px] text-[#7A6C58] truncate">Đặt câu hỏi và nhận gợi ý theo ngày &amp; bản mệnh của bạn.</div>
+                  </div>
+                </div>
+                <span class="text-[#8A7550] font-bold shrink-0">→</span>
+              </button>
+              <button id="btn-conn-go-network" type="button" class="w-full conn-card px-4 py-3 flex items-center justify-between gap-3 text-left hover:border-[#C89B32] active:scale-[0.99] transition cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-[#FAF6EE] border border-[#E7D7B2] flex items-center justify-center text-[#A87B16] text-base shrink-0">☀</div>
+                  <div class="min-w-0">
+                    <div class="text-[13.5px] font-extrabold text-[#1E242B]">Vòng năng lượng &amp; Kết nối</div>
+                    <div class="text-[11.5px] text-[#7A6C58] truncate">Đối chiếu tương sinh, tương khắc với gia đình &amp; đối tác.</div>
+                  </div>
+                </div>
+                <span class="text-[#8A7550] font-bold shrink-0">→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Liễu Phàm Tứ Huấn Story Card -->
+          <section id="conn-today-story-card" class="rounded-2xl p-4 border border-[#E7DAC1] space-y-2.5" style="background: #F6EFE0;"></section>
+        </div>
+
+        <!-- VIEW 2: KẾT NỐI & TƯƠNG HỢP -->
+        <div id="conn-view-network" class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-6 sm:pt-8 pb-10 space-y-6">
+          <!-- Hero -->
+          <section class="text-center max-w-2xl mx-auto space-y-2.5">
+            <span class="conn-pill-badge inline-block px-3.5 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-[0.12em]">
+              Kết nối &amp; Tương hợp năng lượng
+            </span>
+            <h1 class="conn-serif text-[26px] sm:text-[38px] font-bold text-[#1E242B] leading-[1.18]">
+              Phong thủy không chỉ <br class="hidden sm:inline"/><span class="italic text-[#B08010]">của riêng bạn</span>
+            </h1>
+            <p class="text-[13px] sm:text-[14.5px] text-[#5D5346] leading-relaxed">
+              Hiểu sự tương sinh, tương khắc về Can Chi, Ngũ hành Nạp Âm và Cung Phi giữa bạn với gia đình, đối tác và bạn bè để ứng xử hài hòa, đồng hành bền vững.
+            </p>
+          </section>
+
+          <!-- Interactive Relationship Network -->
+          <section class="conn-card p-3.5 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1E8D8] pb-3">
+              <div>
+                <h2 class="conn-serif text-base sm:text-lg font-bold text-[#1E242B]">Mạng lưới tương hợp</h2>
+                <p class="text-[11px] text-[#7A6C58]">Chạm vào từng người để xem điểm hợp &amp; gợi ý dung hòa</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-conn-edit-me" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F1E8D8] border border-[#E2D4B7] text-[#5D4C2D] text-[11px] font-bold cursor-pointer">✎ Hồ sơ Bạn</button>
+                <button id="btn-conn-reset" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F1E8D8] border border-[#E2D4B7] text-[#5D4C2D] text-[11px] font-bold cursor-pointer">↺ Xóa danh sách</button>
+                <button id="btn-conn-add-inline" type="button" class="conn-gold-btn px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer">+ Thêm người</button>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#6B5F4E]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Tương sinh / Thuận lợi</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>Bình hòa</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Tương khắc / Cần dung hòa</span>
+            </div>
+
+            <!-- Visual SVG Graph Canvas -->
+            <div id="conn-graph-wrap" class="relative w-full h-[320px] sm:h-[380px] rounded-2xl border border-[#EFE6D6] overflow-hidden" style="background: radial-gradient(circle at center, #FFFFFF 0%, #FAF5EA 100%);">
+              <svg id="conn-graph-svg" class="w-full h-full pointer-events-none" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet"></svg>
+              <div id="conn-graph-nodes" class="absolute inset-0"></div>
+            </div>
+
+            <!-- Compact Selectable Pills (easy thumb tapping on Android/iOS) -->
+            <div id="conn-pills-bar" class="flex flex-wrap gap-1.5"></div>
+
+            <!-- Selected Node Detailed Compatibility Analysis -->
+            <div id="conn-detail-panel" class="rounded-2xl bg-[#FAF6EE] border border-[#E7DAC1] p-3.5 sm:p-4 space-y-3"></div>
+          </section>
+
+          <!-- 4 Context Pillar Cards (Interactive!) -->
+          <section class="space-y-3" id="conn-pillars-section">
+            <div class="text-center">
+              <h2 class="conn-serif text-lg sm:text-xl font-bold text-[#1E242B]">Ứng dụng trong đời sống</h2>
+              <p class="text-[12px] text-[#7A6C58] mt-0.5">Chạm vào từng khía cạnh để xem phân tích nhóm &amp; tính nhanh cặp tuổi</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="conn-pillars-grid">
+              <button type="button" data-conn-pillar="family" class="conn-card conn-pillar-card text-left p-4 space-y-2 transition hover:border-[#C89B32] active:scale-[0.99] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-9 h-9 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-lg">🏠</div>
+                  <span data-conn-pillar-badge="family" class="conn-pill-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <h3 class="conn-serif text-[15px] font-bold text-[#1E242B]">Chủ gia đình &amp; Hôn nhân</h3>
+                <p class="text-[12px] text-[#5D5346] leading-relaxed">So sánh mệnh vợ chồng, cha mẹ và con cái để thấu hiểu nếp nghĩ, chọn cách giao tiếp dịu dàng và giữ hòa khí mái ấm.</p>
+                <div class="text-[11px] font-extrabold text-[#A87B16] flex items-center gap-1 pt-0.5"><span>Xem phân tích &amp; tính nhanh</span><span aria-hidden="true">→</span></div>
+              </button>
+              <button type="button" data-conn-pillar="business" class="conn-card conn-pillar-card text-left p-4 space-y-2 transition hover:border-[#C89B32] active:scale-[0.99] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-9 h-9 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-lg">🤝</div>
+                  <span data-conn-pillar-badge="business" class="conn-pill-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <h3 class="conn-serif text-[15px] font-bold text-[#1E242B]">Quản trị &amp; Hợp tác kinh doanh</h3>
+                <p class="text-[12px] text-[#5D5346] leading-relaxed">Đối chiếu người đồng sáng lập, đối tác và cộng sự để phân công vai trò bù trừ thế mạnh, giảm xung đột quyết định.</p>
+                <div class="text-[11px] font-extrabold text-[#A87B16] flex items-center gap-1 pt-0.5"><span>Xem phân tích &amp; tính nhanh</span><span aria-hidden="true">→</span></div>
+              </button>
+              <button type="button" data-conn-pillar="love" class="conn-card conn-pillar-card text-left p-4 space-y-2 transition hover:border-[#C89B32] active:scale-[0.99] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-9 h-9 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-lg">💛</div>
+                  <span data-conn-pillar-badge="love" class="conn-pill-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <h3 class="conn-serif text-[15px] font-bold text-[#1E242B]">Tình duyên &amp; Thấu hiểu</h3>
+                <p class="text-[12px] text-[#5D5346] leading-relaxed">Nhận diện điểm đồng điệu tự nhiên và những khác biệt về tính cách qua ngũ hành Nạp Âm, tránh kỳ vọng lệch nhịp.</p>
+                <div class="text-[11px] font-extrabold text-[#A87B16] flex items-center gap-1 pt-0.5"><span>Xem phân tích &amp; tính nhanh</span><span aria-hidden="true">→</span></div>
+              </button>
+              <button type="button" data-conn-pillar="social" class="conn-card conn-pillar-card text-left p-4 space-y-2 transition hover:border-[#C89B32] active:scale-[0.99] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-9 h-9 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-lg">🌿</div>
+                  <span data-conn-pillar-badge="social" class="conn-pill-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <h3 class="conn-serif text-[15px] font-bold text-[#1E242B]">Ứng xử xã hội</h3>
+                <p class="text-[12px] text-[#5D5346] leading-relaxed">Xây dựng mạng lưới bạn bè, đồng nghiệp bền vững nhờ hiểu khi nào nên lắng nghe, khi nào nên chủ động dẫn dắt.</p>
+                <div class="text-[11px] font-extrabold text-[#A87B16] flex items-center gap-1 pt-0.5"><span>Xem phân tích &amp; tính nhanh</span><span aria-hidden="true">→</span></div>
+              </button>
+            </div>
+            <!-- Expandable Deep-Dive Pillar Analysis & Quick Calculator -->
+            <div id="conn-pillar-panel" class="hidden conn-card p-4 sm:p-5 space-y-3 border-[#C89B32]" style="background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);"></div>
+          </section>
+
+          <!-- FAQ Accordion -->
+          <section class="space-y-2.5">
+            <h2 class="conn-serif text-lg sm:text-xl font-bold text-[#1E242B] text-center">Câu hỏi thường gặp</h2>
+            <details class="conn-card px-4 py-3">
+              <summary class="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1E242B]">
+                <span>Điểm tương hợp được tính như thế nào?</span>
+                <span class="conn-faq-chevron text-[#A87B16]">▾</span>
+              </summary>
+              <p class="text-[12px] text-[#5D5346] leading-relaxed mt-2">
+                Hệ thống tính nhất quán từ năm sinh dương lịch: quy đổi Can Chi, Ngũ hành Nạp Âm (60 Hoa Giáp), quan hệ Tương sinh / Tương khắc, Địa Chi (Tam hợp, Nhị hợp, Tứ hành xung) và nhóm Cung Phi Bát Trạch. Điểm luôn ổn định với cùng một cặp ngày sinh.
+              </p>
+            </details>
+            <details class="conn-card px-4 py-3">
+              <summary class="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1E242B]">
+                <span>Điểm thấp hoặc Tương khắc có đáng lo không?</span>
+                <span class="conn-faq-chevron text-[#A87B16]">▾</span>
+              </summary>
+              <p class="text-[12px] text-[#5D5346] leading-relaxed mt-2">
+                Không. Trong văn hóa cổ truyền, tương khắc thường nhắc hai người có góc nhìn hoặc nhịp sống khác nhau. Khi hiểu rõ để nhường nhịn, phân vai rõ ràng và giữ tôn trọng, sự khác biệt lại bổ sung cho nhau rất tốt.
+              </p>
+            </details>
+            <details class="conn-card px-4 py-3">
+              <summary class="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1E242B]">
+                <span>Dữ liệu người thân và đối tác có được bảo mật không?</span>
+                <span class="conn-faq-chevron text-[#A87B16]">▾</span>
+              </summary>
+              <p class="text-[12px] text-[#5D5346] leading-relaxed mt-2">
+                Toàn bộ danh sách kết nối được lưu cục bộ ngay trên trình duyệt/thiết bị của bạn (không gửi lên máy chủ công cộng).
+              </p>
+            </details>
+          </section>
+
+          <p class="text-center text-[11px] text-[#8B7D68] pt-2 pb-2">
+            Nội dung mang tính tham khảo văn hóa phương Đông, không thay thế tư vấn tâm lý, y tế, pháp lý hay tài chính.
+          </p>
+        </div>
+        <!-- VIEW 3: GIEO QUẺ KINH DỊCH -->
+        <div id="conn-view-gieoque" class="hidden relative z-10 max-w-2xl mx-auto px-3 sm:px-5 pt-4 pb-10 space-y-4">
+          <section class="conn-card p-4 space-y-3 text-center">
+            <span class="conn-pill-badge inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Kinh Dịch • 6 Hào</span>
+            <h2 class="conn-serif text-xl sm:text-2xl font-bold text-[#1E242B]">Gieo Quẻ <span class="italic text-[#B08010]">Hỏi Việc</span></h2>
+            <p class="text-[12px] text-[#6B5F4E] leading-relaxed">Tĩnh tâm nghĩ về một điều cần hỏi, chọn chủ đề bên dưới rồi chạm gieo quẻ.</p>
+            <div class="flex flex-wrap justify-center gap-1.5 pt-1" id="gq-topic-bar">
+              <button type="button" data-gq-topic="Tổng quát" class="px-3 py-1 rounded-full text-[11px] font-bold border border-[#A87B16] bg-[#A87B16] text-white cursor-pointer">Tổng quát</button>
+              <button type="button" data-gq-topic="Công việc" class="px-3 py-1 rounded-full text-[11px] font-bold border border-[#E5D9C3] bg-white text-[#5D4C2D] cursor-pointer">Công việc</button>
+              <button type="button" data-gq-topic="Tình duyên" class="px-3 py-1 rounded-full text-[11px] font-bold border border-[#E5D9C3] bg-white text-[#5D4C2D] cursor-pointer">Tình duyên</button>
+              <button type="button" data-gq-topic="Tài lộc" class="px-3 py-1 rounded-full text-[11px] font-bold border border-[#E5D9C3] bg-white text-[#5D4C2D] cursor-pointer">Tài lộc</button>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button id="btn-gq-toss-all" type="button" class="conn-gold-btn px-5 py-2.5 rounded-xl text-[13px] font-bold cursor-pointer">🍃 Gieo trọn 6 hào</button>
+              <button id="btn-gq-toss-one" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-[#DFD2B8] hover:bg-[#F5ECD7] text-[#5D4C2D] text-[12.5px] font-bold cursor-pointer">Gieo từng hào</button>
+            </div>
+            <div id="gq-hex-preview" class="pt-2"></div>
+          </section>
+          <section id="gq-result-card" class="hidden conn-card p-4 space-y-2.5"></section>
+          <section id="gq-history-wrap" class="hidden space-y-2"></section>
+        </div>
+
+        <!-- VIEW 4: TỬ VI BẢN MỆNH -->
+        <div id="conn-view-tuvi" class="hidden relative z-10 max-w-2xl mx-auto px-3 sm:px-5 pt-4 pb-10 space-y-4">
+          <div id="conn-tuvi-body" class="space-y-4"></div>
+        </div>
+
+        <!-- VIEW 5: KHÁM PHÁ -->
+        <div id="conn-view-explore" class="hidden relative z-10 max-w-2xl mx-auto px-3 sm:px-5 pt-4 pb-10 space-y-4">
+          <section class="text-center space-y-1">
+            <h2 class="conn-serif text-xl sm:text-2xl font-bold text-[#1E242B]">Khám phá <span class="italic text-[#B08010]">Hệ sinh thái</span></h2>
+            <p class="text-[12px] text-[#7A6C58]">Tất cả công cụ huyền học &amp; trợ lý ngay trong một nơi</p>
+          </section>
+          <div class="space-y-2.5">
+            <div class="conn-card p-4 space-y-3 border-[#E5D9C3]">
+              <button id="btn-exp-cotich-toggle" type="button" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-xl shrink-0">📜</div>
+                  <div class="min-w-0">
+                    <div class="conn-serif text-[15px] font-bold text-[#1E242B]">Diễn Cầm Tam Thế</div>
+                    <div id="cotich-card-sub" class="text-[11.5px] text-[#6B5F4E]">Thư viện cổ tịch &amp; tra cứu văn hóa cổ truyền</div>
+                  </div>
+                </div>
+                <span id="cotich-count-badge" class="conn-pill-badge text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">0 tệp</span>
+              </button>
+
+              <!-- Cổ Tịch Upload & Library Panel (Upload section strictly ADMIN ONLY) -->
+              <div id="conn-cotich-panel" class="space-y-3 pt-2 border-t border-[#EFE6D6]">
+                <div id="cotich-admin-upload-box" class="hidden space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[9.5px] font-extrabold">🔒 CHỈ ADMIN — QUẢN LÝ CỔ TỊCH</span>
+                    <button id="btn-exp-boitoan" type="button" class="text-[11px] font-extrabold text-[#A87B16] hover:underline cursor-pointer">Mở trang tra cứu cổ thư →</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <input id="cotich-inp-title" type="text" maxlength="80" placeholder="Tên cổ tịch / chương (tuỳ chọn)" class="px-3 py-2 rounded-xl border border-[#DFD2B8] bg-[#FAF6EE] text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]" />
+                    <select id="cotich-inp-cat" class="px-2.5 py-2 rounded-xl border border-[#DFD2B8] bg-[#FAF6EE] text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]">
+                      <option value="Diễn Cầm Tam Thế">Diễn Cầm Tam Thế</option>
+                      <option value="Tử Vi">Tử Vi</option>
+                      <option value="Kinh Dịch">Kinh Dịch</option>
+                      <option value="Phong Thủy">Phong Thủy</option>
+                      <option value="Cổ tịch khác">Cổ tịch khác</option>
+                    </select>
+                  </div>
+                  <label for="cotich-inp-file" class="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-[#D6BE88] bg-[#FAF6EE] hover:bg-[#F5ECD7] py-4 px-3 text-center transition cursor-pointer">
+                    <span class="text-xl">📤</span>
+                    <span class="text-[12.5px] font-extrabold text-[#8C6512]">Chạm để tải lên Hình ảnh hoặc PDF cổ tịch</span>
+                    <span class="text-[10.5px] text-[#7A6C58]">Hỗ trợ JPG, PNG, WebP, PDF (chọn nhiều tệp cùng lúc • lưu trực tiếp trên máy)</span>
+                    <input id="cotich-inp-file" type="file" accept="image/*,.pdf,application/pdf" multiple class="hidden" />
+                  </label>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-[#7A6C58]">Thư viện cổ tịch</span>
+                </div>
+
+                <div id="cotich-list" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <button id="btn-exp-ai" type="button" class="w-full conn-card p-4 flex items-center justify-between gap-3 text-left hover:border-[#C89B32] cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-xl shrink-0">💬</div>
+                <div class="min-w-0">
+                  <div class="conn-serif text-[14.5px] font-bold text-[#1E242B]">Hỏi Trợ lý Phong thủy AI</div>
+                  <div class="text-[11.5px] text-[#6B5F4E]">Đặt câu hỏi riêng về ngày tốt, tuổi hợp và hướng nhà</div>
+                </div>
+              </div>
+              <span class="text-[#A87B16] font-bold shrink-0">→</span>
+            </button>
+            <button id="btn-exp-about" type="button" class="w-full conn-card p-4 flex items-center justify-between gap-3 text-left hover:border-[#C89B32] cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-xl shrink-0">ℹ️</div>
+                <div class="min-w-0">
+                  <div class="conn-serif text-[14.5px] font-bold text-[#1E242B]">Về ứng dụng &amp; Cách tính</div>
+                  <div class="text-[11.5px] text-[#6B5F4E]">Minh bạch thuật toán Can Chi, Ngũ hành &amp; lưu trữ riêng tư</div>
+                </div>
+              </div>
+              <span class="text-[#A87B16] font-bold shrink-0">→</span>
+            </button>
+            <button id="btn-exp-back-app" type="button" class="w-full rounded-2xl bg-[#1E1A15] hover:bg-[#2F281F] text-amber-200 p-4 flex items-center justify-center gap-2 font-bold text-[13px] cursor-pointer">
+              <span>← Quay về Trợ Lý Cá Nhân</span>
+            </button>
+            <!-- Author Signature -->
+            <div class="pt-3 pb-1 text-center text-[10px] font-light tracking-wider text-[#6B5F4E]/45 select-none">HAOTH_VLG • © <span class="js-haoth-year">2026–2027</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated 5-Tab Bottom Navigation Bar (Phong Thủy Mini-App) -->
+    <nav id="conn-bottom-nav" class="shrink-0 relative z-30 border-t border-[#E5D9C3] bg-[#FAF6EE]/98 px-2 pt-1.5" style="padding-bottom: max(0.45rem, env(safe-area-inset-bottom)); backdrop-filter: blur(8px);">
+      <div class="max-w-lg mx-auto grid grid-cols-5 items-end gap-0.5 text-center">
+        <!-- 1. Hôm Nay: Pagoda + Rotating Sun Rays -->
+        <button type="button" data-conn-nav="today" class="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-bold cursor-pointer">
+          <span class="ct-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <g class="ct-fx ct-sun-rays" stroke="#D49A18" stroke-width="1.4">
+                <circle cx="12" cy="9" r="3" fill="#F6CF57" fill-opacity="0.35"/>
+                <line x1="12" y1="3" x2="12" y2="4.6"/>
+                <line x1="12" y1="13.4" x2="12" y2="15"/>
+                <line x1="6" y1="9" x2="7.6" y2="9"/>
+                <line x1="16.4" y1="9" x2="18" y2="9"/>
+                <line x1="7.8" y1="4.8" x2="8.9" y2="5.9"/>
+                <line x1="15.1" y1="12.1" x2="16.2" y2="13.2"/>
+                <line x1="16.2" y1="4.8" x2="15.1" y2="5.9"/>
+                <line x1="8.9" y1="12.1" x2="7.8" y2="13.2"/>
+              </g>
+              <path class="ct-roof" d="M3.5 12.5 L12 6.5 L20.5 12.5" />
+              <path d="M6 12.5 V20 H18 V12.5" />
+              <path d="M10.2 20 V15.5 H13.8 V20" />
+            </svg>
+          </span>
+          <span>Hôm Nay</span>
+        </button>
+
+        <!-- 2. Nhân duyên: Interlocking Rings + Orbit Sparkles -->
+        <button type="button" data-conn-nav="network" class="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-bold cursor-pointer">
+          <span class="ct-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle class="ct-ring-l" cx="9.5" cy="12" r="5" />
+              <circle class="ct-ring-r" cx="14.5" cy="12" r="5" stroke="#B8860B"/>
+              <path class="ct-fx ct-spark-1" d="M12 2.5 L12.8 4.4 L14.7 5 L12.8 5.6 L12 7.5 L11.2 5.6 L9.3 5 L11.2 4.4 Z" fill="#E6B73D" stroke="none"/>
+              <circle class="ct-fx ct-spark-2" cx="12" cy="19.2" r="1.4" fill="#D49A18" stroke="none"/>
+            </svg>
+          </span>
+          <span>Nhân duyên</span>
+        </button>
+
+        <!-- 3. Gieo Quẻ (Center): Dual Rotating Mandala Rings + Animated Hexagram Bars -->
+        <button type="button" data-conn-nav="gieoque" class="flex flex-col items-center justify-center gap-0.5 -mt-5 pb-0.5 text-[10px] font-bold cursor-pointer">
+          <span class="ct-gq-orb">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" style="overflow:visible;">
+              <circle class="ct-ring-outer" cx="24" cy="24" r="22" stroke="#9E7212" stroke-width="1.4" stroke-dasharray="3 4"/>
+              <circle class="ct-ring-inner" cx="24" cy="24" r="18" stroke="#FFFDF5" stroke-width="1.2" stroke-dasharray="6 3"/>
+              <!-- 4 sequential glowing hexagram lines -->
+              <line class="ct-hbar-1" x1="15" y1="16" x2="33" y2="16" stroke="#3D2C07" stroke-width="2.6" stroke-linecap="round"/>
+              <g class="ct-hbar-2" stroke="#3D2C07" stroke-width="2.6" stroke-linecap="round">
+                <line x1="15" y1="21.2" x2="22" y2="21.2"/><line x1="26" y1="21.2" x2="33" y2="21.2"/>
+              </g>
+              <line class="ct-hbar-3" x1="15" y1="26.4" x2="33" y2="26.4" stroke="#3D2C07" stroke-width="2.6" stroke-linecap="round"/>
+              <g class="ct-hbar-4" stroke="#3D2C07" stroke-width="2.6" stroke-linecap="round">
+                <line x1="15" y1="31.6" x2="22" y2="31.6"/><line x1="26" y1="31.6" x2="33" y2="31.6"/>
+              </g>
+              <!-- Rising gold spirit motes -->
+              <circle class="ct-mote ct-mote-1" cx="13" cy="11" r="1.6" fill="#FFF7D6"/>
+              <circle class="ct-mote ct-mote-2" cx="35" cy="12" r="1.3" fill="#FFF7D6"/>
+            </svg>
+          </span>
+          <span>Gieo Quẻ</span>
+        </button>
+
+        <!-- 4. Tử Vi: Self-Drawing Destiny Path + Pulsing Star Node -->
+        <button type="button" data-conn-nav="tuvi" class="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-bold cursor-pointer">
+          <span class="ct-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19 H20" opacity="0.45"/>
+              <path d="M4 5 V19" opacity="0.45"/>
+              <path class="ct-chart-line" d="M5.5 16 L10 11.5 L13.5 13.5 L18.5 7" stroke="#B8860B" stroke-width="2"/>
+              <circle class="ct-fx ct-chart-dot" cx="18.5" cy="7" r="2.2" fill="#E6B73D" stroke="#8C5F04" stroke-width="1"/>
+              <circle cx="10" cy="11.5" r="1.3" fill="currentColor" stroke="none"/>
+              <circle cx="13.5" cy="13.5" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>Tử Vi</span>
+        </button>
+
+        <!-- 5. Khám phá: Swinging Feng Shui Compass Needle + Rotating Dial -->
+        <button type="button" data-conn-nav="explore" class="flex flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-bold cursor-pointer">
+          <span class="ct-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5"/>
+              <g class="ct-fx ct-dial" stroke="#D49A18" stroke-width="1.3">
+                <line x1="12" y1="3.5" x2="12" y2="5.2"/>
+                <line x1="12" y1="18.8" x2="12" y2="20.5"/>
+                <line x1="3.5" y1="12" x2="5.2" y2="12"/>
+                <line x1="18.8" y1="12" x2="20.5" y2="12"/>
+              </g>
+              <g class="ct-needle">
+                <polygon points="12,6.2 14.2,12 12,11.1 9.8,12" fill="#B8860B" stroke="#8C5F04" stroke-width="0.9"/>
+                <polygon points="12,17.8 14.2,12 12,12.9 9.8,12" fill="#F5ECD7" stroke="#6B5F4E" stroke-width="0.9"/>
+              </g>
+            </svg>
+          </span>
+          <span>Khám phá</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- In-App Cổ Tịch Viewer Modal (Images & PDF) -->
+    <div id="conn-cotich-viewer" class="fixed inset-0 z-[280] hidden flex-col bg-[#1B1712]/95 text-white">
+      <header class="shrink-0 flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-300/20 bg-[#1B1712]">
+        <div class="min-w-0 flex-1">
+          <div id="cotich-viewer-title" class="conn-serif text-sm font-bold text-amber-200 truncate">Xem cổ tịch</div>
+          <div id="cotich-viewer-meta" class="text-[10.5px] text-amber-100/70 truncate"></div>
+        </div>
+        <a id="cotich-viewer-dl" href="#" download class="px-2.5 py-1.5 rounded-lg bg-amber-600/30 hover:bg-amber-600/50 border border-amber-300/40 text-amber-100 text-[11px] font-bold whitespace-nowrap">Tải về</a>
+        <button id="btn-cotich-viewer-close" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-lg cursor-pointer">✕</button>
+      </header>
+      <div id="cotich-viewer-body" class="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4"></div>
+    </div>
+
+    <!-- In-App About Sheet -->
+    <div id="conn-about-overlay" class="fixed inset-0 z-[270] hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
+      <div class="w-full max-w-sm rounded-2xl bg-[#FAF6EE] border border-[#E5D9C3] shadow-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="conn-serif text-base font-bold text-[#1E242B]">Về ứng dụng</h3>
+          <button id="btn-conn-about-close" type="button" class="w-8 h-8 rounded-lg hover:bg-[#EFE6D6] text-[#5D5346] font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="text-[12px] text-[#4E4539] leading-relaxed space-y-2">
+          <p>Ứng dụng <b>Phong Thủy — Trợ Lý Cá Nhân</b> tổng hợp các công cụ tra cứu văn hóa phương Đông (Vận hôm nay, 12 giờ tốt, Mạng lưới tương hợp, Gieo quẻ Kinh Dịch và Tử vi cơ bản).</p>
+          <p>Toàn bộ phép tính dựa trên quy tắc nhất quán (Can Chi, 60 Hoa Giáp Nạp Âm, Ngũ hành tương sinh/tương khắc, Cung Phi Bát Trạch). Dữ liệu hồ sơ và quẻ được lưu cục bộ ngay trên thiết bị của bạn.</p>
+          <p class="text-[11px] italic text-[#7A6C58]">Nội dung mang tính tham khảo văn hóa, không thay thế tư vấn y tế, tâm lý, pháp lý hay tài chính.</p>
+        </div>
+        
+        <div class="pt-1 text-center text-[10px] font-light tracking-wider text-[#6B5F4E]/45 select-none">HAOTH_VLG • © <span class="js-haoth-year">2026–2027</span></div>
+        <button id="btn-conn-about-ok" type="button" class="conn-gold-btn w-full py-2 rounded-xl text-xs font-bold cursor-pointer">Đã hiểu</button>
+      </div>
+    </div>
+
+    <!-- In-App Editor Overlay (Add / Edit Person or Edit "Bạn") -->
+    <div id="conn-editor-overlay" class="fixed inset-0 z-[260] hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
+      <div class="w-full max-w-sm rounded-2xl bg-[#FAF6EE] border border-[#E5D9C3] shadow-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="conn-editor-title" class="conn-serif text-base font-bold text-[#1E242B]">Thêm người kết nối</h3>
+          <button id="btn-conn-editor-close" type="button" class="w-8 h-8 rounded-lg hover:bg-[#EFE6D6] text-[#5D5346] font-bold text-sm cursor-pointer">✕</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <label class="block space-y-1">
+            <span class="font-bold text-[#5D4C2D]">Tên / Biệt danh</span>
+            <input id="conn-inp-name" type="text" maxlength="40" placeholder="Ví dụ: Vợ, Anh Minh, Đối tác..." class="w-full px-3 py-2 rounded-xl border border-[#DFD2B8] bg-white text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]" />
+          </label>
+          <div id="conn-inp-role-wrap" class="grid grid-cols-2 gap-2">
+            <label class="block space-y-1">
+              <span class="font-bold text-[#5D4C2D]">Quan hệ</span>
+              <select id="conn-inp-role" class="w-full px-2.5 py-2 rounded-xl border border-[#DFD2B8] bg-white text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]">
+                <option value="Vợ/Chồng">Vợ/Chồng</option>
+                <option value="Con cái">Con cái</option>
+                <option value="Cha/Mẹ">Cha/Mẹ</option>
+                <option value="Đối tác">Đối tác</option>
+                <option value="Bạn bè">Bạn bè</option>
+                <option value="Đồng nghiệp">Đồng nghiệp</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </label>
+            <label class="block space-y-1">
+              <span class="font-bold text-[#5D4C2D]">Giới tính</span>
+              <select id="conn-inp-gender" class="w-full px-2.5 py-2 rounded-xl border border-[#DFD2B8] bg-white text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]">
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
+            </label>
+          </div>
+          <label class="block space-y-1">
+            <span class="font-bold text-[#5D4C2D]">Năm sinh dương lịch</span>
+            <input id="conn-inp-year" type="number" min="1920" max="2035" placeholder="VD: 1990" class="w-full px-3 py-2 rounded-xl border border-[#DFD2B8] bg-white text-[#1E242B] font-semibold focus:outline-none focus:ring-2 focus:ring-[#B5861A]" />
+          </label>
+          <p id="conn-inp-preview" class="text-[11px] font-semibold text-[#8A6510] bg-[#F5ECD7] border border-[#E7D7B2] rounded-xl px-2.5 py-1.5 min-h-[28px]"></p>
+          <label id="conn-inp-note-wrap" class="block space-y-1">
+            <span class="font-bold text-[#5D4C2D]">Ghi chú (tuỳ chọn)</span>
+            <input id="conn-inp-note" type="text" maxlength="100" placeholder="Ví dụ: Đồng sáng lập, học chung đại học..." class="w-full px-3 py-2 rounded-xl border border-[#DFD2B8] bg-white text-[#1E242B] focus:outline-none focus:ring-2 focus:ring-[#B5861A]" />
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-conn-editor-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#DFD2B8] hover:bg-[#EFE6D6] text-[#5D5346] text-xs font-bold cursor-pointer">Hủy</button>
+          <button id="btn-conn-editor-save" type="button" class="conn-gold-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="modal-boitoan-full" class="fixed inset-0 z-[200] hidden flex-col bg-amber-50 pb-16 md:pb-0" style="background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%, #fff7ed 100%); z-index: 200;">
     <!-- Sticky Header -->
     <header class="shrink-0 sticky top-0 z-10 bg-gradient-to-r from-amber-700 via-orange-700 to-rose-800 text-white px-3 py-2.5 shadow-md">
       <div class="max-w-3xl mx-auto flex items-center gap-2.5">
@@ -8343,8 +9338,11 @@ service cloud.firestore {
         if (looksLikeSmartIdea) {
           const _inputNoQuote = String(input || '').replace(/^\[Trích dẫn tin trước:\s*"[\s\S]*?"\]\s*/i, '').trim() || String(input || '').trim();
           const cleanIdeaBody = _inputNoQuote.replace(/^(?:ý tưởng|y tuong|ý định|y dinh|nảy ra ý tưởng|nay ra y tuong|mới nghĩ ra|moi nghi ra|tôi có ý tưởng|toi co y tuong|nghĩ ra ý tưởng|nghi ra y tuong|idea)\s*[:\-]?\s*/i, '').trim() || _inputNoQuote;
-          const ideaTitleBase = (timeCheck && timeCheck.hasTime && timeCheck.cleanedTitle && timeCheck.cleanedTitle.length >= 2)
-            ? timeCheck.cleanedTitle.replace(/^(?:tôi sẽ|toi se|mình sẽ|minh se|ba sẽ|ba se|tôi muốn|toi muon|mình muốn|minh muon|tôi định|toi dinh|mình định|minh dinh|có ý tưởng|co y tuong|ý tưởng|y tuong)\s+/i, '').trim()
+          const _tcNoQuote = (timeCheck && timeCheck.cleanedTitle)
+            ? String(timeCheck.cleanedTitle).replace(/^\[Trích dẫn tin trước:\s*"[\s\S]*?"\]\s*/i, '').trim()
+            : '';
+          const ideaTitleBase = (timeCheck && timeCheck.hasTime && _tcNoQuote && _tcNoQuote.length >= 2)
+            ? _tcNoQuote.replace(/^(?:tôi sẽ|toi se|mình sẽ|minh se|ba sẽ|ba se|tôi muốn|toi muon|mình muốn|minh muon|tôi định|toi dinh|mình định|minh dinh|có ý tưởng|co y tuong|ý tưởng|y tuong|idea)\s*[:\-]?\s*/i, '').trim()
             : cleanIdeaBody;
           const ideaTitle = (ideaTitleBase || cleanIdeaBody).slice(0, 60);
           const noteTitle = ideaTitle.length > 48 ? ideaTitle.slice(0, 48) + '...' : ideaTitle;
@@ -18981,7 +19979,43 @@ service cloud.firestore {
         updateNoteDraftSourceBadge();
       }
 
+      function sanitizePollutedQuoteNotes() {
+        try {
+          if (!state || !Array.isArray(state.notes)) return false;
+          const qRe = /^\[Trích dẫn tin trước:\s*"[\s\S]*?"\]\s*/i;
+          const qTruncRe = /^\[Trích dẫn tin trước:\s*"[^\n]*$/i;
+          const ideaRe = /^(?:ý tưởng|y tuong|ý định|y dinh|nảy ra ý tưởng|nay ra y tuong|mới nghĩ ra|moi nghi ra|tôi có ý tưởng|toi co y tuong|nghĩ ra ý tưởng|nghi ra y tuong|idea)\s*[:\-]?\s*/i;
+          let changed = false;
+          for (const n of state.notes) {
+            if (!n) continue;
+            const origContent = String(n.content || '');
+            const origTitle = String(n.title || '');
+            if (qRe.test(origContent)) {
+              const cleanedContent = origContent.replace(qRe, '').trim();
+              const cleanNoPrefix = cleanedContent.replace(ideaRe, '').trim() || cleanedContent;
+              if (cleanNoPrefix && cleanNoPrefix !== origContent) {
+                n.content = cleanNoPrefix;
+                changed = true;
+              }
+              if (origTitle.startsWith('[Trích dẫn tin trước:') || qTruncRe.test(origTitle)) {
+                const newT = (n.content || '').slice(0, 60);
+                n.title = newT.length > 48 ? newT.slice(0, 48) + '...' : newT;
+                changed = true;
+              }
+            } else if (origTitle.startsWith('[Trích dẫn tin trước:') && origContent) {
+              const newT = origContent.replace(ideaRe, '').trim().slice(0, 60);
+              if (newT) {
+                n.title = newT.length > 48 ? newT.slice(0, 48) + '...' : newT;
+                changed = true;
+              }
+            }
+          }
+          if (changed && typeof saveState === 'function') saveState();
+          return changed;
+        } catch (_) { return false; }
+      }
       function renderNotes() {
+        sanitizePollutedQuoteNotes();
         const grid = document.getElementById('notes-grid');
         const countBadge = document.getElementById('notes-count-badge');
         if (!grid) return;
@@ -26457,10 +27491,1576 @@ ${note.content || ''}` : (note.content || '');
         if (typeof showToast === 'function') showToast('✅ Đã thêm quy tắc đối chiếu!', 'success');
       });
 
-    })();
+
+      // ================================================================
+      // KẾT NỐI & TƯƠNG HỢP PHONG THỦY (Interactive Relationship Network)
+      // ================================================================
+      const CONN_STORAGE_KEY = 'tlcn_connections_v3';
+      const CONN_ELEMENT_STYLE = {
+        Kim:  { bg: '#F1F5F9', text: '#334155', border: '#CBD5E1', icon: '⚪' },
+        Mộc:  { bg: '#ECFDF5', text: '#065F46', border: '#A7F3D0', icon: '🌿' },
+        Thủy: { bg: '#EFF6FF', text: '#1E40AF', border: '#BFDBFE', icon: '💧' },
+        Hỏa:  { bg: '#FFF1F2', text: '#9F1239', border: '#FECDD3', icon: '🔥' },
+        Thổ:  { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A', icon: '🟤' }
+      };
+      const CONN_SUGGESTED_ROLES = [
+        { role: 'Vợ/Chồng', label: 'Vợ / Chồng' },
+        { role: 'Con cái', label: 'Con cái' },
+        { role: 'Đối tác', label: 'Đối tác' },
+        { role: 'Cha/Mẹ', label: 'Cha / Mẹ' }
+      ];
+      const CONN_DEFAULT_STATE = {
+        me: { name: 'Bạn', gender: 'Nam', year: null },
+        people: []
+      };
+      let _connState = null;
+      let _connSelectedId = null;
+      let _connEditMode = null; // 'me' | 'new' | '<personId>'
+      let _connDeleteConfirmId = null;
+
+      function connEsc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+      }
+      function connLoadState() {
+        try {
+          const raw = localStorage.getItem(CONN_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.me && Array.isArray(parsed.people)) {
+              _connState = parsed;
+              return _connState;
+            }
+          }
+        } catch {}
+        _connState = JSON.parse(JSON.stringify(CONN_DEFAULT_STATE));
+        return _connState;
+      }
+      function connSaveState() {
+        try { localStorage.setItem(CONN_STORAGE_KEY, JSON.stringify(_connState)); } catch {}
+      }
+      function connCalcProfile(year, gender) {
+        const y = Math.min(2035, Math.max(1920, parseInt(year, 10) || 1990));
+        const g = gender === 'Nữ' ? 'Nữ' : 'Nam';
+        const can = TV_CAN[((y % 10) + 10) % 10];
+        const chi = TV_CHI[((y % 12) + 12) % 12];
+        const idx60 = (((y - 4) % 60) + 60) % 60;
+        const napEntry = TV_NAP_AM[Math.floor(idx60 / 2)] || ['Lộ Bàng Thổ', 'Thổ', 'Đất ven đường'];
+        // Cung Phi Bát Trạch
+        const digitSum = String(y).split('').reduce((a, b) => a + parseInt(b, 10), 0);
+        let r = digitSum % 9;
+        if (r === 0) r = 9;
+        const mapNam = { 1:'Khảm', 2:'Ly', 3:'Cấn', 4:'Đoài', 5:'Càn', 6:'Khôn', 7:'Tốn', 8:'Chấn', 9:'Khôn' };
+        const mapNu  = { 1:'Cấn',  2:'Càn', 3:'Đoài', 4:'Cấn', 5:'Ly',  6:'Khảm', 7:'Khôn', 8:'Chấn', 9:'Tốn' };
+        const cung = (g === 'Nam' ? mapNam : mapNu)[r] || 'Càn';
+        // Fix standard post-2000 rule for Cung Phi (giữ công thức đơn giản nhất quán theo năm)
+        const cungGroup = (TV_CUNG_META[cung] && TV_CUNG_META[cung].group) || 'Đông Tứ Mệnh';
+        return {
+          year: y,
+          gender: g,
+          can,
+          chi,
+          canChi: `${can} ${chi}`,
+          napAm: napEntry[0],
+          element: napEntry[1],
+          napDesc: napEntry[2],
+          cung,
+          cungGroup
+        };
+      }
+      function connChiRelation(chiA, chiB) {
+        if (chiA === chiB) return { label: 'Đồng tuổi', mod: 2, tone: 'neutral', desc: 'Cùng địa chi nên dễ đồng cảm thói quen, đôi lúc cùng nóng hoặc cùng cố chấp.' };
+        for (const grp of BT_TAM_HOP) {
+          if (grp.includes(chiA) && grp.includes(chiB)) {
+            return { label: 'Tam hợp', mod: 8, tone: 'good', desc: `Bộ ba Tam hợp (${grp.join('–')}) giúp phối hợp tự nhiên và hỗ trợ lẫn nhau.` };
+          }
+        }
+        for (const pair of BT_NHI_HOP) {
+          if (pair.includes(chiA) && pair.includes(chiB)) {
+            return { label: 'Nhị hợp', mod: 6, tone: 'good', desc: 'Cặp Nhị hợp (Lục hợp) đem lại sự gắn kết và dễ hiểu ý nhau.' };
+          }
+        }
+        const LUC_XUNG = [['Tý','Ngọ'],['Sửu','Mùi'],['Dần','Thân'],['Mão','Dậu'],['Thìn','Tuất'],['Tỵ','Hợi']];
+        for (const pair of LUC_XUNG) {
+          if (pair.includes(chiA) && pair.includes(chiB)) {
+            return { label: 'Lục xung', mod: -10, tone: 'bad', desc: 'Hai địa chi đối xung nhau; nên nói chuyện thẳng thắn nhưng nhẹ nhàng, tránh tranh luận lúc nóng.' };
+          }
+        }
+        for (const grp of BT_TU_HANH_XUNG) {
+          if (grp.includes(chiA) && grp.includes(chiB)) {
+            return { label: 'Tương hình nhẹ', mod: -4, tone: 'bad', desc: 'Nằm trong nhóm tứ hành xung; chú ý ranh giới và cách giao tiếp để giảm va chạm nhỏ.' };
+          }
+        }
+        return { label: 'Bình thường', mod: 0, tone: 'neutral', desc: 'Địa chi không xung không hợp mạnh, thuận tiện xây dựng quan hệ bền bỉ theo thực tế.' };
+      }
+      function connAdviceByRole(role, relTone) {
+        const map = {
+          'Vợ/Chồng': {
+            good: 'Thuận lợi để cùng chia sẻ mục tiêu lớn, phân công việc nhà rõ ràng và nuôi dưỡng niềm tin lâu dài.',
+            neutral: 'Hòa khí giữ bằng thói quen lắng nghe mỗi ngày và tôn trọng khoảng riêng của nhau.',
+            bad: 'Khác nhịp dễ sinh tranh luận nhỏ. Nên đặt quy tắc "nói khi bình tĩnh", tôn trọng vai trò của mỗi người.'
+          },
+          'Con cái': {
+            good: 'Cha mẹ dễ kết nối và truyền cảm hứng cho con; khuyến khích con tự lập và chia sẻ ước mơ.',
+            neutral: 'Đồng hành đều đặn, kết hợp khen ngợi cụ thể với nguyên tắc nhẹ nhàng.',
+            bad: 'Tránh áp đặt kỳ vọng cứng nhắc; chọn cách hỏi mở và để con được lắng nghe trước khi khuyên.'
+          },
+          'Cha/Mẹ': {
+            good: 'Sự gắn kết gia đình rất ấm áp; hãy dành thời gian trò chuyện để tiếp thêm năng lượng tích cực.',
+            neutral: 'Giữ sự quan tâm đều đặn qua những việc nhỏ, tôn trọng thói quen sống của hai thế hệ.',
+            bad: 'Khác biệt thế hệ dễ rõ nét; ưu tiên lắng nghe, tránh tranh đúng sai về những chuyện nhỏ.'
+          },
+          'Đối tác': {
+            good: 'Rất hợp để đồng hành phát triển dự án; vẫn nên ghi rõ quyền hạn và tài chính bằng văn bản.',
+            neutral: 'Bền vững khi minh bạch mục tiêu, tiến độ và cơ chế chia sẻ lợi ích ngay từ đầu.',
+            bad: 'Nên phân vai độc lập rõ ràng (người chiến lược, người thực thi) và họp chốt định kỳ để tránh lệch hướng.'
+          }
+        };
+        const grp = map[role] || {
+          good: 'Dễ tìm tiếng nói chung và hỗ trợ nhau trong công việc lẫn đời sống.',
+          neutral: 'Mối quan hệ ổn định, bền chặt hơn khi duy trì sự chân thành và rõ ràng.',
+          bad: 'Góc nhìn khác biệt; giữ thái độ cởi mở và tôn trọng sẽ biến khác biệt thành lợi thế bổ sung.'
+        };
+        return grp[relTone] || grp.neutral;
+      }
+      function connAnalyzePair(meProf, otherProf, role) {
+        let elRel = 'Bình hòa', elTone = 'neutral', elColor = '#B45309', lineColor = '#D97706', base = 78;
+        let elDesc = `Cùng hành ${meProf.element}: dễ đồng điệu tư duy nhưng cần tránh cùng cố chấp một hướng.`;
+        if (BT_SINH[otherProf.element] === meProf.element) {
+          elRel = 'Tương sinh (được nâng đỡ)';
+          elTone = 'good'; elColor = '#15803D'; lineColor = '#16A34A'; base = 88;
+          elDesc = `${otherProf.element} sinh ${meProf.element}: đối phương mang lại sự hỗ trợ và năng lượng tích cực tự nhiên cho bạn.`;
+        } else if (BT_SINH[meProf.element] === otherProf.element) {
+          elRel = 'Sinh xuất (bạn nâng đỡ)';
+          elTone = 'good'; elColor = '#0F766E'; lineColor = '#0D9488'; base = 76;
+          elDesc = `${meProf.element} sinh ${otherProf.element}: bạn thường chủ động chăm lo, gợi mở và tiếp sức cho đối phương.`;
+        } else if (BT_KHAC[meProf.element] === otherProf.element) {
+          elRel = 'Khắc xuất';
+          elTone = 'bad'; elColor = '#BE123C'; lineColor = '#E11D48'; base = 52;
+          elDesc = `${meProf.element} khắc ${otherProf.element}: bạn có xu hướng chi phối; cần tiết chế và lắng nghe hơn.`;
+        } else if (BT_KHAC[otherProf.element] === meProf.element) {
+          elRel = 'Tương khắc';
+          elTone = 'bad'; elColor = '#BE123C'; lineColor = '#E11D48'; base = 40;
+          elDesc = `${otherProf.element} khắc ${meProf.element}: hai nguồn năng lượng đối lập; giữ bình tĩnh và phân vai rõ để dung hòa.`;
+        }
+        const chiRel = connChiRelation(meProf.chi, otherProf.chi);
+        const sameGroup = meProf.cungGroup === otherProf.cungGroup;
+        const cungMod = sameGroup ? 4 : -2;
+        const score = Math.max(25, Math.min(98, base + chiRel.mod + cungMod));
+        return {
+          score,
+          elRel,
+          elTone,
+          elColor,
+          lineColor,
+          elDesc,
+          chiRel,
+          sameGroup,
+          cungDesc: sameGroup
+            ? `Cùng nhóm ${meProf.cungGroup}: dễ thống nhất hướng sống và không gian.`
+            : `Khác nhóm (${meProf.cungGroup} vs ${otherProf.cungGroup}): nên cân bằng sở thích môi trường sống/làm việc.`,
+          advice: connAdviceByRole(role, elTone)
+        };
+      }
+
+      function connRenderAll() {
+        const st = _connState || connLoadState();
+        const svg = document.getElementById('conn-graph-svg');
+        const nodesWrap = document.getElementById('conn-graph-nodes');
+        const pillsBar = document.getElementById('conn-pills-bar');
+        const detail = document.getElementById('conn-detail-panel');
+        if (!svg || !nodesWrap || !pillsBar || !detail) return;
+
+        const hasMeYear = !!(st.me && st.me.year && st.me.year >= 1920 && st.me.year <= 2035);
+        const meProf = hasMeYear ? connCalcProfile(st.me.year, st.me.gender) : null;
+
+        if (!_connSelectedId || !st.people.some(p => p.id === _connSelectedId)) {
+          _connSelectedId = st.people.length ? st.people[0].id : null;
+        }
+
+        // Build display items: real people + fill remaining suggested role slots as empty dashed placeholders
+        const usedRoles = new Set(st.people.map(p => p.role));
+        const slots = st.people.map(p => ({ kind: 'person', p }));
+        if (st.people.length < 4) {
+          for (const sg of CONN_SUGGESTED_ROLES) {
+            if (slots.length >= 4) break;
+            if (!usedRoles.has(sg.role)) {
+              slots.push({ kind: 'empty', role: sg.role, label: sg.label });
+            }
+          }
+        }
+
+        const cx = 300, cy = 190;
+        const count = slots.length;
+        const rx = count <= 2 ? 175 : (count <= 4 ? 195 : 210);
+        const ry = count <= 2 ? 85 : (count <= 4 ? 118 : 126);
+
+        let svgLines = `
+          <circle cx="${cx}" cy="${cy}" r="126" fill="none" stroke="#EFE4CF" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="#F4ECDC" stroke-width="1"/>
+        `;
+        let nodesHtml = `
+          <button type="button" data-conn-edit-me="1" class="conn-node-btn conn-center-node absolute rounded-2xl px-3 py-2 text-center text-white cursor-pointer" style="left:50%;top:50%;transform:translate(-50%,-50%);min-width:118px;z-index:5;">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">Trung tâm</div>
+            <div class="conn-serif text-[13px] font-bold truncate max-w-[106px] mx-auto">${connEsc(st.me.name || 'Bạn')}</div>
+            <div class="text-[10px] text-amber-100/90">${meProf ? `${connEsc(meProf.canChi)} • ${meProf.year}` : '+ Chạm nhập tuổi'}</div>
+          </button>
+        `;
+        let pillsHtml = '';
+
+        slots.forEach((slot, idx) => {
+          const angle = (-Math.PI / 2) + (Math.PI * 2 * idx) / Math.max(1, count) + (count === 4 ? Math.PI / 4 : 0);
+          const x = cx + Math.cos(angle) * rx;
+          const y = cy + Math.sin(angle) * ry;
+          const xPct = (x / 600) * 100;
+          const yPct = (y / 380) * 100;
+
+          if (slot.kind === 'empty') {
+            svgLines += `
+              <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#DFD2B8" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 5"/>
+            `;
+            nodesHtml += `
+              <button type="button" data-conn-add-role="${connEsc(slot.role)}" class="conn-node-btn absolute rounded-2xl bg-white/80 border border-dashed border-[#D2BE93] hover:border-[#A87B16] hover:bg-white shadow-xs px-2.5 py-2 text-center cursor-pointer" style="left:${xPct.toFixed(2)}%;top:${yPct.toFixed(2)}%;transform:translate(-50%,-50%);min-width:98px;max-width:128px;z-index:3;">
+                <div class="text-[9.5px] font-bold uppercase tracking-wide text-[#8A7550] truncate">${connEsc(slot.role)}</div>
+                <div class="text-[11.5px] font-bold text-[#7A6C58] truncate mt-0.5">${connEsc(slot.label)}</div>
+                <div class="inline-flex items-center gap-0.5 mt-1 px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-[#F5ECD7] text-[#A27514]">+ Thêm tuổi</div>
+              </button>
+            `;
+            return;
+          }
+
+          const p = slot.p;
+          const prof = connCalcProfile(p.year, p.gender);
+          const analysis = meProf ? connAnalyzePair(meProf, prof, p.role) : null;
+          const active = p.id === _connSelectedId;
+          const elStyle = CONN_ELEMENT_STYLE[prof.element] || CONN_ELEMENT_STYLE.Thổ;
+          const lineColor = analysis ? analysis.lineColor : '#D6C49D';
+          const dashAttr = analysis ? (analysis.elTone === 'bad' ? '5 4' : '') : '4 4';
+
+          svgLines += `
+            <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${lineColor}" stroke-opacity="${active ? '0.9' : '0.45'}" stroke-width="${active ? '3' : '2'}" stroke-dasharray="${dashAttr}"/>
+          `;
+
+          nodesHtml += `
+            <button type="button" data-conn-select="${connEsc(p.id)}" class="conn-node-btn ${active ? 'is-active' : ''} absolute rounded-2xl bg-white border border-[#E6DAC2] shadow-sm px-2.5 py-1.5 text-center cursor-pointer" style="left:${xPct.toFixed(2)}%;top:${yPct.toFixed(2)}%;transform:translate(-50%,-50%);min-width:96px;max-width:128px;z-index:${active ? 4 : 3};">
+              <div class="text-[9px] font-bold uppercase tracking-wide text-[#8A7550] truncate">${connEsc(p.role)}</div>
+              <div class="text-[11.5px] font-extrabold text-[#1E242B] truncate">${connEsc(p.name)}</div>
+              <div class="inline-flex items-center gap-1 mt-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-bold" style="background:${elStyle.bg};color:${elStyle.text};">${elStyle.icon} ${prof.element}${analysis ? ` · ${analysis.score}` : ''}</div>
+            </button>
+          `;
+
+          pillsHtml += `
+            <button type="button" data-conn-select="${connEsc(p.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${active ? 'bg-[#A87B16] text-white border-[#A87B16]' : 'bg-white text-[#5D4C2D] border-[#E5D9C3] hover:bg-[#F5ECD7]'}">
+              ${connEsc(p.name)}${analysis ? ` <span class="opacity-85">(${analysis.score})</span>` : ''}
+            </button>
+          `;
+        });
+
+        svg.innerHTML = svgLines;
+        nodesWrap.innerHTML = nodesHtml;
+        pillsBar.innerHTML = pillsHtml;
+        if (typeof connUpdatePillarBadges === 'function') connUpdatePillarBadges();
+
+        // Detail panel
+        const sel = st.people.find(p => p.id === _connSelectedId);
+        if (!sel) {
+          detail.innerHTML = `
+            <div class="text-center py-3 space-y-1.5">
+              <p class="conn-serif text-[14.5px] font-bold text-[#1E242B]">Bắt đầu xây dựng mạng lưới của riêng bạn</p>
+              <p class="text-[12px] text-[#7A6C58]">Chạm vào ô <b>Bạn</b> ở giữa và các ô gợi ý xung quanh (<b>Vợ/Chồng, Con cái, Đối tác, Cha/Mẹ</b>) để tự nhập năm sinh và xem độ tương hợp.</p>
+            </div>
+          `;
+          return;
+        }
+        const sp = connCalcProfile(sel.year, sel.gender);
+        const spEl = CONN_ELEMENT_STYLE[sp.element] || CONN_ELEMENT_STYLE.Thổ;
+        const delArmed = _connDeleteConfirmId === sel.id;
+
+        if (!meProf) {
+          detail.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#A27514]">${connEsc(sel.role)}</span>
+                <h3 class="conn-serif text-base font-bold text-[#1E242B]">${connEsc(sel.name)} (${connEsc(sp.gender)}, ${sp.year})</h3>
+                <p class="text-[11.5px] text-[#5D5346]">Can Chi: <b>${sp.canChi}</b> • Nạp Âm: <b>${sp.napAm}</b> • Cung ${sp.cung}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold" style="background:${spEl.bg};color:${spEl.text};">${spEl.icon} ${sp.element}</span>
+            </div>
+            <div class="rounded-xl bg-white border border-dashed border-[#D2BE93] p-3 flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[12px] text-[#5D4C2D]">Chạm để nhập năm sinh của <b>Bạn</b> (ô trung tâm) để tính điểm tương hợp với <b>${connEsc(sel.name)}</b>.</p>
+              <button type="button" data-conn-edit-me="1" class="conn-gold-btn px-3 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer">+ Nhập tuổi của Bạn</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" data-conn-edit="${connEsc(sel.id)}" class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2B8] hover:bg-[#F5ECD7] text-[#5D4C2D] text-[11.5px] font-bold cursor-pointer">✎ Chỉnh sửa</button>
+              <button type="button" data-conn-del="${connEsc(sel.id)}" class="px-3 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer ${delArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'}">${delArmed ? 'Chạm lần nữa để xóa' : '🗑 Xóa'}</button>
+            </div>
+          `;
+          return;
+        }
+
+        const an = connAnalyzePair(meProf, sp, sel.role);
+        const meEl = CONN_ELEMENT_STYLE[meProf.element] || CONN_ELEMENT_STYLE.Thổ;
+
+        detail.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#A27514]">${connEsc(sel.role)}</span>
+              <h3 class="conn-serif text-base sm:text-lg font-bold text-[#1E242B]">${connEsc(st.me.name || 'Bạn')} &amp; ${connEsc(sel.name)}</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="text-right">
+                <div class="text-[10px] font-bold text-[#7A6C58]">Điểm tương hợp</div>
+                <div class="text-xl font-extrabold leading-none" style="color:${an.elColor};">${an.score}<span class="text-xs text-[#8B7D68]">/100</span></div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border" style="background:${an.elTone === 'good' ? '#ECFDF5' : (an.elTone === 'bad' ? '#FFF1F2' : '#FEF3C7')};color:${an.elColor};border-color:${an.elTone === 'good' ? '#A7F3D0' : (an.elTone === 'bad' ? '#FECDD3' : '#FDE68A')};">${connEsc(an.elRel)}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11.5px]">
+            <div class="rounded-xl bg-white border border-[#EDE4D3] p-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <b class="text-[#1E242B]">${connEsc(st.me.name || 'Bạn')} (${connEsc(meProf.gender)}, ${meProf.year})</b>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style="background:${meEl.bg};color:${meEl.text};">${meEl.icon} ${meProf.element}</span>
+              </div>
+              <p class="text-[#5D5346]">Can Chi: <b>${meProf.canChi}</b> • Nạp Âm: <b>${meProf.napAm}</b></p>
+              <p class="text-[#7A6C58]">Cung Phi: <b>${meProf.cung}</b> (${meProf.cungGroup})</p>
+            </div>
+            <div class="rounded-xl bg-white border border-[#EDE4D3] p-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <b class="text-[#1E242B]">${connEsc(sel.name)} (${connEsc(sp.gender)}, ${sp.year})</b>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style="background:${spEl.bg};color:${spEl.text};">${spEl.icon} ${sp.element}</span>
+              </div>
+              <p class="text-[#5D5346]">Can Chi: <b>${sp.canChi}</b> • Nạp Âm: <b>${sp.napAm}</b></p>
+              <p class="text-[#7A6C58]">Cung Phi: <b>${sp.cung}</b> (${sp.cungGroup})</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-[12px] text-[#4E4539]">
+            <p>• <b>Ngũ hành:</b> ${connEsc(an.elDesc)}</p>
+            <p>• <b>Địa chi (${connEsc(an.chiRel.label)}):</b> ${connEsc(an.chiRel.desc)}</p>
+            <p>• <b>Cung Phi:</b> ${connEsc(an.cungDesc)}</p>
+            <p class="rounded-xl bg-white border border-[#E7D7B2] px-3 py-2 text-[#5D4C2D]"><b>💡 Gợi ý dung hòa:</b> ${connEsc(an.advice)}</p>
+            ${sel.note ? `<p class="text-[11px] text-[#7A6C58]">📝 Ghi chú: ${connEsc(sel.note)}</p>` : ''}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" data-conn-edit="${connEsc(sel.id)}" class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2B8] hover:bg-[#F5ECD7] text-[#5D4C2D] text-[11.5px] font-bold cursor-pointer">✎ Chỉnh sửa</button>
+            <button type="button" data-conn-del="${connEsc(sel.id)}" class="px-3 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer ${delArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'}">${delArmed ? 'Chạm lần nữa để xóa' : '🗑 Xóa'}</button>
+          </div>
+        `;
+      }
+
+      function connUpdateEditorPreview() {
+        const yEl = document.getElementById('conn-inp-year');
+        const gEl = document.getElementById('conn-inp-gender');
+        const prev = document.getElementById('conn-inp-preview');
+        if (!yEl || !prev) return;
+        const y = parseInt(yEl.value, 10);
+        if (!y || y < 1920 || y > 2035) {
+          prev.textContent = 'Nhập năm sinh từ 1920 đến 2035 để xem Can Chi & Nạp Âm.';
+          return;
+        }
+        const p = connCalcProfile(y, gEl ? gEl.value : 'Nam');
+        prev.textContent = `${p.canChi} • ${p.napAm} (hành ${p.element}) • Cung ${p.cung}`;
+      }
+
+      function connOpenEditor(mode) {
+        const ov = document.getElementById('conn-editor-overlay');
+        if (!ov) return;
+        const st = _connState || connLoadState();
+        _connEditMode = mode;
+        const titleEl = document.getElementById('conn-editor-title');
+        const nameEl = document.getElementById('conn-inp-name');
+        const roleEl = document.getElementById('conn-inp-role');
+        const genderEl = document.getElementById('conn-inp-gender');
+        const yearEl = document.getElementById('conn-inp-year');
+        const noteEl = document.getElementById('conn-inp-note');
+        const roleWrap = document.getElementById('conn-inp-role-wrap');
+        const noteWrap = document.getElementById('conn-inp-note-wrap');
+
+        if (mode === 'me') {
+          if (titleEl) titleEl.textContent = 'Hồ sơ của Bạn (Trung tâm)';
+          if (nameEl) nameEl.value = st.me.name || 'Bạn';
+          if (genderEl) genderEl.value = st.me.gender || 'Nam';
+          if (yearEl) yearEl.value = st.me.year || '';
+          if (roleEl) roleEl.value = 'Khác';
+          if (noteEl) noteEl.value = '';
+          if (roleWrap) roleWrap.classList.remove('hidden');
+          if (roleEl && roleEl.parentElement) roleEl.parentElement.classList.add('hidden');
+          if (noteWrap) noteWrap.classList.add('hidden');
+        } else if (mode === 'new') {
+          if (titleEl) titleEl.textContent = 'Thêm người kết nối';
+          if (nameEl) nameEl.value = '';
+          if (roleEl) roleEl.value = 'Đối tác';
+          if (genderEl) genderEl.value = 'Nam';
+          if (yearEl) yearEl.value = '';
+          if (noteEl) noteEl.value = '';
+          if (roleEl && roleEl.parentElement) roleEl.parentElement.classList.remove('hidden');
+          if (noteWrap) noteWrap.classList.remove('hidden');
+        } else {
+          const p = st.people.find(x => x.id === mode);
+          if (!p) return;
+          if (titleEl) titleEl.textContent = 'Chỉnh sửa thông tin';
+          if (nameEl) nameEl.value = p.name || '';
+          if (roleEl) roleEl.value = p.role || 'Khác';
+          if (genderEl) genderEl.value = p.gender || 'Nam';
+          if (yearEl) yearEl.value = p.year || 1992;
+          if (noteEl) noteEl.value = p.note || '';
+          if (roleEl && roleEl.parentElement) roleEl.parentElement.classList.remove('hidden');
+          if (noteWrap) noteWrap.classList.remove('hidden');
+        }
+        connUpdateEditorPreview();
+        ov.classList.remove('hidden');
+        ov.classList.add('flex');
+      }
+      function connCloseEditor() {
+        const ov = document.getElementById('conn-editor-overlay');
+        if (!ov) return;
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+        _connEditMode = null;
+      }
+      function connSaveEditor() {
+        const st = _connState || connLoadState();
+        const name = (document.getElementById('conn-inp-name')?.value || '').trim();
+        const role = document.getElementById('conn-inp-role')?.value || 'Khác';
+        const gender = document.getElementById('conn-inp-gender')?.value === 'Nữ' ? 'Nữ' : 'Nam';
+        const year = parseInt(document.getElementById('conn-inp-year')?.value, 10);
+        const note = (document.getElementById('conn-inp-note')?.value || '').trim();
+        if (!year || year < 1920 || year > 2035) {
+          if (typeof showToast === 'function') showToast('Vui lòng nhập năm sinh hợp lệ (1920–2035).', 'error');
+          return;
+        }
+        if (_connEditMode === 'me') {
+          st.me = { name: name || 'Bạn', gender, year };
+        } else if (_connEditMode === 'new') {
+          const newId = 'c_' + Date.now();
+          st.people.push({ id: newId, name: name || role, role, gender, year, note });
+          _connSelectedId = newId;
+        } else if (_connEditMode) {
+          const idx = st.people.findIndex(x => x.id === _connEditMode);
+          if (idx >= 0) {
+            st.people[idx] = { ...st.people[idx], name: name || role, role, gender, year, note };
+            _connSelectedId = _connEditMode;
+          }
+        }
+        _connDeleteConfirmId = null;
+        connSaveState();
+        connCloseEditor();
+        connRenderAll();
+        if (_connActivePillar) connRenderPillarPanel(_connActivePillar, false);
+        if (_connActiveTab === 'today') connRenderToday();
+        if (_connActiveTab === 'tuvi') connRenderTuviTab();
+        if (typeof showToast === 'function') showToast('✅ Đã lưu thông tin kết nối!', 'success');
+      }
+
+      const CONN_PILLARS = {
+        family: {
+          key: 'family',
+          icon: '🏠',
+          title: 'Chủ gia đình & Hôn nhân',
+          roles: ['Vợ/Chồng', 'Con cái', 'Cha/Mẹ'],
+          defaultAddRole: 'Vợ/Chồng',
+          addLabel: '+ Thêm người thân',
+          metricLabel: 'Chỉ số hòa khí gia đình',
+          summary: 'Tổng hợp năng lượng giữa bạn với vợ/chồng, cha mẹ và con cái để giữ nhịp giao tiếp ấm áp trong nhà.',
+          tips: [
+            'Với cặp Tương sinh / Tam hợp: tận dụng sự đồng lòng để lập kế hoạch dài hạn cho mái ấm.',
+            'Với cặp Lục xung / Tương khắc: ưu tiên "nói lúc bình tĩnh", lắng nghe hết câu trước khi phản hồi.'
+          ]
+        },
+        business: {
+          key: 'business',
+          icon: '🤝',
+          title: 'Quản trị & Hợp tác kinh doanh',
+          roles: ['Đối tác', 'Đồng nghiệp'],
+          defaultAddRole: 'Đối tác',
+          addLabel: '+ Thêm đối tác / cộng sự',
+          metricLabel: 'Chỉ số đồng hành công việc',
+          summary: 'Đánh giá mức độ bổ trợ vai trò với đối tác, đồng sáng lập và đồng nghiệp khi ra quyết định chung.',
+          tips: [
+            'Người hành sinh cho bạn thường là người mở hướng, truyền cảm hứng hoặc kéo nguồn lực tốt.',
+            'Nếu có tương khắc, nên phân vai rõ (người hoạch định – người vận hành) và chốt nguyên tắc tài chính từ đầu.'
+          ]
+        },
+        love: {
+          key: 'love',
+          icon: '💛',
+          title: 'Tình duyên & Thấu hiểu',
+          roles: ['Vợ/Chồng', 'Khác'],
+          defaultAddRole: 'Vợ/Chồng',
+          addLabel: '+ Thêm người ấy',
+          metricLabel: 'Chỉ số đồng điệu tình cảm',
+          summary: 'Nhìn sâu sự hòa hợp Ngũ hành Nạp Âm, Địa Chi và Cung Phi trong tình cảm để giảm kỳ vọng lệch nhịp.',
+          tips: [
+            'Khác biệt ngũ hành không xấu — quan trọng là hiểu cách người kia thể hiện sự quan tâm.',
+            'Dùng ô tính nhanh bên dưới để thử bất kỳ cặp năm sinh nào ngay lập tức.'
+          ]
+        },
+        social: {
+          key: 'social',
+          icon: '🌿',
+          title: 'Ứng xử xã hội',
+          roles: ['Bạn bè', 'Đồng nghiệp', 'Khác'],
+          defaultAddRole: 'Bạn bè',
+          addLabel: '+ Thêm bạn bè / người quen',
+          metricLabel: 'Chỉ số kết nối xã hội',
+          summary: 'Nhận diện những mối quan hệ tiếp thêm năng lượng và những người cần sự khéo léo, ranh giới rõ ràng.',
+          tips: [
+            'Người tương sinh/bình hòa rất hợp làm bạn tâm giao hoặc đồng hành dài hạn.',
+            'Với người tương khắc, giữ tôn trọng và chủ đề trò chuyện nhẹ nhàng sẽ giúp mối quan hệ bền lâu.'
+          ]
+        }
+      };
+      let _connActivePillar = null;
+
+      function connUpdatePillarBadges() {
+        const st = _connState || connLoadState();
+        Object.values(CONN_PILLARS).forEach(pl => {
+          const badge = document.querySelector(`[data-conn-pillar-badge="${pl.key}"]`);
+          const card = document.querySelector(`[data-conn-pillar="${pl.key}"]`);
+          const members = st.people.filter(p => pl.roles.includes(p.role));
+          if (badge) {
+            badge.textContent = members.length ? `${members.length} người` : 'Tính nhanh';
+          }
+          if (card) {
+            const active = _connActivePillar === pl.key;
+            card.style.borderColor = active ? '#A87B16' : '';
+            card.style.boxShadow = active ? '0 0 0 2px rgba(168,123,22,0.22), 0 8px 22px rgba(120,92,42,0.12)' : '';
+          }
+        });
+      }
+
+      function connCalcQuickPair() {
+        const yA = parseInt(document.getElementById('conn-q-year-a')?.value, 10);
+        const gA = document.getElementById('conn-q-gen-a')?.value || 'Nam';
+        const yB = parseInt(document.getElementById('conn-q-year-b')?.value, 10);
+        const gB = document.getElementById('conn-q-gen-b')?.value || 'Nữ';
+        const out = document.getElementById('conn-q-result');
+        if (!out) return;
+        if (!yA || yA < 1920 || yA > 2035 || !yB || yB < 1920 || yB > 2035) {
+          out.innerHTML = `<p class="text-[11.5px] text-rose-700 font-semibold">Vui lòng nhập 2 năm sinh hợp lệ (1920–2035).</p>`;
+          return;
+        }
+        const pl = CONN_PILLARS[_connActivePillar] || CONN_PILLARS.family;
+        const pA = connCalcProfile(yA, gA);
+        const pB = connCalcProfile(yB, gB);
+        const an = connAnalyzePair(pA, pB, pl.defaultAddRole);
+        out.innerHTML = `
+          <div class="rounded-xl bg-white border border-[#E7D7B2] p-3 space-y-2 text-[12px]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-[#1E242B]">${pA.canChi} (${pA.year}, ${pA.element}) &amp; ${pB.canChi} (${pB.year}, ${pB.element})</div>
+                <div class="text-[11px] text-[#7A6C58]">${pA.napAm} • Cung ${pA.cung} — ${pB.napAm} • Cung ${pB.cung}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg font-extrabold" style="color:${an.elColor};">${an.score}/100</span>
+                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold border" style="background:${an.elTone === 'good' ? '#ECFDF5' : (an.elTone === 'bad' ? '#FFF1F2' : '#FEF3C7')};color:${an.elColor};border-color:${an.elTone === 'good' ? '#A7F3D0' : (an.elTone === 'bad' ? '#FECDD3' : '#FDE68A')};">${connEsc(an.elRel)}</span>
+              </div>
+            </div>
+            <p class="text-[#4E4539]">• <b>Ngũ hành:</b> ${connEsc(an.elDesc)}</p>
+            <p class="text-[#4E4539]">• <b>Địa chi (${connEsc(an.chiRel.label)}):</b> ${connEsc(an.chiRel.desc)}</p>
+            <p class="text-[#5D4C2D]"><b>💡 Gợi ý:</b> ${connEsc(an.advice)}</p>
+          </div>
+        `;
+      }
+
+      function connRenderPillarPanel(key, shouldScroll) {
+        const panel = document.getElementById('conn-pillar-panel');
+        if (!panel) return;
+        const pl = CONN_PILLARS[key];
+        if (!pl) {
+          _connActivePillar = null;
+          panel.classList.add('hidden');
+          connUpdatePillarBadges();
+          return;
+        }
+        _connActivePillar = key;
+        const st = _connState || connLoadState();
+        const meProf = (st.me && st.me.year) ? connCalcProfile(st.me.year, st.me.gender) : null;
+        const members = st.people.filter(p => pl.roles.includes(p.role)).map(p => {
+          const prof = connCalcProfile(p.year, p.gender);
+          return { p, prof, an: meProf ? connAnalyzePair(meProf, prof, p.role) : null };
+        });
+        const scoredMembers = members.filter(m => m.an);
+        const avg = scoredMembers.length
+          ? Math.round(scoredMembers.reduce((sum, m) => sum + m.an.score, 0) / scoredMembers.length)
+          : null;
+        const avgColor = avg === null ? '#7A6C58' : (avg >= 75 ? '#15803D' : (avg >= 55 ? '#B45309' : '#BE123C'));
+
+        const memberRows = members.length
+          ? members.map(({ p, prof, an }) => `
+              <button type="button" data-conn-pillar-jump="${connEsc(p.id)}" class="w-full text-left rounded-xl bg-white border border-[#EDE4D3] hover:border-[#C89B32] p-2.5 flex items-center justify-between gap-2 transition cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-extrabold text-[#1E242B] truncate">${connEsc(p.name)} <span class="text-[10.5px] font-semibold text-[#8A7550]">• ${connEsc(p.role)}</span></div>
+                  <div class="text-[11px] text-[#5D5346] truncate">${prof.canChi} (${prof.year}) • ${prof.napAm}${an ? ` • ${connEsc(an.elRel)}` : ''}</div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="text-[14px] font-extrabold leading-none" style="color:${an ? an.elColor : '#8A7550'};">${an ? an.score : '—'}</div>
+                  <div class="text-[9.5px] text-[#8B7D68]">Xem đồ thị ›</div>
+                </div>
+              </button>
+            `).join('')
+          : `<div class="rounded-xl bg-white border border-dashed border-[#DFD2B8] p-3 text-[12px] text-[#7A6C58]">Chưa có người thuộc nhóm <b>${pl.roles.join(', ')}</b> trong mạng lưới. Ba có thể bấm nút thêm bên dưới hoặc tính nhanh cặp tuổi ngay!</div>`;
+
+        panel.innerHTML = `
+          <div class="flex items-start justify-between gap-2 border-b border-[#EFE6D6] pb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[#F5ECD7] border border-[#E7D7B2] flex items-center justify-center text-xl shrink-0">${pl.icon}</div>
+              <div class="min-w-0">
+                <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#A27514]">Phân tích chuyên sâu</span>
+                <h3 class="conn-serif text-base sm:text-lg font-bold text-[#1E242B] leading-tight">${pl.title}</h3>
+              </div>
+            </div>
+            <button type="button" data-conn-pillar-close="1" class="w-8 h-8 rounded-lg bg-white border border-[#E5D9C3] hover:bg-[#F5ECD7] text-[#5D5346] font-bold text-sm shrink-0 cursor-pointer">✕</button>
+          </div>
+
+          <p class="text-[12px] text-[#5D5346] leading-relaxed">${pl.summary}</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5ECD7]/70 border border-[#E7D7B2] px-3 py-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wide text-[#7A6C58]">${pl.metricLabel}</div>
+              <div class="text-lg font-extrabold leading-tight" style="color:${avgColor};">${avg !== null ? `${avg}/100` : 'Chưa có dữ liệu'} <span class="text-[11px] font-semibold text-[#6B5F4E]">(${members.length} kết nối)</span></div>
+            </div>
+            <button type="button" data-conn-pillar-add="${connEsc(pl.defaultAddRole)}" class="conn-gold-btn px-3 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer">${pl.addLabel}</button>
+          </div>
+
+          <div class="space-y-1.5">${memberRows}</div>
+
+          <div class="rounded-xl bg-[#FAF6EE] border border-[#E7D7B2] p-3 space-y-2.5">
+            <div class="text-[12px] font-extrabold text-[#1E242B]">🧮 Tính nhanh cặp tuổi bất kỳ</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-bold text-[#6B5F4E]">Năm sinh A</span>
+                <input id="conn-q-year-a" type="number" min="1920" max="2035" value="${meProf ? meProf.year : ''}" placeholder="VD: 1990" class="w-full px-2.5 py-1.5 rounded-lg border border-[#DFD2B8] bg-white font-semibold" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-bold text-[#6B5F4E]">Giới A</span>
+                <select id="conn-q-gen-a" class="w-full px-2 py-1.5 rounded-lg border border-[#DFD2B8] bg-white">
+                  <option value="Nam" ${!meProf || meProf.gender === 'Nam' ? 'selected' : ''}>Nam</option>
+                  <option value="Nữ" ${meProf && meProf.gender === 'Nữ' ? 'selected' : ''}>Nữ</option>
+                </select>
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-bold text-[#6B5F4E]">Năm sinh B</span>
+                <input id="conn-q-year-b" type="number" min="1920" max="2035" value="${members[0] ? members[0].prof.year : 1992}" class="w-full px-2.5 py-1.5 rounded-lg border border-[#DFD2B8] bg-white font-semibold" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-bold text-[#6B5F4E]">Giới B</span>
+                <select id="conn-q-gen-b" class="w-full px-2 py-1.5 rounded-lg border border-[#DFD2B8] bg-white">
+                  <option value="Nam" ${members[0] && members[0].prof.gender === 'Nam' ? 'selected' : ''}>Nam</option>
+                  <option value="Nữ" ${!members[0] || members[0].prof.gender === 'Nữ' ? 'selected' : ''}>Nữ</option>
+                </select>
+              </label>
+              <div class="col-span-2 sm:col-span-1 flex items-end">
+                <button type="button" data-conn-q-calc="1" class="conn-gold-btn w-full py-1.5 rounded-lg text-[11.5px] font-bold cursor-pointer">Tính điểm</button>
+              </div>
+            </div>
+            <div id="conn-q-result"></div>
+          </div>
+
+          <ul class="space-y-1 text-[11.5px] text-[#5D5346] list-disc pl-4">
+            ${pl.tips.map(t => `<li>${connEsc(t)}</li>`).join('')}
+          </ul>
+        `;
+        panel.classList.remove('hidden');
+        connUpdatePillarBadges();
+        connCalcQuickPair();
+        if (shouldScroll) {
+          setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+        }
+      }
 
 
+      const CONN_STORIES = [
+        {
+          title: '🌊 Tô Đông Pha và năm bị đày biếm',
+          body: 'Nhà thơ lớn Tô Đông Pha bị đày xuống Hải Nam, vùng đất từng được xem là xa xôi, khắc nghiệt. Thay vì buồn rầu, ông viết thơ, nghiên cứu y học dân gian, kết bạn với người dân địa phương và để lại kho tàng văn hóa quý báu cho nơi đó.',
+          takeaway: 'Đất hung hay cát phụ thuộc ít vào tọa độ, nhiều hơn vào tâm thế người đặt chân đến đó.'
+        },
+        {
+          title: '📜 Liễu Phàm cải mệnh nhờ hành thiện',
+          body: 'Viên Liễu Phàm từng bị đoán trước số phận cố định. Sau khi gặp thiền sư Vân Cốc, ông hiểu rằng số mệnh có thể chuyển hóa từng ngày qua việc giữ tâm chánh trực, bớt nóng giận và làm điều có ích cho người xung quanh.',
+          takeaway: 'Mỗi việc tử tế nhỏ hôm nay chính là nét bút vẽ lại ngày mai.'
+        },
+        {
+          title: '🎋 Cây trúc bốn năm ủ rễ',
+          body: 'Tre Mao Trúc suốt bốn năm đầu chỉ mọc cao vài centimet vì dồn toàn bộ sức lực để đâm rễ sâu dưới lòng đất. Đến năm thứ năm, chỉ trong sáu tuần nó vươn cao hàng chục mét vững chãi trước gió bão.',
+          takeaway: 'Giai đoạn bình hòa hay chậm lại không phải đứng yên — đó là lúc bạn đang bén rễ.'
+        },
+        {
+          title: '🧭 Lão Tử và nghệ thuật thuận thế',
+          body: 'Nước mềm mại hơn đá nhưng chảy bền bỉ qua năm tháng vẫn mài tròn được đá cứng. Trong ngày gặp nhiều trở ngại, sự linh hoạt và kiên nhẫn thường hiệu quả hơn đối đầu trực diện.',
+          takeaway: 'Biết tiến đúng lúc và lùi đúng nhịp mới là bản lĩnh vững bền.'
+        },
+        {
+          title: '🕯 Một ngọn nến thắp trăm ngọn nến',
+          body: 'Người xưa nói: chia sẻ tri thức, lời động viên hay sự giúp đỡ không làm ánh sáng của bạn vơi đi — trái lại càng làm cả căn phòng ấm áp và sáng rõ hơn.',
+          takeaway: 'Năng lượng tốt càng trao đi đúng cách càng quay lại dồi dào.'
+        },
+        {
+          title: '🍵 Uống trà nghe tâm',
+          body: 'Một tách trà nóng giữa ngày bận rộn giúp tâm trí lắng lại vài phút. Phần lớn quyết định sai lầm đều đến khi vội vàng; một nhịp thở sâu đủ đổi cả cục diện.',
+          takeaway: 'Bình tâm trước khi nói, sáng suốt trước khi quyết.'
+        }
+      ];
+      let _connActiveTab = 'network';
+      let _connTodayDetailOpen = false;
+      let _connTodayPersonalized = false;
+      let _connStoryIdx = 0;
+
+      const CONN_HOANG_DAO_OFFSETS = [0, 1, 4, 5, 7, 10]; // simple deterministic offset sets
+      const CONN_GIO_RANGES = [
+        ['Tý','23:00 – 01:00'], ['Sửu','01:00 – 03:00'], ['Dần','03:00 – 05:00'], ['Mão','05:00 – 07:00'],
+        ['Thìn','07:00 – 09:00'], ['Tỵ','09:00 – 11:00'], ['Ngọ','11:00 – 13:00'], ['Mùi','13:00 – 15:00'],
+        ['Thân','15:00 – 17:00'], ['Dậu','17:00 – 19:00'], ['Tuất','19:00 – 21:00'], ['Hợi','21:00 – 23:00']
+      ];
+      const CONN_DIRECTIONS = ['Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc', 'Bắc', 'Đông Bắc'];
+      const CONN_CHI_EL = {
+        Tý:'Thủy', Sửu:'Thổ', Dần:'Mộc', Mão:'Mộc', Thìn:'Thổ', Tỵ:'Hỏa',
+        Ngọ:'Hỏa', Mùi:'Thổ', Thân:'Kim', Dậu:'Kim', Tuất:'Thổ', Hợi:'Thủy'
+      };
+
+      function connCalcDayInfo(dateObj) {
+        const y = dateObj.getFullYear(), m = dateObj.getMonth(), d = dateObj.getDate();
+        // UTC day difference from 2000-01-01 (Mậu Ngọ, idx 54)
+        const utcToday = Date.UTC(y, m, d);
+        const utcAnchor = Date.UTC(2000, 0, 1);
+        const diffDays = Math.round((utcToday - utcAnchor) / 86400000);
+        const idx60 = (((54 + diffDays) % 60) + 60) % 60;
+        const can = BT_CAN[idx60 % 10];
+        const chi = BT_CHI[idx60 % 12];
+        const nap = TV_NAP_AM[Math.floor(idx60 / 2)] || ['Bạch Lạp Kim', 'Kim', 'Vàng sáp ong'];
+        // Deterministic Hoàng Đạo / Hắc Đạo based on month & day chi
+        const isHoangDao = ((m + idx60) % 2 === 0);
+        // Lucky hours start index (offset per day chi)
+        const goodHourSet = new Set(CONN_HOANG_DAO_OFFSETS.map(off => ((idx60 % 12) + off) % 12));
+        // Best highlighted hour
+        const bestHourIdx = ((idx60 % 12) + 8) % 12;
+        const dir = CONN_DIRECTIONS[idx60 % CONN_DIRECTIONS.length];
+        const baseScore = isHoangDao ? (68 + (idx60 % 20)) : (42 + (idx60 % 22));
+        return { y, m: m + 1, d, idx60, can, chi, canChi: `${can} ${chi}`, napAm: nap[0], element: nap[1], isHoangDao, goodHourSet, bestHourIdx, dir, baseScore };
+      }
+
+      const CONN_TRIGRAMS = [
+        { bits: '111', name: 'Càn', sym: '☰', meaning: 'Trời — Cương kiện, chủ động, mở lối' },
+        { bits: '110', name: 'Đoài', sym: '☱', meaning: 'Đầm — Hòa nhã, giao tiếp, niềm vui' },
+        { bits: '101', name: 'Ly', sym: '☲', meaning: 'Lửa — Sáng suốt, rõ ràng, nhiệt huyết' },
+        { bits: '100', name: 'Chấn', sym: '☳', meaning: 'Sấm — Khởi động, hành động, bứt phá' },
+        { bits: '011', name: 'Tốn', sym: '☴', meaning: 'Gió — Mềm mại, thấm nhuần, kiên trì' },
+        { bits: '010', name: 'Khảm', sym: '☵', meaning: 'Nước — Linh hoạt, sâu sắc, cần cẩn trọng' },
+        { bits: '001', name: 'Cấn', sym: '☶', meaning: 'Núi — Tĩnh tại, dừng đúng lúc, vững chắc' },
+        { bits: '000', name: 'Khôn', sym: '☷', meaning: 'Đất — Bao dung, nâng đỡ, bền bỉ' }
+      ];
+      const GQ_STORAGE_KEY = 'tlcn_gieoque_v1';
+      let _gqTopic = 'Tổng quát';
+      let _gqLines = []; // array of 6 values: 0 (âm) or 1 (dương), bottom -> top
+
+      function gqLoadHistory() {
+        try { return JSON.parse(localStorage.getItem(GQ_STORAGE_KEY) || '[]') || []; } catch { return []; }
+      }
+      function gqSaveHistory(arr) {
+        try { localStorage.setItem(GQ_STORAGE_KEY, JSON.stringify(arr.slice(0, 12))); } catch {}
+      }
+      function gqDrawLinesSvg(lines) {
+        const rows = [];
+        for (let i = 5; i >= 0; i--) {
+          if (i >= lines.length) {
+            rows.push(`<div class="h-2.5 w-36 mx-auto rounded-full bg-[#EFE6D6]"></div>`);
+          } else if (lines[i] === 1) {
+            rows.push(`<div class="h-2.5 w-36 mx-auto rounded-full bg-[#9E7212]"></div>`);
+          } else {
+            rows.push(`<div class="w-36 mx-auto flex justify-between gap-3"><span class="h-2.5 flex-1 rounded-full bg-[#5D4C2D]"></span><span class="h-2.5 flex-1 rounded-full bg-[#5D4C2D]"></span></div>`);
+          }
+        }
+        return `<div class="space-y-1.5 py-2">${rows.join('')}</div>`;
+      }
+      function gqInterpret(lines, topic) {
+        const lowerBits = `${lines[2]}${lines[1]}${lines[0]}`;
+        const upperBits = `${lines[5]}${lines[4]}${lines[3]}`;
+        const lower = CONN_TRIGRAMS.find(t => t.bits === lowerBits) || CONN_TRIGRAMS[0];
+        const upper = CONN_TRIGRAMS.find(t => t.bits === upperBits) || CONN_TRIGRAMS[0];
+        const yangCount = lines.reduce((a, b) => a + b, 0);
+        let tone = 'Cát', toneColor = '#047857', toneBg = '#ECFDF5', advice = '';
+        if (yangCount >= 4) {
+          tone = 'Thuận tiến';
+          advice = 'Dương khí vượng — thuận lợi để chủ động triển khai việc đã chuẩn bị, vẫn nên giữ khiêm tốn.';
+        } else if (yangCount === 3) {
+          tone = 'Cân bằng';
+          advice = 'Âm dương điều hòa — giữ nhịp ổn định, lắng nghe hai chiều trước khi chốt quyết định.';
+        } else {
+          tone = 'Nên chậm lại';
+          toneColor = '#B45309'; toneBg = '#FEF3C7';
+          advice = 'Âm khí trội — ưu tiên củng cố nền tảng, hoàn thiện chi tiết nhỏ và tránh nóng vội.';
+        }
+        const topicHint = {
+          'Tổng quát': 'Nhìn toàn cục dài hạn thay vì vội vàng trước biến động ngắn hạn.',
+          'Công việc': yangCount >= 4 ? 'Hợp đề xuất ý tưởng mới hoặc mở rộng hợp tác.' : 'Nên rà soát kỹ quy trình và chốt bằng văn bản rõ ràng.',
+          'Tình duyên': yangCount === 3 ? 'Dễ thấu hiểu nhau khi cả hai chịu chia sẻ thẳng thắn.' : 'Bớt kỳ vọng quá nhanh, nuôi dưỡng bằng hành động nhỏ mỗi ngày.',
+          'Tài lộc': yangCount >= 4 ? 'Có cơ hội tốt nhưng cần đặt hạn mức an toàn.' : 'Ưu tiên giữ vững dòng tiền, tránh quyết định mạo hiểm.'
+        }[topic] || '';
+        return { name: `Thượng ${upper.name} ${upper.sym} / Hạ ${lower.name} ${lower.sym}`, upper, lower, tone, toneColor, toneBg, advice, topicHint };
+      }
+      function gqRender() {
+        const prev = document.getElementById('gq-hex-preview');
+        const res = document.getElementById('gq-result-card');
+        const histWrap = document.getElementById('gq-history-wrap');
+        if (prev) {
+          prev.innerHTML = gqDrawLinesSvg(_gqLines) + `<p class="text-[11px] font-bold text-[#8A7550]">${_gqLines.length < 6 ? `Đã gieo ${_gqLines.length}/6 hào` : 'Đã lập đủ 6 hào quẻ'}</p>`;
+        }
+        if (res) {
+          if (_gqLines.length === 6) {
+            const it = gqInterpret(_gqLines, _gqTopic);
+            res.classList.remove('hidden');
+            res.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#A27514]">Chủ đề: ${connEsc(_gqTopic)}</div>
+                  <h3 class="conn-serif text-lg font-bold text-[#1E242B]">${it.name}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold" style="background:${it.toneBg};color:${it.toneColor};">${it.tone}</span>
+              </div>
+              <p class="text-[12px] text-[#5D5346]">• <b>Thượng quái (${it.upper.name}):</b> ${it.upper.meaning}</p>
+              <p class="text-[12px] text-[#5D5346]">• <b>Hạ quái (${it.lower.name}):</b> ${it.lower.meaning}</p>
+              <p class="rounded-xl bg-[#FAF6EE] border border-[#E7D7B2] p-3 text-[12px] text-[#4E4539]"><b>Lời gợi mở:</b> ${it.advice} ${it.topicHint}</p>
+            `;
+          } else {
+            res.classList.add('hidden');
+          }
+        }
+        if (histWrap) {
+          const hist = gqLoadHistory();
+          if (!hist.length) { histWrap.classList.add('hidden'); return; }
+          histWrap.classList.remove('hidden');
+          histWrap.innerHTML = `<h3 class="conn-serif text-sm font-bold text-[#1E242B]">Lịch sử gieo gần đây</h3>` +
+            hist.slice(0, 5).map(h => `
+              <div class="conn-card px-3 py-2 flex items-center justify-between gap-2 text-[11.5px]">
+                <div class="min-w-0">
+                  <div class="font-bold text-[#1E242B] truncate">${connEsc(h.name)}</div>
+                  <div class="text-[10.5px] text-[#7A6C58]">${connEsc(h.topic)} • ${connEsc(h.time)}</div>
+                </div>
+                <span class="shrink-0 font-bold text-[#A27514]">${connEsc(h.tone)}</span>
+              </div>
+            `).join('');
+        }
+      }
+
+      function connRenderTuviTab() {
+        const box = document.getElementById('conn-tuvi-body');
+        if (!box) return;
+        const st = _connState || connLoadState();
+        const meProf = (st.me && st.me.year) ? connCalcProfile(st.me.year, st.me.gender) : null;
+        if (!meProf) {
+          box.innerHTML = `
+            <section class="conn-card p-5 text-center space-y-3">
+              <div class="text-3xl">🔮</div>
+              <h2 class="conn-serif text-xl font-bold text-[#1E242B]">Lá số Bản mệnh <span class="italic text-[#B08010]">của Bạn</span></h2>
+              <p class="text-[12.5px] text-[#6B5F4E]">Nhập năm sinh và giới tính để xem Can Chi, Nạp Âm, Cung Phi Bát Trạch, màu sắc hợp mệnh &amp; hướng tốt.</p>
+              <button type="button" data-conn-edit-me="1" class="conn-gold-btn px-5 py-2.5 rounded-xl text-[13px] font-bold cursor-pointer">+ Nhập năm sinh của Bạn</button>
+            </section>
+          `;
+          return;
+        }
+        const elMeta = TV_ELEMENT_META[meProf.element] || TV_ELEMENT_META.Thổ;
+        const cungMeta = TV_CUNG_META[meProf.cung] || { group: meProf.cungGroup, dir: 'Đông, Nam' };
+        const elStyle = CONN_ELEMENT_STYLE[meProf.element] || CONN_ELEMENT_STYLE.Thổ;
+        box.innerHTML = `
+          <section class="conn-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="conn-pill-badge text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Hồ sơ bản mệnh</span>
+                <h2 class="conn-serif text-xl font-bold text-[#1E242B] mt-1">${connEsc(st.me.name || 'Bạn')} • ${meProf.canChi}</h2>
+                <p class="text-[12px] text-[#6B5F4E]">${meProf.gender} • Sinh năm ${meProf.year} • ${meProf.napAm}</p>
+              </div>
+              <button type="button" data-conn-edit-me="1" class="px-3 py-1.5 rounded-xl bg-[#FAF6EE] border border-[#DFD2B8] hover:bg-[#F5ECD7] text-[#8C6512] text-[11px] font-bold shrink-0 cursor-pointer">✎ Sửa tuổi</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-[12px]">
+              <div class="rounded-xl p-3 border" style="background:${elStyle.bg};border-color:${elStyle.border};color:${elStyle.text};">
+                <div class="text-[10px] font-bold uppercase opacity-75">Ngũ hành Nạp Âm</div>
+                <div class="font-extrabold text-[14px] mt-0.5">${elStyle.icon} ${meProf.element}</div>
+                <div class="text-[10.5px] opacity-85">${meProf.napDesc}</div>
+              </div>
+              <div class="rounded-xl p-3 bg-[#FAF6EE] border border-[#E7D7B2] text-[#1E242B]">
+                <div class="text-[10px] font-bold uppercase text-[#8A7550]">Cung Phi Bát Trạch</div>
+                <div class="font-extrabold text-[14px] mt-0.5">Cung ${meProf.cung}</div>
+                <div class="text-[10.5px] text-[#6B5F4E]">${cungMeta.group}</div>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-[12px] text-[#4E4539]">
+              <p>• <b>Hướng tốt:</b> ${cungMeta.dir}</p>
+              <p>• <b>Màu sắc hợp mệnh:</b> ${elMeta.colors}</p>
+              <p>• <b>Con số may mắn:</b> ${elMeta.numbers}</p>
+              <p>• <b>Nét tính cách:</b> ${elMeta.personality}</p>
+              <p class="rounded-xl bg-[#FAF6EE] border border-[#E7D7B2] p-2.5 text-[#5D4C2D]"><b>💡 Lời khuyên:</b> ${elMeta.advice}</p>
+            </div>
+          </section>
+        `;
+      }
+
+      const CONN_TAB_TITLES = {
+        today:   ['Hôm Nay', 'Vận ngày & 12 giờ tốt'],
+        network: ['Nhân duyên', 'Mạng lưới tương hợp Ngũ hành'],
+        gieoque: ['Gieo Quẻ', 'Kinh Dịch 6 hào hỏi việc'],
+        tuvi:    ['Tử Vi', 'Lá số bản mệnh cá nhân'],
+        explore: ['Khám phá', 'Hệ sinh thái Phong thủy']
+      };
+
+      function connSwitchTab(tab) {
+        const valid = ['today', 'network', 'gieoque', 'tuvi', 'explore'];
+        _connActiveTab = valid.includes(tab) ? tab : 'today';
+        valid.forEach(k => {
+          const el = document.getElementById('conn-view-' + k);
+          if (el) el.classList.toggle('hidden', k !== _connActiveTab);
+        });
+        const addBtn = document.getElementById('btn-conn-add-top');
+        if (addBtn) addBtn.classList.toggle('hidden', _connActiveTab !== 'network');
+        const hTitle = document.getElementById('conn-header-title');
+        const hSub = document.getElementById('conn-header-sub');
+        if (hTitle) hTitle.textContent = CONN_TAB_TITLES[_connActiveTab][0];
+        if (hSub) hSub.textContent = CONN_TAB_TITLES[_connActiveTab][1];
+
+        document.querySelectorAll('#conn-bottom-nav [data-conn-nav]').forEach(btn => {
+          const isAct = btn.getAttribute('data-conn-nav') === _connActiveTab;
+          btn.classList.toggle('is-active', isAct);
+          btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+          btn.style.color = isAct ? '' : '#7E7261';
+          btn.style.fontWeight = isAct ? '800' : '600';
+        });
+
+        const sc = document.getElementById('conn-scroll-area');
+        if (sc) sc.scrollTop = 0;
+
+        if (_connActiveTab === 'today') connRenderToday();
+        else if (_connActiveTab === 'network') connRenderAll();
+        else if (_connActiveTab === 'gieoque') gqRender();
+        else if (_connActiveTab === 'tuvi') connRenderTuviTab();
+        else if (_connActiveTab === 'explore') { if (typeof cotichRenderList === 'function') cotichRenderList(); }
+      }
+
+      function connRenderToday() {
+        const hero = document.getElementById('conn-today-hero');
+        const list = document.getElementById('conn-today-hours-list');
+        const sub = document.getElementById('conn-today-hours-sub');
+        const pBtn = document.getElementById('btn-conn-today-personalize');
+        const editMeBtn = document.getElementById('btn-conn-today-edit-me');
+        const storyBox = document.getElementById('conn-today-story-card');
+        if (!hero || !list || !storyBox) return;
+
+        const st = _connState || connLoadState();
+        const meProf = (st.me && st.me.year) ? connCalcProfile(st.me.year, st.me.gender) : null;
+        const di = connCalcDayInfo(new Date());
+
+        let score = di.baseScore;
+        let personalLine = '';
+        if (_connTodayPersonalized && meProf) {
+          const an = connAnalyzePair(meProf, { element: di.element, chi: di.chi, cungGroup: meProf.cungGroup }, 'Khác');
+          score = Math.round((di.baseScore * 0.45) + (an.score * 0.55));
+          personalLine = `Theo mệnh ${meProf.canChi} (${meProf.element})`;
+        }
+
+        const goodNames = [...di.goodHourSet].slice(0, 3).map(i => `${CONN_GIO_RANGES[i][0]} (${CONN_GIO_RANGES[i][1].slice(0, 2)}-${CONN_GIO_RANGES[i][1].slice(8, 10)})`).join(', ');
+        const scoreColor = score >= 70 ? '#0F766E' : (score >= 50 ? '#A87B16' : '#9E6E14');
+
+        hero.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl bg-[#F6EFE0] border border-[#E7D7B2] flex flex-col items-center justify-center shrink-0">
+              <div class="conn-serif text-2xl font-bold leading-none" style="color:${scoreColor};">${score}</div>
+              <div class="text-[10px] font-bold text-[#8A7550] mt-0.5">/ 100</div>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8A7550]">📅 Vận hôm nay • ${String(di.d).padStart(2,'0')}/${String(di.m).padStart(2,'0')}/${di.y}</div>
+              <div class="conn-serif text-[19px] font-bold text-[#1E242B] leading-tight">${di.canChi} · ${di.element}</div>
+              <div class="text-[11.5px] font-semibold text-[#6B5F4E]">${di.isHoangDao ? 'Ngày Hoàng Đạo' : 'Ngày Hắc Đạo'}${personalLine ? ` • <span class="text-[#8C6512]">${connEsc(personalLine)}</span>` : ''}</div>
+              <div class="text-[11px] text-[#7A6C58] truncate">☀ Giờ tốt: ${goodNames}</div>
+              <div class="text-[11px] text-[#7A6C58]">→ Hướng thuận: <b>${di.dir}</b></div>
+            </div>
+          </div>
+          <button id="btn-conn-today-detail" type="button" class="w-full py-2 rounded-xl bg-[#FAF6EE] hover:bg-[#F5ECD7] border border-[#E7D7B2] text-[#8C6512] text-[12px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>${_connTodayDetailOpen ? 'Thu gọn chi tiết ↑' : 'Xem chi tiết →'}</span>
+          </button>
+          ${_connTodayDetailOpen ? `
+            <div class="rounded-xl bg-[#FAF6EE] border border-[#EDE4D3] p-3 text-[12px] text-[#4E4539] space-y-1.5">
+              <p>• <b>Nạp Âm ngày:</b> ${di.napAm} (hành ${di.element})</p>
+              <p>• <b>Nên làm:</b> ${di.isHoangDao ? 'Khởi động kế hoạch đã chuẩn bị, gặp gỡ đối tác, trao đổi việc gia đình.' : 'Hoàn thiện việc dở dang, rà soát giấy tờ, ưu tiên nghỉ ngơi & giữ nhịp độ vừa phải.'}</p>
+              <p>• <b>Lưu ý:</b> ${di.isHoangDao ? 'Giữ sự khiêm tốn và chốt kỹ chi tiết trước khi cam kết.' : 'Tránh quyết định vội vàng hoặc tranh luận lúc nóng.'}</p>
+            </div>
+          ` : ''}
+        `;
+
+        if (sub) {
+          sub.textContent = (_connTodayPersonalized && meProf)
+            ? `Đang chấm riêng theo bản mệnh ${meProf.canChi} (${meProf.napAm})`
+            : 'Điểm giờ chung cho mọi người — chạm nút bên phải để chấm theo bản mệnh của bạn';
+        }
+        if (pBtn) {
+          pBtn.textContent = (_connTodayPersonalized && meProf) ? `✓ Theo ${meProf.canChi}` : '✨ Phân tích cho bạn';
+        }
+        if (editMeBtn) {
+          editMeBtn.classList.toggle('hidden', !meProf);
+        }
+
+        // 12 hours list
+        const hoursHtml = CONN_GIO_RANGES.map(([chiName, range], idx) => {
+          const isBest = idx === di.bestHourIdx;
+          const isGood = di.goodHourSet.has(idx);
+          const hEl = CONN_CHI_EL[chiName] || 'Thổ';
+          let lvl = 3, label = 'Bình hòa', desc = 'Ưu tiên việc quen thuộc, duy trì nhịp độ', dotColor = '#F59E0B', textCol = '#B45309', filled = false;
+          if (isBest) {
+            lvl = 5; label = 'Rất thuận lợi'; desc = 'Rất thuận lợi cho công việc đã chuẩn bị'; dotColor = '#059669'; textCol = '#047857'; filled = true;
+          } else if (isGood) {
+            lvl = 4; label = 'Thuận lợi'; desc = 'Thuận lợi cho công việc đã chuẩn bị'; dotColor = '#10B981'; textCol = '#047857'; filled = true;
+          } else if ((idx + di.idx60) % 5 === 0) {
+            lvl = 2; label = 'Cần thận trọng'; desc = 'Cân nhắc kỹ trước việc quan trọng'; dotColor = '#F97316'; textCol = '#C2410C'; filled = false;
+          }
+          if (_connTodayPersonalized && meProf) {
+            if (BT_SINH[hEl] === meProf.element) { lvl = Math.min(5, lvl + 1); desc = `Hành giờ ${hEl} sinh mệnh ${meProf.element} — dễ gặp trợ lực.`; }
+            else if (BT_KHAC[hEl] === meProf.element) { lvl = Math.max(1, lvl - 1); desc = `Hành giờ ${hEl} khắc mệnh ${meProf.element} — làm chậm, kiểm tra kỹ.`; }
+            if (lvl >= 5) { label = 'Rất thuận lợi'; dotColor = '#059669'; textCol = '#047857'; filled = true; }
+            else if (lvl === 4) { label = 'Thuận lợi'; dotColor = '#10B981'; textCol = '#047857'; filled = true; }
+            else if (lvl === 3) { label = 'Bình hòa'; dotColor = '#F59E0B'; textCol = '#B45309'; filled = false; }
+            else { label = 'Cần thận trọng'; dotColor = '#F97316'; textCol = '#C2410C'; filled = false; }
+          }
+          const dots = [1,2,3,4,5].map(n => `<span class="inline-block w-2 h-2 rounded-full" style="background:${n <= lvl ? dotColor : '#E5DEC9'};"></span>`).join('');
+          return `
+            <div class="rounded-xl px-3 py-2 flex items-center justify-between gap-2.5 border ${isBest ? 'bg-[#E6F6F0] border-[#B6E2D0]' : 'bg-white border-[#EFE6D6]'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 border-2" style="border-color:${filled ? dotColor : '#9CA3AF'};background:${filled ? dotColor : 'transparent'};"></span>
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-extrabold text-[#1E242B] leading-tight">${chiName}${isGood ? ' <span class="text-amber-500">★</span>' : ''} <span class="font-semibold text-[11px] text-[#7A6C58]">${range}</span></div>
+                  <div class="text-[11px] text-[#6B5F4E] truncate">${desc}</div>
+                </div>
+              </div>
+              <div class="shrink-0 flex flex-col items-end gap-0.5">
+                <span class="text-[11px] font-extrabold whitespace-nowrap" style="color:${textCol};">${label}</span>
+                <span class="flex items-center gap-0.5">${dots}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        list.innerHTML = hoursHtml;
+
+        // Swipeable Horizontal Carousel for Liễu Phàm Tứ Huấn
+        const slidesHtml = CONN_STORIES.map((stItem) => `
+          <article class="snap-center shrink-0 w-full rounded-xl bg-[#FAF6EE]/70 border border-[#EAE0CA] p-3.5 space-y-2" style="flex: 0 0 100%; min-width: 100%;">
+            <h3 class="conn-serif text-[14.5px] font-bold text-[#1E242B]">${connEsc(stItem.title)}</h3>
+            <p class="text-[12px] text-[#4E4539] leading-relaxed">${connEsc(stItem.body)}</p>
+            <div class="rounded-xl bg-[#EFE6D2] border border-[#E2D2AF] px-3 py-2 text-[11.5px] italic font-semibold text-[#6F5212]">
+              ✦ ${connEsc(stItem.takeaway)}
+            </div>
+          </article>
+        `).join('');
+        const dotsHtml = CONN_STORIES.map((_, i) => `<button type="button" data-conn-story-dot="${i}" aria-label="Bài ${i+1}" class="h-1.5 rounded-full transition-all cursor-pointer" style="width:${i === _connStoryIdx ? '16px' : '6px'};background:${i === _connStoryIdx ? '#B08010' : '#D9CBA9'};"></button>`).join('');
+
+        storyBox.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#9A6F14]">📖 Liễu Phàm Tứ Huấn</div>
+              <p class="text-[10.5px] italic text-[#7A6C58]">Lướt ngang bằng tay để đọc thêm (${CONN_STORIES.length} bài)</p>
+            </div>
+            <div class="hidden sm:flex items-center gap-1">
+              <button type="button" data-conn-story-step="-1" class="w-7 h-7 rounded-lg bg-white border border-[#E5D9C3] text-[#8C6512] font-bold cursor-pointer">‹</button>
+              <button type="button" data-conn-story-step="1" class="w-7 h-7 rounded-lg bg-white border border-[#E5D9C3] text-[#8C6512] font-bold cursor-pointer">›</button>
+            </div>
+          </div>
+          <div id="conn-story-track" class="conn-no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth" style="display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:12px;">
+            ${slidesHtml}
+          </div>
+          <div class="flex items-center justify-center pt-0.5">
+            <div id="conn-story-dots" class="flex items-center gap-1.5">${dotsHtml}</div>
+            
+          </div>
+        `;
+        const track = document.getElementById('conn-story-track');
+        if (track) {
+          track.addEventListener('scroll', () => {
+            const w = track.clientWidth || 1;
+            const i = Math.max(0, Math.min(CONN_STORIES.length - 1, Math.round(track.scrollLeft / w)));
+            if (i !== _connStoryIdx) {
+              _connStoryIdx = i;
+              document.querySelectorAll('#conn-story-dots [data-conn-story-dot]').forEach((d, diIdx) => {
+                d.style.width = diIdx === i ? '16px' : '6px';
+                d.style.background = diIdx === i ? '#B08010' : '#D9CBA9';
+              });
+            }
+          }, { passive: true });
+        }
+      }
+
+      function connOpenModal(initialTab) {
+        const mod = document.getElementById('modal-connections-full');
+        if (!mod) return;
+        connLoadState();
+        _connDeleteConfirmId = null;
+        mod.classList.remove('hidden');
+        mod.classList.add('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) _mnav.classList.add('hidden');
+        connSwitchTab(initialTab || 'today');
+      }
+      function connCloseModal() {
+        const mod = document.getElementById('modal-connections-full');
+        if (!mod) return;
+        connCloseEditor();
+        mod.classList.add('hidden');
+        mod.classList.remove('flex');
+        const _mnav = document.getElementById('mobile-bottom-nav');
+        if (_mnav) {
+          _mnav.classList.remove('hidden');
+          _mnav.style.zIndex = '';
+          _mnav.style.backgroundColor = '';
+        }
+      }
+
+      document.getElementById('btn-open-connections-full')?.addEventListener('click', () => connOpenModal('today'));
+      document.getElementById('btn-open-conn-today')?.addEventListener('click', () => connOpenModal('today'));
+      document.querySelectorAll('#conn-bottom-nav [data-conn-nav]').forEach(btn => {
+        btn.addEventListener('click', () => connSwitchTab(btn.getAttribute('data-conn-nav')));
+      });
+      document.getElementById('btn-conn-today-edit-me')?.addEventListener('click', () => connOpenEditor('me'));
+      document.getElementById('btn-conn-about-close')?.addEventListener('click', () => {
+        const ov = document.getElementById('conn-about-overlay');
+        if (ov) { ov.classList.add('hidden'); ov.classList.remove('flex'); }
+      });
+      document.getElementById('btn-conn-about-ok')?.addEventListener('click', () => {
+        const ov = document.getElementById('conn-about-overlay');
+        if (ov) { ov.classList.add('hidden'); ov.classList.remove('flex'); }
+      });
+      document.getElementById('btn-exp-about')?.addEventListener('click', () => {
+        const ov = document.getElementById('conn-about-overlay');
+        if (ov) { ov.classList.remove('hidden'); ov.classList.add('flex'); }
+      });
+      document.getElementById('btn-exp-back-app')?.addEventListener('click', connCloseModal);
+      document.getElementById('btn-exp-ai')?.addEventListener('click', () => document.getElementById('btn-conn-go-ai')?.click());
+      document.getElementById('btn-exp-boitoan')?.addEventListener('click', () => {
+        connCloseModal();
+        const btBtn = document.getElementById('btn-open-boitoan-full');
+        if (btBtn) btBtn.click();
+      });
+      // Gieo quẻ handlers
+      document.getElementById('gq-topic-bar')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-gq-topic]');
+        if (!b) return;
+        _gqTopic = b.getAttribute('data-gq-topic');
+        document.querySelectorAll('#gq-topic-bar [data-gq-topic]').forEach(x => {
+          const act = x.getAttribute('data-gq-topic') === _gqTopic;
+          x.className = `px-3 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${act ? 'border-[#A87B16] bg-[#A87B16] text-white' : 'border-[#E5D9C3] bg-white text-[#5D4C2D]'}`;
+        });
+      });
+      function gqFinishIfReady() {
+        if (_gqLines.length === 6) {
+          const it = gqInterpret(_gqLines, _gqTopic);
+          const hist = gqLoadHistory();
+          const now = new Date();
+          const tStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} • ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}`;
+          hist.unshift({ name: it.name, topic: _gqTopic, tone: it.tone, time: tStr });
+          gqSaveHistory(hist);
+        }
+        gqRender();
+      }
+      document.getElementById('btn-gq-toss-all')?.addEventListener('click', () => {
+        _gqLines = Array.from({ length: 6 }, () => (Math.random() < 0.5 ? 0 : 1));
+        gqFinishIfReady();
+      });
+      document.getElementById('btn-gq-toss-one')?.addEventListener('click', () => {
+        if (_gqLines.length >= 6) _gqLines = [];
+        _gqLines.push(Math.random() < 0.5 ? 0 : 1);
+        gqFinishIfReady();
+      });
+
+      document.getElementById('btn-conn-tab-today')?.addEventListener('click', () => connSwitchTab('today'));
+      document.getElementById('btn-conn-tab-network')?.addEventListener('click', () => connSwitchTab('network'));
+      document.getElementById('btn-conn-go-network')?.addEventListener('click', () => connSwitchTab('network'));
+      document.getElementById('btn-conn-go-ai')?.addEventListener('click', () => {
+        const di = connCalcDayInfo(new Date());
+        const st = _connState || connLoadState();
+        const meStr = (st.me && st.me.year) ? ` (bản mệnh năm ${st.me.year})` : '';
+        connCloseModal();
+        const navChat = document.querySelector('#mobile-bottom-nav [data-tab="chat"]');
+        if (navChat) navChat.click();
+        const chatInp = document.getElementById('chat-input');
+        if (chatInp) {
+          chatInp.value = `Xem giúp mình vận hôm nay ngày ${di.canChi} (${di.element})${meStr} nên lưu ý gì?`;
+          chatInp.focus();
+        }
+      });
+      document.getElementById('btn-conn-today-personalize')?.addEventListener('click', () => {
+        const st = _connState || connLoadState();
+        if (!st.me || !st.me.year) {
+          _connTodayPersonalized = true;
+          connOpenEditor('me');
+          if (typeof showToast === 'function') showToast('Nhập năm sinh của Bạn để chấm giờ tốt theo bản mệnh!', 'info');
+          return;
+        }
+        _connTodayPersonalized = !_connTodayPersonalized;
+        connRenderToday();
+      });
+      document.getElementById('btn-connections-close')?.addEventListener('click', connCloseModal);
+      document.getElementById('btn-conn-add-top')?.addEventListener('click', () => connOpenEditor('new'));
+      document.getElementById('btn-conn-add-inline')?.addEventListener('click', () => connOpenEditor('new'));
+      document.getElementById('btn-conn-edit-me')?.addEventListener('click', () => connOpenEditor('me'));
+      document.getElementById('btn-conn-reset')?.addEventListener('click', () => {
+        const st = _connState || connLoadState();
+        st.me = { name: 'Bạn', gender: 'Nam', year: null };
+        st.people = [];
+        _connSelectedId = null;
+        _connDeleteConfirmId = null;
+        connSaveState();
+        connRenderAll();
+        if (_connActivePillar) connRenderPillarPanel(_connActivePillar, false);
+        if (typeof showToast === 'function') showToast('↺ Đã xóa sạch danh sách kết nối.', 'info');
+      });
+      document.getElementById('btn-conn-editor-close')?.addEventListener('click', connCloseEditor);
+      document.getElementById('btn-conn-editor-cancel')?.addEventListener('click', connCloseEditor);
+      document.getElementById('btn-conn-editor-save')?.addEventListener('click', connSaveEditor);
+      document.getElementById('conn-inp-year')?.addEventListener('input', connUpdateEditorPreview);
+      document.getElementById('conn-inp-gender')?.addEventListener('change', connUpdateEditorPreview);
+
+      // Event delegation for graph nodes, pills, and detail actions
+      document.getElementById('modal-connections-full')?.addEventListener('click', (e) => {
+        if (e.target.closest('#btn-conn-today-detail')) {
+          _connTodayDetailOpen = !_connTodayDetailOpen;
+          connRenderToday();
+          return;
+        }
+        const sDot = e.target.closest('[data-conn-story-dot]');
+        if (sDot) {
+          const idx = parseInt(sDot.getAttribute('data-conn-story-dot'), 10);
+          const tr = document.getElementById('conn-story-track');
+          if (tr) tr.scrollTo({ left: idx * tr.clientWidth, behavior: 'smooth' });
+          return;
+        }
+        const sStep = e.target.closest('[data-conn-story-step]');
+        if (sStep) {
+          const delta = parseInt(sStep.getAttribute('data-conn-story-step'), 10);
+          const next = Math.max(0, Math.min(CONN_STORIES.length - 1, _connStoryIdx + delta));
+          const tr = document.getElementById('conn-story-track');
+          if (tr) tr.scrollTo({ left: next * tr.clientWidth, behavior: 'smooth' });
+          return;
+        }
+        if (e.target.closest('[data-conn-open-about]')) {
+          const ov = document.getElementById('conn-about-overlay');
+          if (ov) { ov.classList.remove('hidden'); ov.classList.add('flex'); }
+          return;
+        }
+        const addRoleBtn = e.target.closest('[data-conn-add-role]');
+        if (addRoleBtn) {
+          const presetRole = addRoleBtn.getAttribute('data-conn-add-role');
+          connOpenEditor('new');
+          const roleSel = document.getElementById('conn-inp-role');
+          if (roleSel && presetRole) roleSel.value = presetRole;
+          return;
+        }
+        const selBtn = e.target.closest('[data-conn-select]');
+        if (selBtn) {
+          _connSelectedId = selBtn.getAttribute('data-conn-select');
+          _connDeleteConfirmId = null;
+          connRenderAll();
+          return;
+        }
+        if (e.target.closest('[data-conn-edit-me]')) {
+          connOpenEditor('me');
+          return;
+        }
+        const editBtn = e.target.closest('[data-conn-edit]');
+        if (editBtn) {
+          connOpenEditor(editBtn.getAttribute('data-conn-edit'));
+          return;
+        }
+        const pillarCard = e.target.closest('[data-conn-pillar]');
+        if (pillarCard) {
+          connRenderPillarPanel(pillarCard.getAttribute('data-conn-pillar'), true);
+          return;
+        }
+        if (e.target.closest('[data-conn-pillar-close]')) {
+          connRenderPillarPanel(null, false);
+          return;
+        }
+        const pillarAdd = e.target.closest('[data-conn-pillar-add]');
+        if (pillarAdd) {
+          const presetRole = pillarAdd.getAttribute('data-conn-pillar-add');
+          connOpenEditor('new');
+          const roleSel = document.getElementById('conn-inp-role');
+          if (roleSel && presetRole) roleSel.value = presetRole;
+          return;
+        }
+        const pillarJump = e.target.closest('[data-conn-pillar-jump]');
+        if (pillarJump) {
+          _connSelectedId = pillarJump.getAttribute('data-conn-pillar-jump');
+          _connDeleteConfirmId = null;
+          connRenderAll();
+          const gw = document.getElementById('conn-graph-wrap');
+          if (gw) gw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (e.target.closest('[data-conn-q-calc]')) {
+          connCalcQuickPair();
+          return;
+        }
+        const delBtn = e.target.closest('[data-conn-del]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-conn-del');
+          if (_connDeleteConfirmId !== id) {
+            _connDeleteConfirmId = id;
+            connRenderAll();
+            return;
+          }
+          const st = _connState || connLoadState();
+          st.people = st.people.filter(p => p.id !== id);
+          _connDeleteConfirmId = null;
+          _connSelectedId = st.people.length ? st.people[0].id : null;
+          connSaveState();
+          connRenderAll();
+          if (typeof showToast === 'function') showToast('Đã xóa người kết nối.', 'info');
+        }
+      });
+
+      // Tapping any bottom nav tab closes Kết nối & Tương hợp immediately
+      document.querySelectorAll('#mobile-bottom-nav [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mod = document.getElementById('modal-connections-full');
+          if (mod && !mod.classList.contains('hidden')) connCloseModal();
+        });
+      });
+
+
+      // ================================================================
+      // THƯ VIỆN CỔ TỊCH (Upload & View Images + PDF via IndexedDB)
+      // ================================================================
+      const COTICH_DB_NAME = 'tlcn_cotich_db';
+      const COTICH_STORE = 'books';
+      let _cotichDbPromise = null;
+      let _cotichDelConfirmId = null;
+      let _cotichViewerObjUrl = null;
+
+      function cotichOpenDb() {
+        if (_cotichDbPromise) return _cotichDbPromise;
+        _cotichDbPromise = new Promise((resolve, reject) => {
+          try {
+            const req = indexedDB.open(COTICH_DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(COTICH_STORE)) {
+                db.createObjectStore(COTICH_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+        return _cotichDbPromise;
+      }
+      async function cotichGetAll() {
+        try {
+          const db = await cotichOpenDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(COTICH_STORE, 'readonly');
+            const req = tx.objectStore(COTICH_STORE).getAll();
+            req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
+            req.onerror = () => reject(req.error);
+          });
+        } catch {
+          return [];
+        }
+      }
+      async function cotichPut(item) {
+        const db = await cotichOpenDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(COTICH_STORE, 'readwrite');
+          const req = tx.objectStore(COTICH_STORE).put(item);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function cotichDelete(id) {
+        const db = await cotichOpenDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(COTICH_STORE, 'readwrite');
+          const req = tx.objectStore(COTICH_STORE).delete(id);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      function cotichFmtSize(bytes) {
+        if (!bytes) return '0 B';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1048576).toFixed(2)} MB`;
+      }
+
+      async function cotichRenderList() {
+        const listEl = document.getElementById('cotich-list');
+        const badgeEl = document.getElementById('cotich-count-badge');
+        const admBox = document.getElementById('cotich-admin-upload-box');
+        const isAdm = (typeof btIsAdmin === 'function') ? !!btIsAdmin() : false;
+        if (admBox) admBox.classList.toggle('hidden', !isAdm);
+        if (!listEl) return;
+        const items = await cotichGetAll();
+        const subEl = document.getElementById('cotich-card-sub');
+        if (subEl) {
+          subEl.textContent = isAdm
+            ? 'Quản lý, tải lên hình ảnh & PDF cổ tịch'
+            : 'Thư viện cổ tịch & tra cứu văn hóa cổ truyền';
+        }
+        if (badgeEl) {
+          if (isAdm) {
+            badgeEl.textContent = `${items.length} tệp`;
+            badgeEl.classList.remove('hidden');
+          } else if (items.length > 0) {
+            badgeEl.textContent = `${items.length} tài liệu`;
+            badgeEl.classList.remove('hidden');
+          } else {
+            badgeEl.classList.add('hidden');
+          }
+        }
+        if (!items.length) {
+          listEl.innerHTML = `<div class="rounded-xl bg-[#FAF6EE] border border-dashed border-[#DFD2B8] p-3 text-center text-[11.5px] text-[#7A6C58]">${isAdm ? 'Chưa có cổ tịch nào. Ba có thể tải lên ảnh chụp trang sách hoặc tệp PDF ở khung trên.' : 'Thư viện cổ tịch đang được cập nhật.'}</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(it => {
+          const isPdf = (it.mime || '').includes('pdf') || /\.pdf$/i.test(it.fileName || '');
+          const delArmed = _cotichDelConfirmId === it.id;
+          const dateStr = it.dateStr || '';
+          return `
+            <div class="rounded-xl bg-white border border-[#EDE4D3] p-2.5 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center text-sm font-extrabold border ${isPdf ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-amber-50 border-amber-200 text-amber-800'}">
+                  ${isPdf ? 'PDF' : '🖼️'}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-extrabold text-[#1E242B] truncate">${connEsc(it.title || it.fileName)}</div>
+                  <div class="text-[10.5px] text-[#7A6C58] truncate">${connEsc(it.category || 'Diễn Cầm Tam Thế')} • ${cotichFmtSize(it.size)}${dateStr ? ` • ${connEsc(dateStr)}` : ''}</div>
+                </div>
+              </div>
+              <div class="shrink-0 flex items-center gap-1">
+                <button type="button" data-cotich-view="${connEsc(it.id)}" class="px-2.5 py-1 rounded-lg bg-[#F5ECD7] hover:bg-[#EFE2C2] text-[#8C6512] text-[11px] font-extrabold cursor-pointer">Xem</button>
+                ${isAdm ? `<button type="button" data-cotich-del="${connEsc(it.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${delArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${delArmed ? 'Xóa?' : '🗑'}</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function cotichOpenViewer(id) {
+        const items = await cotichGetAll();
+        const it = items.find(x => x.id === id);
+        if (!it) return;
+        const viewer = document.getElementById('conn-cotich-viewer');
+        const titleEl = document.getElementById('cotich-viewer-title');
+        const metaEl = document.getElementById('cotich-viewer-meta');
+        const dlEl = document.getElementById('cotich-viewer-dl');
+        const bodyEl = document.getElementById('cotich-viewer-body');
+        if (!viewer || !bodyEl) return;
+
+        if (_cotichViewerObjUrl) { try { URL.revokeObjectURL(_cotichViewerObjUrl); } catch {} _cotichViewerObjUrl = null; }
+        const blob = it.blob instanceof Blob ? it.blob : new Blob([it.data], { type: it.mime || 'application/octet-stream' });
+        const url = URL.createObjectURL(blob);
+        _cotichViewerObjUrl = url;
+        const isPdf = (it.mime || '').includes('pdf') || /\.pdf$/i.test(it.fileName || '');
+
+        if (titleEl) titleEl.textContent = it.title || it.fileName || 'Xem cổ tịch';
+        if (metaEl) metaEl.textContent = `${it.category || 'Diễn Cầm Tam Thế'} • ${cotichFmtSize(it.size)} • ${it.fileName || ''}`;
+        if (dlEl) { dlEl.href = url; dlEl.download = it.fileName || 'co_tich'; }
+
+        if (isPdf) {
+          bodyEl.innerHTML = `<iframe src="${url}" class="w-full h-full rounded-xl bg-white" style="min-height:75vh;" title="PDF cổ tịch"></iframe>`;
+        } else {
+          bodyEl.innerHTML = `<img src="${url}" alt="${connEsc(it.title || 'Cổ tịch')}" class="max-w-full max-h-full rounded-xl object-contain shadow-2xl" />`;
+        }
+        viewer.classList.remove('hidden');
+        viewer.classList.add('flex');
+      }
+
+      function cotichCloseViewer() {
+        const viewer = document.getElementById('conn-cotich-viewer');
+        const bodyEl = document.getElementById('cotich-viewer-body');
+        if (viewer) { viewer.classList.add('hidden'); viewer.classList.remove('flex'); }
+        if (bodyEl) bodyEl.innerHTML = '';
+        if (_cotichViewerObjUrl) { try { URL.revokeObjectURL(_cotichViewerObjUrl); } catch {} _cotichViewerObjUrl = null; }
+      }
+
+      document.getElementById('btn-cotich-viewer-close')?.addEventListener('click', cotichCloseViewer);
+      document.getElementById('btn-exp-cotich-toggle')?.addEventListener('click', () => {
+        const pan = document.getElementById('conn-cotich-panel');
+        if (!pan) return;
+        pan.classList.toggle('hidden');
+        if (!pan.classList.contains('hidden')) cotichRenderList();
+      });
+
+      document.getElementById('cotich-inp-file')?.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const customTitle = (document.getElementById('cotich-inp-title')?.value || '').trim();
+        const cat = document.getElementById('cotich-inp-cat')?.value || 'Diễn Cầm Tam Thế';
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+        let added = 0;
+        for (const f of files) {
+          const isOk = f.type.startsWith('image/') || f.type === 'application/pdf' || /\.(pdf|png|jpe?g|webp|gif)$/i.test(f.name);
+          if (!isOk) continue;
+          const id = 'ct_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const title = (files.length === 1 && customTitle) ? customTitle : f.name.replace(/\.[^.]+$/, '');
+          try {
+            await cotichPut({
+              id,
+              title,
+              fileName: f.name,
+              category: cat,
+              mime: f.type || (/\.pdf$/i.test(f.name) ? 'application/pdf' : 'image/jpeg'),
+              size: f.size,
+              blob: f,
+              dateStr,
+              createdAt: Date.now()
+            });
+            added++;
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('Không thể lưu tệp (bộ nhớ trình duyệt đầy).', 'error');
+          }
+        }
+        e.target.value = '';
+        const tInp = document.getElementById('cotich-inp-title');
+        if (tInp && added) tInp.value = '';
+        await cotichRenderList();
+        if (added && typeof showToast === 'function') showToast(`📜 Đã tải lên ${added} tệp cổ tịch!`, 'success');
+      });
+
+      document.getElementById('cotich-list')?.addEventListener('click', async (e) => {
+        const vBtn = e.target.closest('[data-cotich-view]');
+        if (vBtn) {
+          await cotichOpenViewer(vBtn.getAttribute('data-cotich-view'));
+          return;
+        }
+        const dBtn = e.target.closest('[data-cotich-del]');
+        if (dBtn) {
+          if (typeof btIsAdmin === 'function' && !btIsAdmin()) return;
+          const id = dBtn.getAttribute('data-cotich-del');
+          if (_cotichDelConfirmId !== id) {
+            _cotichDelConfirmId = id;
+            await cotichRenderList();
+            return;
+          }
+          _cotichDelConfirmId = null;
+          await cotichDelete(id);
+          await cotichRenderList();
+          if (typeof showToast === 'function') showToast('Đã xóa tệp cổ tịch.', 'info');
+        }
+      });
+
+
+          })();
+
+
+
+  // Auto-update copyright range (2026–YYYY)
+  (function() {
+    try {
+      const yr = Math.max(2027, new Date().getFullYear());
+      const lbl = yr > 2026 ? ('2026–' + yr) : '2026';
+      document.querySelectorAll('.js-haoth-year').forEach(el => { el.textContent = lbl; });
+    } catch {}
+  })();
 </script>
+
   <!-- Admin Edit Pro Expiry Modal (APK/WebView-safe, replaces native prompt) -->
   <div id="modal-admin-editexp" class="fixed inset-0 z-[130] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-2xl p-4 space-y-3">
